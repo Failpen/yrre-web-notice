@@ -127,6 +127,7 @@ body.theme-guide .up-tab.active { border-color: #00ff66; box-shadow: inset 0 0 1
 .log-version { font-family: 'Rajdhani', Consolas, sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; letter-spacing: 1.5px; display: flex; align-items: center; gap: 0.8rem; }
 .timeline-item.latest .log-version::after { content: 'NEW'; font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: #ff9d00; border: 1px solid #ff9d00; padding: 0.1rem 0.4rem; border-radius: 2px; letter-spacing: 2px; }
 .log-item { font-size: 0.9rem; color: #999; display: flex; align-items: flex-start; margin-bottom: 0.4rem; line-height: 1.6; }
+.progress-bar-bg { display: none !important; }
 .log-tag { font-family: 'JetBrains Mono', Consolas, monospace; font-weight: bold; margin-right: 0.4rem; white-space: nowrap; }
 .tag-add { color: #00ff66; } .tag-adj { color: #4a9eff; } .tag-del { color: #ff4a4a; }
 
@@ -319,7 +320,7 @@ input:-webkit-autofill:active{
     <div class="flex-grid">
       <div class="left-column">
         <div class="metal-panel">
-          <div class="panel-title">1.8.3A 测试版 发布倒计时</div>
+          <div class="panel-title">暂不对外公开</div>
           <div class="countdown-box">
             <div class="num-box"><div class="num-val" id="days">--</div><div class="num-label">天</div></div>
             <div class="num-box"><div class="num-val" id="hours">--</div><div class="num-label">时</div></div>
@@ -375,7 +376,7 @@ input:-webkit-autofill:active{
     <div class="flex-grid">
       <div class="left-column">
         <div class="metal-panel">
-          <div class="panel-title">0.16.0.a 测试版 发布倒计时</div>
+          <div class="panel-title">暂不对外公开</div>
           <div class="countdown-box">
             <div class="num-box"><div class="num-val" id="b-days">--</div><div class="num-label">天</div></div>
             <div class="num-box"><div class="num-val" id="b-hours">--</div><div class="num-label">时</div></div>
@@ -1276,8 +1277,18 @@ function switchTab(tabId) {
     }
   }
   
+  function applyInfinity() {
+    if (daysEl) daysEl.textContent = '\u221e';
+    if (bDaysEl) bDaysEl.textContent = '\u221e';
+    if (percentText) percentText.textContent = '\u221e';
+    if (bPercentText) bPercentText.textContent = '\u221e';
+    if (percentBar) percentBar.style.width = '0%';
+    if (bPercentBar) bPercentBar.style.width = '0%';
+  }
+
   update(); 
-  setInterval(update, 1000);
+  applyInfinity();
+  setInterval(function () { update(); applyInfinity(); }, 1000);
 
   var toast = document.getElementById('toast'), toastTimer;
   function showToast() { toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000); }
