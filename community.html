@@ -592,7 +592,7 @@ function closeRedPacketModal(e) {
 
 async function loadGlobalConfig() {
   try {
-    const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'get_global_config' }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'get_global_config' }) });
     const result = await res.json();
     if (result.success && result.data) {
       globalConfig = result.data;
@@ -627,7 +627,7 @@ function switchCategory(cat) {
 async function checkUserMuteStatus() {
   if (!userEmail) return;
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST',
       body: JSON.stringify({ action: 'get_profile', email: userEmail, userToken: userToken })
     });
@@ -766,7 +766,7 @@ async function submitPost(isDraft) {
     if (editId) payload.postId = editId;
     else payload.isDraft = isDraft;
 
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify(payload) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify(payload) });
     const result = await res.json();
     if (result.success) {
       closePostModal();
@@ -840,7 +840,7 @@ function editMyPost(postId) {
 
 function deleteMyPost(postId) {
   showConfirm('删除帖子', '确定要删除这篇帖子吗？删除后不可恢复。', () => {
-    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_my_post', userEmail, userToken, postId }) })
+    fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_my_post', userEmail, userToken, postId }) })
       .then(res => res.json()).then(res => {
         if (res.success) { showAlert('删除成功'); loadPosts(); }
         else { showAlert(res.error || '删除失败'); }
@@ -963,7 +963,7 @@ function reportPost(postId) {
   
   showPrompt('请输入举报理由', (reason) => {
     if (!reason) return;
-    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'report_post', userEmail, userToken, postId, reason }) })
+    fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'report_post', userEmail, userToken, postId, reason }) })
       .then(res => res.json()).then(res => { 
         if (res.success) {
           showAlert('举报成功，等待管理员处理'); 
@@ -978,19 +978,19 @@ function reportPost(postId) {
 
 function blockUser(targetEmail) {
   showConfirm('确认拉黑', '拉黑后你将看不到该用户的所有动态，确定继续吗？', () => {
-    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'block_user', userEmail, userToken, targetEmail }) })
+    fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'block_user', userEmail, userToken, targetEmail }) })
       .then(res => res.json()).then(res => { if (res.success) { showAlert('已拉黑'); loadPosts(); } });
   });
 }
 
 function pinComment(postId, commentId) {
-  fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'pin_comment', userEmail, userToken, postId, commentId }) })
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'pin_comment', userEmail, userToken, postId, commentId }) })
     .then(res => res.json()).then(res => { if (res.success) loadPosts(); });
 }
 
 function deleteComment(postId, commentId) {
   showConfirm('删除评论', '确定要删除这条评论吗？', () => {
-    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_comment', userEmail, userToken, postId, commentId }) })
+    fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_comment', userEmail, userToken, postId, commentId }) })
       .then(res => res.json()).then(res => { if (res.success) loadPosts(); });
   });
 }
@@ -1011,7 +1011,7 @@ function reportComment(postId, commentId) {
 
   showPrompt('请输入举报理由', (reason) => {
     if (!reason) return;
-    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'report_comment', userEmail, userToken, postId, commentId, reason }) })
+    fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'report_comment', userEmail, userToken, postId, commentId, reason }) })
       .then(res => res.json()).then(res => { 
         if (res.success) {
           showAlert('举报成功，等待管理员处理'); 
@@ -1042,7 +1042,7 @@ function checkAtInput(e) {
 async function goToUserProfile(username) {
   if (!username) return;
   try {
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'search_users', keyword: username }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'search_users', keyword: username }) });
     const result = await res.json();
     if (result.success && result.data) {
       const targetUser = result.data.find(u => u.username === username);
@@ -1061,7 +1061,7 @@ async function goToUserProfile(username) {
 
 async function searchAtUsers(keyword) {
   if (!keyword) { document.getElementById('atUserList').innerHTML = ''; return; }
-  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'search_users', keyword }) });
+  const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'search_users', keyword }) });
   const result = await res.json();
   if (result.success && result.data) {
     const list = document.getElementById('atUserList');
@@ -1096,14 +1096,14 @@ function insertAtUser(username) {
 
 async function togglePostAction(postId, type) {
   if (!userEmail || !userToken) return showAlert('请先登录！');
-  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'like_post', userEmail, userToken, postId, type }) });
+  const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'like_post', userEmail, userToken, postId, type }) });
   if ((await res.json()).success) loadPosts();
 }
 
 async function toggleFollow(targetEmail, isFollowing) {
   if (!userEmail || !userToken) return showAlert('请先登录！');
   const type = isFollowing ? 'unfollow' : 'follow';
-  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'follow_user', userEmail, userToken, targetEmail, type }) });
+  const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'follow_user', userEmail, userToken, targetEmail, type }) });
   if ((await res.json()).success) loadPosts();
 }
 
@@ -1139,7 +1139,7 @@ async function submitReply(postId, commentId) {
   btn.innerText = '发送中...'; btn.disabled = true;
 
   try {
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ 
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ 
       action: 'add_comment', userEmail, userToken, postId, content, 
       replyToEmail: replyTarget.email, replyToName: replyTarget.name, parentId: replyTarget.parentId
     }) });
@@ -1187,7 +1187,7 @@ async function submitComment(postId) {
   const content = input.value.trim();
   if (!content && currentCommentImages.length === 0) return;
   
-  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ 
+  const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ 
     action: 'add_comment', userEmail, userToken, postId, content, images: currentCommentImages,
     replyToEmail: '', replyToName: '', parentId: ''
   }) });
@@ -1206,7 +1206,7 @@ async function submitComment(postId) {
 
 async function toggleCommentLike(postId, commentId, type) {
   if (!userEmail) return showAlert('请先登录');
-  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'like_comment', userEmail, userToken, postId, commentId, type }) });
+  const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'like_comment', userEmail, userToken, postId, commentId, type }) });
   if ((await res.json()).success) loadPosts();
 }
 
@@ -1223,7 +1223,7 @@ function toggleFold(cid) {
 
 async function checkNotifications() {
   if (!userEmail) return;
-  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail, userToken }) });
+  const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail, userToken }) });
   const result = await res.json();
   if (result.success && result.data) {
     const unread = result.data.filter(n => !n.isRead).length;
@@ -1307,7 +1307,7 @@ function buildRedPacketCards(packets) {
 
 async function loadRedPackets() {
   try {
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_active_red_packets', userEmail }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_active_red_packets', userEmail }) });
     const result = await res.json();
     const container = document.getElementById('redPacketContainer');
     if (result.success && result.data && result.data.length > 0) {
@@ -1413,7 +1413,7 @@ async function handleGrabRedPacket() {
   btn.disabled = true;
   
   try {
-    const res = await fetch('/api/submit', { 
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { 
       method: 'POST', 
       body: JSON.stringify({ action: 'grab_red_packet', userEmail, userToken, redPacketId: currentRedPacket._id }) 
     });
@@ -1497,7 +1497,7 @@ async function loadPosts() {
   saveDrafts();
   const container = document.getElementById('postListContainer');
   try {
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_posts', userEmail: userEmail || '', search: searchKeyword, category: currentCategory, page: currentPage, pageSize: PAGE_SIZE }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_posts', userEmail: userEmail || '', search: searchKeyword, category: currentCategory, page: currentPage, pageSize: PAGE_SIZE }) });
     const result = await res.json();
     
     if (result.success && result.data) {
@@ -1736,7 +1736,7 @@ async function loadMorePosts() {
   if (btn) { btn.disabled = true; btn.innerText = '加载中...'; }
   try {
     const nextPage = currentPage + 1;
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_posts', userEmail: userEmail || '', search: searchKeyword, category: currentCategory, page: nextPage, pageSize: PAGE_SIZE }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_posts', userEmail: userEmail || '', search: searchKeyword, category: currentCategory, page: nextPage, pageSize: PAGE_SIZE }) });
     const result = await res.json();
     if (result.success && result.data && result.data.length > 0) {
       currentPage = nextPage;
@@ -1777,7 +1777,7 @@ setInterval(async () => {
 
   if (userEmail) {
     try {
-      const nRes = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_unread_count', userEmail, userToken }) });
+      const nRes = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_unread_count', userEmail, userToken }) });
       const nData = await nRes.json();
       if (nData.success) {
         const badge = document.getElementById('notifyBadge');
@@ -1790,7 +1790,7 @@ setInterval(async () => {
   }
 
   try {
-    const rRes = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_red_packet_status', userEmail }) });
+    const rRes = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_red_packet_status', userEmail }) });
     const rData = await rRes.json();
     if (rData.success && rData.data) {
       const brief = rData.data;

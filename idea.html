@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 async function fetchDrafts(email) {
   try {
-    const res = await fetch('/api/submit?t=' + new Date().getTime(), {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit?t=' + new Date().getTime(), {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'get_drafts', email })
     });
@@ -571,7 +571,7 @@ document.getElementById('ideaForm').addEventListener('submit', async (e) => {
 
   async function postData(retries = 1) {
     try {
-      const res = await fetch('/api/submit?t=' + new Date().getTime(), { 
+      const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit?t=' + new Date().getTime(), { 
         method: 'POST', 
         headers: { 'Content-Type': 'application/json' }, 
         body: JSON.stringify(data) 
@@ -624,7 +624,7 @@ async function sendAuthCode(type) {
   const btn = document.getElementById(type === 'register' ? 'authRegSendBtn' : 'authResetSendBtn');
   btn.disabled = true; btn.textContent = '发送中...';
   try {
-    const res = await fetch('/api/submit?t=' + new Date().getTime(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'send_code', email, type }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit?t=' + new Date().getTime(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'send_code', email, type }) });
     const result = await res.json();
     if (result.success) {
       showAuthMsg('验证码已发送，请查收', true);
@@ -652,7 +652,7 @@ async function submitUserRegister() {
   btn.textContent = '注册中...';
   
   try {
-    const res = await fetch('/api/submit?t=' + new Date().getTime(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'register', username, email, code, password, inviteCode }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit?t=' + new Date().getTime(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'register', username, email, code, password, inviteCode }) });
     const result = await res.json();
     if (result.success) { 
       showAuthMsg('注册成功，请直接登录', true); 
@@ -681,7 +681,7 @@ async function submitUserLogin() {
   btn.textContent = '登录中...';
   
   try {
-    const res = await fetch('/api/submit?t=' + new Date().getTime(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'user_login', account, password }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit?t=' + new Date().getTime(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'user_login', account, password }) });
     const result = await res.json();
     if (result.success) {
       showAuthMsg('登录成功，正在跳转...', true);
@@ -713,7 +713,7 @@ async function submitResetPassword() {
   btn.textContent = '重置中...';
   
   try {
-    const res = await fetch('/api/submit?t=' + new Date().getTime(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset_password', email, code, password }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit?t=' + new Date().getTime(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset_password', email, code, password }) });
     const result = await res.json();
     if (result.success) { 
       showAuthMsg('密码重置成功，请去登录', true); 

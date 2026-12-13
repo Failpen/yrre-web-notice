@@ -385,7 +385,7 @@ async function loadProfile() {
   
   try {
     let payload = { action: 'get_user_posts', userEmail: myEmail || '', targetEmail: userEmail };
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify(payload) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify(payload) });
     const result = await res.json();
     
     if (result.success) {
@@ -422,13 +422,13 @@ async function loadProfile() {
         document.getElementById('statPoints').innerText = globalAuthorStats.points || 0;
         document.getElementById('statBalance').innerText = Number(globalAuthorStats.balance || 0).toFixed(2);
         
-        const statRes = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_my_stats', userEmail: myEmail, userToken: myToken }) });
+        const statRes = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_my_stats', userEmail: myEmail, userToken: myToken }) });
         const statData = await statRes.json();
         if (statData.success) {
           document.getElementById('statFollowing').innerText = statData.followingCount || 0;
         }
         
-        const favRes = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_favorited_posts', userEmail: myEmail, userToken: myToken }) });
+        const favRes = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_favorited_posts', userEmail: myEmail, userToken: myToken }) });
         const favData = await favRes.json();
         if (favData.success) {
           myFavorites = favData.data || [];
@@ -478,7 +478,7 @@ async function loadProfile() {
 async function checkUnreadNotifications() {
   if (!isSelf) return;
   try {
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail: myEmail, userToken: myToken }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail: myEmail, userToken: myToken }) });
     const result = await res.json();
     if (result.success && result.data) {
       const unreadCount = result.data.filter(n => !n.isRead).length;
@@ -509,14 +509,14 @@ function switchMyPostTab(tab) {
 async function toggleFollow() {
   if (!myEmail) return showAlert('提示', '请先登录');
   const type = globalAuthorStats && globalAuthorStats.isFollowing ? 'unfollow' : 'follow';
-  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'follow_user', userEmail: myEmail, userToken: myToken, targetEmail: userEmail, type }) });
+  const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'follow_user', userEmail: myEmail, userToken: myToken, targetEmail: userEmail, type }) });
   if ((await res.json()).success) loadProfile();
 }
 
 async function blockUser() {
   if (!myEmail) return showAlert('提示', '请先登录');
   showConfirm('确认拉黑', '确定拉黑该用户吗？拉黑后你将看不到 TA 的动态。', async () => {
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'block_user', userEmail: myEmail, userToken: myToken, targetEmail: userEmail }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'block_user', userEmail: myEmail, userToken: myToken, targetEmail: userEmail }) });
     if ((await res.json()).success) {
       showAlert('操作成功', '已拉黑该用户', () => {
         window.location.href = './community.html';
@@ -578,12 +578,12 @@ async function loadNotifications() {
   const container = document.getElementById('myPostsListContainer');
   container.innerHTML = '<div class="empty-tip">加载中...</div>';
   try {
-    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail: myEmail, userToken: myToken }) });
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail: myEmail, userToken: myToken }) });
     const result = await res.json();
     if (result.success) {
       notifyRawData = result.data || [];
       renderNotifyWithFilter();
-      fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'read_notifications', userEmail: myEmail, userToken: myToken }) });
+      fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'read_notifications', userEmail: myEmail, userToken: myToken }) });
     }
   } catch (e) {}
 }
@@ -681,7 +681,7 @@ function editMyPost(postId) {
 
 function deleteMyPost(postId) {
   showConfirm('删除帖子', '确定要删除这篇帖子吗？不可恢复。', () => {
-    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_my_post', userEmail: myEmail, userToken: myToken, postId }) })
+    fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_my_post', userEmail: myEmail, userToken: myToken, postId }) })
       .then(res => res.json()).then(res => {
         if (res.success) loadProfile();
       });
@@ -696,7 +696,7 @@ function openListModal(type) {
   bodyEl.innerHTML = '<div class="empty-tip">加载中...</div>';
   document.getElementById('listModal').classList.add('show');
 
-  fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_follow_list', userEmail, type }) })
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_follow_list', userEmail, type }) })
     .then(res => res.json()).then(res => {
       if (res.success && res.data) {
         if (res.data.length === 0) bodyEl.innerHTML = '<div class="empty-tip" style="padding:2rem;">暂无数据</div>';
@@ -721,7 +721,7 @@ function openBlockListModal() {
   bodyEl.innerHTML = '<div class="empty-tip">加载中...</div>';
   document.getElementById('listModal').classList.add('show');
 
-  fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_block_list', userEmail: myEmail, userToken: myToken }) })
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_block_list', userEmail: myEmail, userToken: myToken }) })
     .then(res => res.json()).then(res => {
       if (res.success && res.data) {
         if (res.data.length === 0) bodyEl.innerHTML = '<div class="empty-tip" style="padding:2rem;">暂无黑名单用户</div>';
@@ -742,7 +742,7 @@ function openBlockListModal() {
 }
 
 async function unblockUser(targetEmail) {
-  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'unblock_user', userEmail: myEmail, userToken: myToken, targetEmail }) });
+  const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', { method: 'POST', body: JSON.stringify({ action: 'unblock_user', userEmail: myEmail, userToken: myToken, targetEmail }) });
   if ((await res.json()).success) {
     openBlockListModal();
   }

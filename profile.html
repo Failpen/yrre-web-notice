@@ -798,7 +798,7 @@ header { width: 100%; padding: 0.8rem 5%; display: flex; justify-content: space-
       <div class="nav-item active" onclick="switchTab('home', this)">个人主页</div>
       <div class="nav-item" onclick="switchTab('shop', this)">积分兑换</div>
       <div class="nav-item" onclick="switchTab('lottery', this)">积分玩法</div>
-<div class="nav-item" onclick="openMinidelta()">MINIDELTA（测试版）</div>
+
       <div class="nav-item" onclick="switchTab('inventory', this)">我的物品</div>
       <div class="nav-item" onclick="switchTab('rules', this)">积分明细</div>
       <div class="nav-item" onclick="switchTab('profile', this)">资料修改</div>
@@ -1355,7 +1355,7 @@ async function submitExchange() {
   btn.disabled = true;
   btn.textContent = '兑换中...';
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'exchange_balance_to_points', email: userEmail, userToken: userToken, amount: numAmount })
     });
@@ -1471,7 +1471,7 @@ async function submitWithdraw() {
   btn.disabled = true;
   btn.textContent = '提交中...';
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'apply_withdraw', email: userEmail, userToken: userToken, amount: numAmount, qrCode: currentWithdrawQr })
     });
@@ -1566,7 +1566,7 @@ async function handleSignIn() {
   btn.disabled = true;
   btn.textContent = '签到中...';
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'user_signin', email: userEmail, userToken: userToken })
     });
@@ -1592,7 +1592,7 @@ async function handleSignIn() {
 
 async function loadProfile() {
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'get_profile', email: userEmail, userToken: userToken })
     });
@@ -1853,7 +1853,7 @@ async function drawLottery() {
   document.querySelectorAll('.lottery-cell').forEach(c => c.classList.remove('active', 'winner'));
 
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'lottery_draw', email: userEmail, userToken, count: drawCount })
     });
@@ -2353,7 +2353,7 @@ async function drawBlindBox() {
   resultEl.innerHTML = '';
 
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'blind_box_draw', email: userEmail, userToken: userToken, bet })
@@ -2618,7 +2618,7 @@ async function loadCandleStats() {
   }
 
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'get_candle_stats', email: userEmail, userToken: userToken })
@@ -2820,7 +2820,7 @@ async function confirmPurchase(btn) {
   btn.textContent = '兑换中...';
 
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ 
         action: 'buy_item', 
@@ -2952,7 +2952,7 @@ function confirmUseMakeup() {
 
 async function executeUseItem(index, targetDate = null) {
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'use_item', email: userEmail, userToken: userToken, itemIndex: index, targetDate })
     });
@@ -2977,7 +2977,7 @@ async function changeUsername() {
   if (nameErr) return showCustomAlert('格式错误', nameErr);
 
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'change_username', email: userEmail, userToken: userToken, newUsername })
     });
@@ -2999,7 +2999,7 @@ async function changePassword() {
   if (!oldPassword || !newPassword) return showCustomAlert('提示', '请填写原密码和新密码');
 
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'change_password', email: userEmail, userToken: userToken, oldPassword, newPassword })
     });
@@ -3022,7 +3022,7 @@ async function sendEmailCode() {
   btn.disabled = true; btn.textContent = '发送中...';
   
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'send_code', email: newEmail, type: 'change_email' })
     });
@@ -3050,7 +3050,7 @@ async function changeEmail() {
   if (!newEmail || !code) return showCustomAlert('提示', '请填写新邮箱和验证码');
 
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'change_email', oldEmail: userEmail, userToken: userToken, newEmail, code })
     });
@@ -3072,7 +3072,7 @@ function deleteAccount() {
   showCustomAlert('高危操作', '确定要彻底注销账号吗？您的所有数据将无法找回！<br><br>如果确定，请再次点击下方注销按钮。', () => {
     showCustomAlert('二次确认', '请再次确认！此操作不可恢复！', async () => {
       try {
-        const res = await fetch('/api/submit', {
+        const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'delete_account', email: userEmail, userToken: userToken, password })
         });
@@ -3116,7 +3116,7 @@ async function loadPointLogs() {
 
 
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'get_point_logs', email: userEmail })
     });
@@ -3271,7 +3271,7 @@ async function unlockAvatar() {
   const cost = avatarConfig.unlockPoints;
   showCustomAlert('解锁自定义头像', `将花费 <b>${cost} 积分</b> 解锁自定义头像功能。<br>解锁后可随时更换头像（每次更换需管理员审核）。<br><br>确定要解锁吗？`, async () => {
     try {
-      const res = await fetch('/api/submit', {
+      const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'unlock_avatar', email: userEmail, userToken: userToken })
       });
@@ -3349,7 +3349,7 @@ async function submitAvatar(dataUrl) {
   const uploadBtn = document.getElementById('avatarUploadBtn');
   if (uploadBtn) { uploadBtn.disabled = true; uploadBtn.textContent = '提交中...'; }
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'submit_avatar', email: userEmail, userToken: userToken, avatar: dataUrl })
     });
@@ -3383,7 +3383,7 @@ let notifyPollingTimer = null;
 async function refreshUnreadDot() {
   if (!userEmail) return;
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'get_unread_count', userEmail, userToken })
     });
@@ -3447,7 +3447,7 @@ async function loadNotifications(manual) {
   if (!container) return;
   if (manual) container.innerHTML = '<div class="empty-tip">加载中...</div>';
   try {
-    const res = await fetch('/api/submit', {
+    const res = await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'get_notifications', userEmail, userToken })
     });
@@ -3460,7 +3460,7 @@ async function loadNotifications(manual) {
     notifyRawData = result.data || [];
     renderNotifications();
     // 打开即标记已读，红点同步消失
-    await fetch('/api/submit', {
+    await fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'read_notifications', userEmail, userToken })
     });
@@ -3480,19 +3480,6 @@ function startNotifyPolling() {
 if (userEmail) {
   loadProfile();
   startNotifyPolling();
-}
-// MINIDELTA 与本站同源（都在 yrre-web.online），用相对路径即可，
-// 登录态（localStorage）自动共享，不需要再通过 hash 传 token。
-const MINIDELTA_BASE = '/tarkov.html';
-function openMinidelta() {
-  const em = localStorage.getItem('userEmail') || '';
-  const tk = localStorage.getItem('userToken') || '';
-  if (!em || !tk) {
-    showCustomAlert ? showCustomAlert('未登录', '请先登录后再进入 MINIDELTA') : alert('请先登录');
-    return;
-  }
-  const url = MINIDELTA_BASE + '#e=' + encodeURIComponent(em) + '&tk=' + encodeURIComponent(tk);
-  location.href = url;
 }
 </script>
 </body>

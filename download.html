@@ -267,7 +267,7 @@ function checkLogin() {
     return; 
   }
   
-  fetch('/api/submit', {
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({action: 'check_session', sessionToken: token})
@@ -300,7 +300,7 @@ function showMain() {
 }
 
 function fetchAndRenderFiles() {
-  fetch('/api/submit', {
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({action: 'get_download_stats'})
@@ -389,7 +389,7 @@ function startDownload(btn, idx) {
 
   // 上报下载明细（云函数会记录 IP / UA / 时间，用于排查异常下载量）
   try {
-    fetch('/api/submit', {
+    fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
