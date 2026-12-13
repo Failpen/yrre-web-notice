@@ -48,6 +48,10 @@ header { width: 100%; padding: 0.8rem 5%; display: flex; justify-content: space-
 .quota-label { color: #9a9aa5; font-size: 0.88rem; }
 .quota-val { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 1.05rem; color: #8b5cf6; font-weight: bold; }
 .quota-val.warn { color: #ff4a4a; }
+.card-quota { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin-right: 0.8rem; min-width: 74px; }
+.card-quota-label { font-size: 0.68rem; color: #888; white-space: nowrap; }
+.card-quota-val { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.95rem; color: #8b5cf6; font-weight: bold; white-space: nowrap; }
+.card-quota-val.warn { color: #ff4a4a; }
 .quota-tip { margin-top: 0.6rem; font-size: 0.76rem; color: #666; line-height: 1.6; }
 .quota-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #00ff66; margin-right: 6px; vertical-align: middle; }
 .quota-dot.bad { background: #ff4a4a; }
@@ -175,7 +179,7 @@ body.light-theme .auth-gate p { color: #666; }
     <div class="metal-panel quota-panel" id="quotaPanel">
       <div class="panel-title">下载额度通知</div>
       <div class="quota-row"><span class="quota-label">账户余额</span><span class="quota-val" id="quotaBalance">查询中…</span></div>
-      <div class="quota-row"><span class="quota-label">当前可下载次数</span><span class="quota-val" id="quotaTimes">--</span></div>
+      <div class="quota-row"><span class="quota-label">额度状态</span><span class="quota-val" id="quotaTimes">--</span></div>
       <div class="quota-tip" id="quotaTip"><span class="quota-dot" id="quotaDot"></span>每 30 秒自动刷新，以账户实际余额换算（163MB 单次约 ¥0.09）</div>
     </div>
 
@@ -206,6 +210,7 @@ var DOWNLOAD_FILES = [
     size: '约 163.6 MB',
     version: 'v0.15b',
     assetId: '687721306',
+    bytes: 163582744,
     sha256: 'f6babb5badc355afd031599d6ebc9a164f04d77c30c4af720b472fd6d82d1798'
   },
   {
@@ -214,6 +219,7 @@ var DOWNLOAD_FILES = [
     size: '约 35.6 MB',
     version: 'v1.8.2d',
     assetId: '687521599',
+    bytes: 35620011,
     sha256: '05dbd59d7e2561653bda590de676cd14658c31d2d1891ad42e0cf68dbd6b32e3'
   }
 ];
@@ -283,6 +289,25 @@ function showToast(msg) {
 
 var QUOTA_API = 'https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit';
 var quotaTimer = null;
+var quotaBalance = null;
+var PRICE_PER_GB = 0.5;
+
+function perFileCost(file) {
+  var bytes = Number(file.bytes) || 0;
+  return bytes / 1000000000 * PRICE_PER_GB;
+}
+
+function updateCardQuotas() {
+  DOWNLOAD_FILES.forEach(function (file, idx) {
+    var el = document.getElementById('quota-' + idx);
+    if (!el) return;
+    if (quotaBalance === null) { el.textContent = '--'; el.classList.remove('warn'); return; }
+    var cost = perFileCost(file);
+    var n = cost > 0 ? Math.floor(Math.max(0, quotaBalance) / cost) : 0;
+    el.textContent = n + ' 次';
+    el.classList.toggle('warn', n <= 0);
+  });
+}
 
 function refreshQuota() {
   var balEl = document.getElementById('quotaBalance');
@@ -303,15 +328,17 @@ function refreshQuota() {
       return;
     }
     var bal = parseFloat(j.balance);
+    quotaBalance = isFinite(bal) ? bal : null;
+    updateCardQuotas();
     balEl.textContent = '¥' + j.balance;
     balEl.classList.toggle('warn', bal <= 0);
-    var n = Number(j.times) || 0;
-    tEl.textContent = n + ' 次';
-    tEl.classList.toggle('warn', n <= 0);
-    if (dot) dot.className = 'quota-dot' + (n > 0 ? '' : ' bad');
+    var ok = bal > 0;
+    tEl.textContent = ok ? '正常' : '欠费';
+    tEl.classList.toggle('warn', !ok);
+    if (dot) dot.className = 'quota-dot' + (ok ? '' : ' bad');
     if (tipEl) {
-      tipEl.innerHTML = '<span class="quota-dot' + (n > 0 ? '' : ' bad') + '"></span>' +
-        (n > 0 ? '余额可用，每 30 秒自动刷新' : '余额不足或已欠费，下载将失败，请先充值');
+      tipEl.innerHTML = '<span class="quota-dot' + (ok ? '' : ' bad') + '"></span>' +
+        (ok ? '每 30 秒自动刷新，各包额度按自身体积单独换算' : '余额不足或已欠费，下载将失败，请先充值');
     }
   }).catch(function () {
     balEl.textContent = '网络异常';
@@ -403,6 +430,7 @@ function renderFiles() {
             '<span>总计下载: ' + totalStr + '</span>' +
           '</div>' +
         '</div>' +
+        '<div class="card-quota"><span class="card-quota-label">剩余可下载</span><span class="card-quota-val" id="quota-' + idx + '">--</span></div>' +
         '<button class="dl-btn" onclick="event.stopPropagation(); startDownload(this, ' + idx + ')">立即下载</button>' +
       '</div>' +
       '<div class="file-card-expand">' +
@@ -414,6 +442,7 @@ function renderFiles() {
       
     list.appendChild(card);
   });
+  updateCardQuotas();
 }
 
 function toggleExpand(idx) {
