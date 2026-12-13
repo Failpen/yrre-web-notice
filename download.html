@@ -186,7 +186,7 @@ var DOWNLOAD_FILES = [
   {
     name: 'BPA0.15B.zip',
     desc: '波西米亚计划 0.15b 测试版',
-    size: '获取中...',
+    size: '约 163.6 MB',
     version: 'v0.15b',
     assetId: '687721306',
     sha256: 'f6babb5badc355afd031599d6ebc9a164f04d77c30c4af720b472fd6d82d1798'
@@ -194,7 +194,7 @@ var DOWNLOAD_FILES = [
   {
     name: 'YRRE1.8.2D.zip',
     desc: 'YRRE复刻 1.8.2d 测试版',
-    size: '获取中...',
+    size: '约 35.6 MB',
     version: 'v1.8.2d',
     assetId: '687521599',
     sha256: '05dbd59d7e2561653bda590de676cd14658c31d2d1891ad42e0cf68dbd6b32e3'
@@ -316,24 +316,7 @@ function fetchAndRenderFiles() {
         });
       }
       
-      var promises = DOWNLOAD_FILES.map(function(file) {
-        return fetch('/api/download?action=get_info&assetId=' + file.assetId)
-          .then(function(r){ return r.json(); })
-          .then(function(infoData) {
-            if (infoData && infoData.success && infoData.size) {
-              var mb = infoData.size / 1024 / 1024;
-              file.size = '约 ' + mb.toFixed(1) + ' MB';
-            } else {
-              file.size = '未知';
-            }
-          }).catch(function(){
-            file.size = '未知';
-          });
-      });
-      
-      Promise.all(promises).then(function() {
-        renderFiles();
-      });
+      renderFiles();
       
     }).catch(function(){
       renderFiles();
@@ -385,9 +368,13 @@ function startDownload(btn, idx) {
   btn.textContent = '正在连接...';
   
   var token = localStorage.getItem(SESSION_KEY);
-  var downloadUrl = '/api/download?sessionToken=' + encodeURIComponent(token) + '&assetId=' + encodeURIComponent(file.assetId) + '&fileName=' + encodeURIComponent(file.name);
+  if (!token) {
+    btn.disabled = false;
+    btn.textContent = '立即下载';
+    alert('请先登录');
+    return;
+  }
 
-  // 上报下载明细（云函数会记录 IP / UA / 时间，用于排查异常下载量）
   try {
     fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
       method: 'POST',
@@ -401,12 +388,23 @@ function startDownload(btn, idx) {
     }).catch(function(){});
   } catch (e) {}
 
-  window.location.href = downloadUrl;
-  
-  setTimeout(function(){
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ action: 'download_link', sessionToken: token, assetId: file.assetId })
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if (j && j.success && j.url) {
+      window.location.href = j.url;
+    } else {
+      btn.disabled = false;
+      btn.textContent = '立即下载';
+      alert((j && j.error) || '下载失败');
+    }
+  }).catch(function(){
     btn.disabled = false;
     btn.textContent = '立即下载';
-  }, 3000);
+    alert('网络异常');
+  });
 }
 
 function esc(s) {
