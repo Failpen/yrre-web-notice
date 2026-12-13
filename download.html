@@ -290,6 +290,7 @@ function showToast(msg) {
 var QUOTA_API = 'https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit';
 var quotaTimer = null;
 var quotaBalance = null;
+var quotaReserve = 0.5;
 var PRICE_PER_GB = 0.5;
 
 function perFileCost(file) {
@@ -303,7 +304,8 @@ function updateCardQuotas() {
     if (!el) return;
     if (quotaBalance === null) { el.textContent = '--'; el.classList.remove('warn'); return; }
     var cost = perFileCost(file);
-    var n = cost > 0 ? Math.floor(Math.max(0, quotaBalance) / cost) : 0;
+    var usable = Math.max(0, quotaBalance - quotaReserve);
+    var n = cost > 0 ? Math.floor(usable / cost) : 0;
     el.textContent = n + ' 次';
     el.classList.toggle('warn', n <= 0);
   });
@@ -329,16 +331,18 @@ function refreshQuota() {
     }
     var bal = parseFloat(j.balance);
     quotaBalance = isFinite(bal) ? bal : null;
+    var rs = parseFloat(j.reserve);
+    if (isFinite(rs)) quotaReserve = rs;
     updateCardQuotas();
     balEl.textContent = '¥' + j.balance;
     balEl.classList.toggle('warn', bal <= 0);
-    var ok = bal > 0;
-    tEl.textContent = ok ? '正常' : '欠费';
+    var ok = bal - quotaReserve > 0;
+    tEl.textContent = ok ? '正常' : '已暂停';
     tEl.classList.toggle('warn', !ok);
     if (dot) dot.className = 'quota-dot' + (ok ? '' : ' bad');
     if (tipEl) {
       tipEl.innerHTML = '<span class="quota-dot' + (ok ? '' : ' bad') + '"></span>' +
-        (ok ? '每 30 秒自动刷新，各包额度按自身体积单独换算' : '余额不足或已欠费，下载将失败，请先充值');
+        (ok ? '每 30 秒刷新；余额低于 ¥' + quotaReserve.toFixed(2) + ' 时下载会自动暂停' : '余额已低于 ¥' + quotaReserve.toFixed(2) + '，下载已自动暂停，请先充值');
     }
   }).catch(function () {
     balEl.textContent = '网络异常';
