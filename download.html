@@ -42,6 +42,16 @@ header { width: 100%; padding: 0.8rem 5%; display: flex; justify-content: space-
 .hero h1 { font-family: 'Rajdhani', sans-serif; font-size: 3rem; color: #fff; letter-spacing: 3px; margin-bottom: 0.5rem; text-shadow: 0 0 20px rgba(138, 43, 226, 0.8), 2px 2px 2px #000; transition: color 0.4s, text-shadow 0.4s; }
 .hero p { font-size: 1rem; color: #a895c4; letter-spacing: 1px; transition: color 0.4s; }
 
+.quota-panel { margin-bottom: 1.2rem; }
+.quota-row { display: flex; align-items: baseline; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px dashed #2a2a33; }
+.quota-row:last-of-type { border-bottom: none; }
+.quota-label { color: #9a9aa5; font-size: 0.88rem; }
+.quota-val { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 1.05rem; color: #8b5cf6; font-weight: bold; }
+.quota-val.warn { color: #ff4a4a; }
+.quota-tip { margin-top: 0.6rem; font-size: 0.76rem; color: #666; line-height: 1.6; }
+.quota-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #00ff66; margin-right: 6px; vertical-align: middle; }
+.quota-dot.bad { background: #ff4a4a; }
+
 .warning-text { color: #ff4a4a; font-size: 0.9rem; font-weight: bold; margin-bottom: 1.5rem; padding-left: 1.5rem; line-height: 1.5; }
 
 .metal-panel { background: rgba(15, 12, 18, 0.85); border: 1px solid #333; border-top-color: #555; border-bottom-color: #000; box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 5px 15px rgba(0,0,0,0.6); border-radius: 4px; padding: 1.5rem; position: relative; overflow: hidden; display: flex; flex-direction: column; margin-bottom: 1.5rem; transition: all 0.4s; }
@@ -162,6 +172,13 @@ body.light-theme .auth-gate p { color: #666; }
 
     <div class="warning-text">本任务包为心灵终结公开免费同人任务，严禁任何形式剽窃与倒卖。</div>
 
+    <div class="metal-panel quota-panel" id="quotaPanel">
+      <div class="panel-title">下载额度通知</div>
+      <div class="quota-row"><span class="quota-label">账户余额</span><span class="quota-val" id="quotaBalance">查询中…</span></div>
+      <div class="quota-row"><span class="quota-label">当前可下载次数</span><span class="quota-val" id="quotaTimes">--</span></div>
+      <div class="quota-tip" id="quotaTip"><span class="quota-dot" id="quotaDot"></span>每 30 秒自动刷新，以账户实际余额换算（163MB 单次约 ¥0.09）</div>
+    </div>
+
     <div id="gate" style="display:none" class="metal-panel auth-gate">
       <h2>ACCESS DENIED</h2>
       <p>任务文件下载需要注册并登录账号。<br>登录后即可查看全部可下载文件。</p>
@@ -234,6 +251,10 @@ function toggleTheme() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  refreshQuota();
+  if (quotaTimer) clearInterval(quotaTimer);
+  quotaTimer = setInterval(refreshQuota, 30000);
+
   initTheme();
   
   const user = localStorage.getItem('username');
@@ -258,6 +279,44 @@ function showToast(msg) {
   t.classList.add('show');
   clearTimeout(t._timer);
   t._timer = setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+
+var QUOTA_API = 'https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit';
+var quotaTimer = null;
+
+function refreshQuota() {
+  var balEl = document.getElementById('quotaBalance');
+  var tEl = document.getElementById('quotaTimes');
+  var tipEl = document.getElementById('quotaTip');
+  var dot = document.getElementById('quotaDot');
+  if (!balEl) return;
+  fetch(QUOTA_API, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ action: 'dl_quota' })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.success) {
+      balEl.textContent = '查询失败';
+      balEl.classList.add('warn');
+      tEl.textContent = '--';
+      if (dot) dot.className = 'quota-dot bad';
+      return;
+    }
+    var bal = parseFloat(j.balance);
+    balEl.textContent = '¥' + j.balance;
+    balEl.classList.toggle('warn', bal <= 0);
+    var n = Number(j.times) || 0;
+    tEl.textContent = n + ' 次';
+    tEl.classList.toggle('warn', n <= 0);
+    if (dot) dot.className = 'quota-dot' + (n > 0 ? '' : ' bad');
+    if (tipEl) {
+      tipEl.innerHTML = '<span class="quota-dot' + (n > 0 ? '' : ' bad') + '"></span>' +
+        (n > 0 ? '余额可用，每 30 秒自动刷新' : '余额不足或已欠费，下载将失败，请先充值');
+    }
+  }).catch(function () {
+    balEl.textContent = '网络异常';
+    balEl.classList.add('warn');
+  });
 }
 
 function checkLogin() {
