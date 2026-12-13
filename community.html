@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eef0f4">
+<title>社区</title>
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+<link rel="dns-prefetch" href="https://fonts.loli.net">
+<link href="https://fonts.loli.net/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-bg: #eef0f4;
+  --c-bg-soft: #f4f5f7;
+  --c-card: #ffffff;
+  --c-border: #e3e5e7;
+  --c-border-soft: #f1f2f3;
+  --c-text: #18191c;
+  --c-text-body: #333333;
+  --c-text-sub: #61666d;
+  --c-text-muted: #9499a0;
+  --c-avatar-bg: #18191c;
+  --c-avatar-fg: #ffffff;
+  --c-avatar-2: #d0d3d8;
+  --c-btn-bg: #18191c;
+  --c-btn-fg: #ffffff;
+  --c-disabled: #cccccc;
+  --c-nav-bg: rgba(255, 255, 255, 0.95);
+  --c-shadow: rgba(0, 0, 0, 0.05);
+}
+[data-theme="dark"] {
+  --c-bg: #141414;
+  --c-bg-soft: #1c1c1c;
+  --c-card: #212121;
+  --c-border: #333333;
+  --c-border-soft: #2a2a2a;
+  --c-text: #ffffff;
+  --c-text-body: #f0f0f0;
+  --c-text-sub: #d8d8d8;
+  --c-text-muted: #b8b8b8;
+  --c-avatar-bg: #3a3a3a;
+  --c-avatar-fg: #e8e8e8;
+  --c-avatar-2: #3a3a3a;
+  --c-btn-bg: #4a4a4a;
+  --c-btn-fg: #ffffff;
+  --c-disabled: #4a4a4a;
+  --c-nav-bg: rgba(20, 20, 20, 0.92);
+  --c-shadow: rgba(0, 0, 0, 0.4);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overflow-x: hidden; width: 100%; background-color: var(--c-bg) !important; }
+body { color: var(--c-text); font-family: "Microsoft YaHei", sans-serif; padding: 0 0 2rem 0; line-height: 1.6; min-height: 100vh; user-select: none; }
+a, a:hover, a:visited, a:active { text-decoration: none !important; color: inherit; }
+.top-nav { width: 100%; background: var(--c-nav-bg); border-bottom: 1px solid var(--c-border); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 3%; height: 60px; gap: 15px; }
+.nav-left { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+.nav-logo { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--c-text); display: flex; align-items: center; gap: 8px; font-style: italic; white-space: nowrap; }
+.nav-logo img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3)); }
+.nav-links { display: flex; gap: 5px; }
+.nav-links a { font-size: 0.9rem; color: var(--c-text-sub); padding: 0.4rem 0.8rem; border-radius: 4px; transition: 0.3s; }
+.nav-links a.active { color: var(--c-text); font-weight: bold; background: var(--c-border); }
+.nav-center { flex: 1; max-width: 400px; position: relative; }
+.search-input { width: 100%; padding: 8px 16px; border-radius: 20px; border: 1px solid var(--c-border); background: var(--c-bg-soft); color: var(--c-text); caret-color: var(--c-text); outline: none; font-size: 0.9rem; transition: 0.3s; }
+.search-input::placeholder { color: var(--c-text-muted); }
+.search-input:focus { border-color: var(--c-text); background: var(--c-card); }
+.nav-right { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.badge { position: absolute; top: 0; right: 0; width: 8px; height: 8px; background: #ff4a4a; border-radius: 50%; display: none; }
+.badge.show { display: block; }
+.btn-outline { padding: 6px 16px; font-size: 0.9rem; background: var(--c-card); color: var(--c-text-sub); border: 1px solid var(--c-border); border-radius: 6px; cursor: pointer; position: relative; white-space: nowrap; }
+.btn-submit { padding: 6px 16px; font-size: 0.9rem; background: var(--c-btn-bg); color: var(--c-btn-fg); border: none; border-radius: 6px; cursor: pointer; font-weight: bold; white-space: nowrap; }
+
+.mute-banner { display: none; width: 100%; background: #ff4a4a; color: var(--c-card); text-align: center; padding: 12px; font-size: 0.95rem; font-weight: bold; position: sticky; top: 60px; z-index: 99; box-shadow: 0 2px 10px rgba(255, 74, 74, 0.3); }
+
+.site-notice-bar { display: none; background: var(--c-card); color: #ff4a4a; padding: 10px 20px; font-size: 0.9rem; border-bottom: 1px solid var(--c-border); text-align: center; font-weight: bold; }
+
+.main-container { max-width: 1000px; margin: 20px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+
+.category-bar { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 5px; scrollbar-width: none; }
+.category-bar::-webkit-scrollbar { display: none; }
+.category-btn { padding: 6px 16px; border-radius: 20px; background: var(--c-card); color: var(--c-text-sub); font-size: 0.9rem; cursor: pointer; white-space: nowrap; border: 1px solid var(--c-border); transition: 0.2s; }
+.category-btn.active { background: var(--c-btn-bg); color: var(--c-btn-fg); border-color: var(--c-btn-bg); font-weight: bold; }
+
+.red-packet-bar { display: flex; flex-direction: column; gap: 10px; }
+.red-packet-card { background: linear-gradient(135deg, #ff4a4a, #d9363e); border-radius: 8px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; color: #ffffff; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 74, 74, 0.2); transition: transform 0.2s; position: relative; overflow: hidden; }
+.red-packet-card:hover { transform: translateY(-2px); }
+.red-packet-icon { width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+.red-packet-info { flex: 1; margin-left: 15px; display: flex; flex-direction: column; }
+.red-packet-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 4px; color: #ffffff; }
+.red-packet-sub { font-size: 0.85rem; opacity: 0.9; color: #ffffff; }
+.red-packet-status { font-size: 0.85rem; background: rgba(0,0,0,0.2); padding: 4px 10px; border-radius: 20px; white-space: nowrap; color: #ffffff; }
+.red-packet-status.grabbed { background: rgba(255,255,255,0.25); color: #ffffff; }
+.red-packet-status.sold-out { background: rgba(0,0,0,0.35); color: #ffffff; }
+.red-packet-card.is-grabbed { background: linear-gradient(135deg, #8a5a5a, #6e4444); color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.red-packet-card.is-grabbed .red-packet-icon { opacity: 0.6; }
+.red-packet-card.is-grabbed .red-packet-title,
+.red-packet-card.is-grabbed .red-packet-sub,
+.red-packet-card.is-grabbed .red-packet-status { color: #ffffff; }
+.red-packet-card::after { content: ''; position: absolute; right: -20px; top: -20px; width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000; opacity: 0; visibility: hidden; pointer-events: none; transition: 0.3s; padding: 1rem; }
+.modal-overlay.show { opacity: 1; visibility: visible; pointer-events: auto; }
+.modal-box { background: var(--c-card); border-radius: 8px; width: 100%; max-width: 600px; display: flex; flex-direction: column; max-height: 90vh; transform: translateY(20px); transition: 0.3s; }
+.modal-overlay.show .modal-box { transform: translateY(0); }
+.modal-header { padding: 16px 20px; border-bottom: 1px solid var(--c-border-soft); display: flex; justify-content: space-between; font-weight: bold; }
+.modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+.form-group { margin-bottom: 16px; }
+.form-group select, .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--c-border); border-radius: 6px; outline: none; font-family: inherit; background: var(--c-card); color: var(--c-text); caret-color: var(--c-text); }
+.form-group select option { background: var(--c-card); color: var(--c-text); }
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--c-text-muted); }
+.form-group textarea { height: 120px; resize: vertical; }
+.modal-footer { padding: 16px 20px; border-top: 1px solid var(--c-border-soft); display: flex; justify-content: flex-end; gap: 12px; }
+.btn-cancel { padding: 8px 20px; background: var(--c-bg-soft); color: var(--c-text); border-radius: 6px; border: none; cursor: pointer; }
+.btn-primary { padding: 8px 20px; background: var(--c-btn-bg); color: var(--c-btn-fg); border-radius: 6px; border: none; cursor: pointer; }
+
+.red-packet-modal { background: #d9363e; border-radius: 12px; width: 100%; max-width: 340px; display: flex; flex-direction: column; position: relative; overflow: hidden; text-align: center; color: #ffffff; }
+.rp-header { padding: 30px 20px 20px; position: relative; }
+.rp-sender { font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.rp-avatar { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.rp-msg { font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; }
+.rp-btn { width: 80px; height: 80px; background: #ffd700; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: #d9363e; margin: 0 auto; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: transform 0.2s; border: none; outline: none; }
+.rp-btn:active { transform: scale(0.95); }
+.rp-btn.opened { pointer-events: none; background: rgba(255,255,255,0.2); color: #ffffff; box-shadow: none; }
+.rp-amount { font-size: 2.5rem; font-weight: bold; color: #ffd700; margin-bottom: 10px; display: none; }
+.rp-amount span { font-size: 1rem; margin-left: 5px; }
+.rp-status { font-size: 0.9rem; opacity: 0.9; margin-bottom: 10px; }
+.rp-remain { font-size: 0.85rem; opacity: 0.8; margin-bottom: 10px; display: none; }
+.rp-list-title { font-size: 0.85rem; text-align: left; padding: 10px 20px; background: rgba(0,0,0,0.1); }
+.rp-list { max-height: 200px; overflow-y: auto; padding: 10px 20px; text-align: left; }
+.rp-list-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.2); font-size: 0.9rem; }
+.rp-list-item:last-child { border-bottom: none; }
+.rp-list-item .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-list-item .time { font-size: 0.75rem; opacity: 0.7; margin: 0 10px; }
+.rp-list-item .amt { font-weight: bold; }
+.rp-close { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; opacity: 0.7; z-index: 10; padding: 5px; }
+
+.post-image { max-width: 100%; max-height: 400px; border-radius: 6px; object-fit: contain; }
+.feed-card { background: var(--c-card); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: relative; }
+.feed-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.feed-header-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
+.feed-menu-btn { cursor: pointer; color: var(--c-text-muted); font-size: 1.2rem; font-weight: bold; padding: 0 10px; line-height: 1; user-select: none; }
+.feed-menu-btn:hover { color: var(--c-text); }
+.feed-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--c-avatar-bg); color: var(--c-avatar-fg); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; flex-shrink: 0; }
+.feed-meta { display: flex; flex-direction: column; }
+.feed-author { font-size: 1rem; font-weight: bold; color: var(--c-text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.feed-time { font-size: 0.8rem; color: var(--c-text-muted); }
+.feed-title { font-size: 1.2rem; font-weight: bold; color: var(--c-text); margin-top: 4px; word-break: break-all; }
+.feed-content { font-size: 0.95rem; color: var(--c-text-body); word-break: break-all; line-height: 1.6; }
+.image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 8px; }
+.feed-image { width: 100%; max-height: 300px; border-radius: 6px; object-fit: cover; cursor: zoom-in; }
+.feed-actions { display: flex; gap: 20px; border-top: 1px solid var(--c-border-soft); padding-top: 12px; margin-top: 8px; font-size: 0.9rem; color: var(--c-text-muted); }
+.feed-action-btn { display: flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.2s; }
+.feed-action-btn:hover { color: var(--c-text); }
+.feed-action-btn.active-like { color: #ff6699; }
+.feed-action-btn.active-fav { color: #ff9d00; }
+.comment-section { margin-top: 10px; background: var(--c-bg-soft); padding: 15px; border-radius: 8px; }
+.comment-input-area { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; position: relative; }
+.comment-input-top { display: flex; gap: 10px; align-items: flex-start; }
+.comment-input-top textarea { flex: 1; padding: 10px; border: 1px solid var(--c-border); border-radius: 6px; font-size: 0.9rem; resize: vertical; min-height: 60px; height: 60px; outline: none; background: var(--c-card); color: var(--c-text); caret-color: var(--c-text); transition: height 0.2s; }
+.comment-input-top textarea::placeholder { color: var(--c-text-muted); }
+.comment-input-top textarea:focus { border-color: var(--c-text); height: 100px; }
+.comment-input-top textarea:disabled { background: var(--c-bg-soft); cursor: not-allowed; border-color: var(--c-border); color: var(--c-text-muted); }
+.comment-tools { display: flex; gap: 10px; align-items: center; font-size: 0.9rem; color: var(--c-text-sub); }
+.comment-tools span { cursor: pointer; font-weight: bold; }
+.comment-tools span:hover { color: var(--c-text); }
+.comment-submit-btn { padding: 0 16px; height: 60px; background: var(--c-btn-bg); color: var(--c-btn-fg); border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.comment-submit-btn:disabled { background: var(--c-disabled); color: var(--c-text-muted); cursor: not-allowed; }
+.comment-list { display: flex; flex-direction: column; gap: 20px; }
+.comment-item { display: flex; gap: 10px; font-size: 0.9rem; position: relative; flex-direction: column; }
+.comment-main { display: flex; gap: 10px; width: 100%; }
+.comment-item .avatar-sm { width: 32px; height: 32px; border-radius: 50%; background: var(--c-border); display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; cursor: pointer; }
+.comment-body { flex: 1; min-width: 0; }
+.comment-user { color: var(--c-text-muted); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.comment-user span { color: var(--c-text-sub); font-weight: bold; cursor: pointer; }
+.comment-text { color: var(--c-text); margin-bottom: 4px; word-break: break-all; }
+.comment-actions { display: flex; gap: 15px; color: var(--c-text-muted); font-size: 0.8rem; align-items: center; }
+.comment-actions span { cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.comment-actions span:hover { color: var(--c-text); }
+.comment-actions .active-like { color: #ff6699; }
+.comment-actions .active-dislike { color: var(--c-text); }
+.sub-comments { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; margin-left: 42px; }
+.sub-comment { display: flex; gap: 8px; font-size: 0.85rem; padding-left: 12px; border-left: 2px solid var(--c-border); }
+.sub-comment .avatar-xs { width: 24px; height: 24px; border-radius: 50%; background: var(--c-avatar-2); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; flex-shrink: 0; cursor: pointer; }
+.sub-comment .reply-content { color: var(--c-text); word-break: break-all; margin-bottom: 4px; }
+.sub-comment .reply-user { color: var(--c-text-sub); font-weight: bold; cursor: pointer; }
+.sub-comment .reply-to-user { color: var(--c-text-sub); font-weight: bold; }
+.sub-comment .reply-actions { display: flex; gap: 10px; color: var(--c-text-muted); font-size: 0.75rem; }
+.sub-comment .reply-actions span { cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.sub-comment .reply-actions span:hover { color: var(--c-text); }
+.sub-comment .reply-actions .active-like { color: #ff6699; }
+.inline-reply-box { display: none; margin-top: 10px; flex-direction: column; gap: 6px; margin-left: 42px; }
+.inline-reply-box.active { display: flex; }
+.inline-reply-box textarea { width: 100%; height: 60px; padding: 8px; border: 1px solid var(--c-border); border-radius: 4px; outline: none; font-size: 0.85rem; resize: vertical; background: var(--c-card); color: var(--c-text); caret-color: var(--c-text); }
+.inline-reply-box textarea::placeholder { color: var(--c-text-muted); }
+.inline-reply-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.btn-cancel-reply { background: transparent; border: none; color: var(--c-text-sub); font-size: 0.8rem; cursor: pointer; }
+.btn-submit-reply { background: var(--c-btn-bg); color: var(--c-btn-fg); border: none; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; }
+.folded-comment { background: var(--c-border); border-radius: 6px; padding: 6px 12px; font-size: 0.8rem; color: var(--c-text-muted); cursor: pointer; display: inline-block; margin-bottom: 5px; }
+.highlight-at { color: #0077ff; font-weight: bold; }
+.comment-imgs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.comment-imgs img { max-width: 120px; max-height: 120px; border-radius: 4px; cursor: zoom-in; object-fit: cover; }
+.upload-box { width: 80px; height: 80px; border: 1px dashed var(--c-border); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: var(--c-text-muted); transition: 0.2s; margin-top: 8px; }
+.upload-box:hover { border-color: var(--c-text); color: var(--c-text); }
+.upload-box span { font-size: 0.75rem; margin-top: 4px; }
+.context-menu { position: fixed; background: var(--c-card); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 8px 0; z-index: 30000; display: none; flex-direction: column; min-width: 140px; border: 1px solid var(--c-border); }
+.context-menu.show { display: flex; }
+.context-menu-item { padding: 10px 20px; font-size: 0.9rem; cursor: pointer; color: var(--c-text); text-align: center; }
+.context-menu-item:hover { background: var(--c-bg-soft); }
+.context-menu-item.danger { color: #ff4a4a; }
+.at-user-list { max-height: 200px; overflow-y: auto; border: 1px solid var(--c-border); border-radius: 6px; margin-top: 10px; }
+.at-user-item { padding: 10px; cursor: pointer; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid var(--c-border-soft); }
+.at-user-item:hover { background: var(--c-bg-soft); }
+.at-user-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--c-avatar-bg); color: var(--c-avatar-fg); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+.at-user-info { display: flex; flex-direction: column; }
+.at-user-name { font-weight: bold; font-size: 0.9rem; }
+.at-user-uid { font-size: 0.75rem; color: var(--c-text-muted); }
+.badge-cert-blue { display: inline-block; background: #00a1d6; color: var(--c-card); font-size: 0.7rem; padding: 0 4px; border-radius: 4px; margin-left: 5px; vertical-align: middle; font-weight: normal; }
+.badge-cert-yellow { display: inline-block; background: #ffb800; color: var(--c-card); font-size: 0.7rem; padding: 0 4px; border-radius: 4px; margin-left: 5px; vertical-align: middle; font-weight: normal; }
+@media (max-width: 600px) {
+  .top-nav { padding: 0 12px; gap: 8px; }
+  .nav-logo { font-size: 1.1rem; }
+  .nav-logo img { width: 26px; height: 26px; }
+  .nav-links { display: none; }
+  .nav-center { max-width: 120px; }
+  .search-input { padding: 6px 10px; font-size: 0.8rem; }
+  .nav-right { gap: 6px; }
+  .btn-outline, .btn-submit { padding: 4px 10px; font-size: 0.8rem; }
+  .feed-card { padding: 16px; }
+  .comment-section { padding: 12px; }
+  .comment-input-top { gap: 8px; }
+  .comment-submit-btn { padding: 0 12px; font-size: 0.85rem; }
+  .sub-comment { padding-left: 8px; margin-left: 4px; }
+  .inline-reply-box { margin-left: 0 !important; }
+}
+</style>
+</head>
+<body>
+<script>
+// 主题：在首屏渲染前同步应用，避免深色模式下「唰一下全白」的闪烁。
+// 与 profile.html 共用同一个 localStorage 键，切了夜间模式进社区保持一致。
+(function () {
+  try {
+    var t = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+
+<div class="top-nav">
+  <div class="nav-left">
+    <a href="./index.html" class="nav-logo">
+      <img src="./logo.png" alt="Logo">
+      <span>Bohemia Project</span>
+    </a>
+    <div class="nav-links">
+      <a href="./community.html" class="active">社区</a>
+    </div>
+  </div>
+  
+  <div class="nav-center">
+    <input type="text" id="searchInput" class="search-input" placeholder="搜索动态..." onkeyup="handleSearch(event)">
+  </div>
+
+  <div class="nav-right">
+    <button class="btn-outline" id="themeToggleBtn" onclick="toggleTheme()" title="切换夜间模式" style="width:36px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;">
+      <svg id="themeIcon" viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+    </button>
+    <button class="btn-outline" id="btnGoMyPosts" onclick="window.location.href='./my-posts.html'">
+      我的
+      <div class="badge" id="notifyBadge"></div>
+    </button>
+    <button class="btn-submit" id="btnOpenPostModal">发帖</button>
+  </div>
+</div>
+
+<div class="mute-banner" id="muteBanner"></div>
+<div class="site-notice-bar" id="siteNoticeBar"></div>
+
+<div class="main-container">
+  <div class="category-bar" id="categoryBar"></div>
+  <div class="red-packet-bar" id="redPacketContainer"></div>
+  <div id="postListContainer">
+    <div class="empty-tip" style="text-align:center;color:var(--c-text-muted);padding:40px;">正在加载动态...</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="postModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span id="postModalTitle">发布新动态</span>
+      <span style="cursor:pointer;" onclick="closePostModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editPostId" value="">
+      <div class="form-group">
+        <input type="text" id="postTitle" placeholder="标题 (最多50字)" maxlength="50">
+      </div>
+      <div class="form-group">
+        <select id="postCategory" style="appearance: none; background-color: var(--c-card); color: var(--c-text); border: 1px solid var(--c-border); border-radius: 6px; padding: 0.7rem 2.2rem 0.7rem 0.9rem; width: 100%; font-size: 0.95rem; font-family: inherit; outline: none; cursor: pointer; background-image: url('data:image/svg+xml;utf8,<svg fill=\'%239499a0\' height=\'24\' viewBox=\'0 0 24 24\' width=\'24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/><path d=\'M0 0h24v24H0z\' fill=\'none\'/></svg>'); background-repeat: no-repeat; background-position: right 8px center;"></select>
+      </div>
+      <div class="form-group">
+        <textarea id="postContent" placeholder="分享你的想法... 支持 @用户名" oninput="checkAtInput(event)"></textarea>
+      </div>
+      <div class="form-group">
+        <input type="file" id="postImages" accept="image/*" multiple style="display: none;" onchange="handleImageUpload(this)">
+        <div class="upload-box" onclick="document.getElementById('postImages').click()">
+          <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>最多九张</span>
+        </div>
+        <div class="preview-imgs" id="imagePreviewContainer" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="submitPost(true)">存草稿</button>
+      <button class="btn-primary" onclick="submitPost(false)">发布</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="imgViewer" onclick="this.classList.remove('show')" style="background: rgba(0,0,0,0.9);">
+  <img id="imgViewerSrc" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+</div>
+
+<div class="modal-overlay" id="alertModal">
+  <div class="modal-box" style="max-width: 320px; text-align: center;">
+    <div class="modal-header" style="justify-content: center; border: none; padding-bottom: 0;"><span id="alertTitle">提示</span></div>
+    <div class="modal-body" id="alertMsg" style="padding: 10px;"></div>
+    <div class="modal-footer" style="justify-content: center; border: none;">
+      <button class="btn-primary" id="alertConfirmBtn">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box" style="max-width: 320px; text-align: center;">
+    <div class="modal-header" style="justify-content: center; border: none; padding-bottom: 0;"><span id="confirmTitle">确认</span></div>
+    <div class="modal-body" id="confirmMsg" style="padding: 10px;"></div>
+    <div class="modal-footer" style="justify-content: center; border: none;">
+      <button class="btn-cancel" onclick="closeConfirm()">取消</button>
+      <button class="btn-primary" id="confirmBtn">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="promptModal">
+  <div class="modal-box" style="max-width: 360px;">
+    <div class="modal-header"><span id="promptTitle">输入</span></div>
+    <div class="modal-body">
+      <div id="promptTargetInfo" style="display:none; background:var(--c-bg-soft); border:1px solid var(--c-border); border-radius:6px; padding:12px; margin-bottom:12px; font-size:0.85rem; word-break:break-all; line-height:1.5;"></div>
+      <textarea id="promptInput" style="width:100%; height:80px; padding:10px; border:1px solid var(--c-border); border-radius:6px; outline:none; resize:none; background:var(--c-card); color:var(--c-text); caret-color:var(--c-text);" placeholder="请输入理由..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="document.getElementById('promptModal').classList.remove('show')">取消</button>
+      <button class="btn-primary" id="promptBtn">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="atModal">
+  <div class="modal-box" style="max-width: 320px; max-height: 80vh;">
+    <div class="modal-header"><span>@ 找人</span><span style="cursor:pointer;" onclick="document.getElementById('atModal').classList.remove('show')">&times;</span></div>
+    <div class="modal-body" style="padding: 15px;">
+      <input type="text" id="atSearchInput" placeholder="输入UID、用户名或邮箱..." style="width:100%; padding:8px; border:1px solid #e3e5e7; border-radius:6px; outline:none;" oninput="searchAtUsers(this.value)">
+      <div class="at-user-list" id="atUserList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="redPacketModal" onclick="closeRedPacketModal(event)">
+  <div class="red-packet-modal" onclick="event.stopPropagation()">
+    <div class="rp-close" onclick="closeRedPacketModal(event)">&times;</div>
+    <div class="rp-header">
+      <div class="rp-sender">
+        <div class="rp-avatar">管</div>
+        <span>管理员 的红包</span>
+      </div>
+      <div class="rp-msg" id="rpMsg">恭喜发财，大吉大利</div>
+      <div class="rp-amount" id="rpAmount">0 <span id="rpUnit">积分</span></div>
+      <button class="rp-btn" id="rpOpenBtn" onclick="handleGrabRedPacket()">開</button>
+      <div class="rp-status" id="rpStatus"></div>
+      <div class="rp-remain" id="rpRemain"></div>
+    </div>
+    <div class="rp-list-title" id="rpListTitle">已领取记录</div>
+    <div class="rp-list" id="rpList"></div>
+  </div>
+</div>
+
+<div class="context-menu" id="contextMenu"></div>
+
+<script>
+const userEmail = localStorage.getItem('userEmail');
+const userToken = localStorage.getItem('userToken') || localStorage.getItem('sessionToken');
+let currentPostImages = [];
+let searchKeyword = '';
+let currentCategory = '全部';
+let replyTarget = { email: '', name: '', parentId: '' };
+let currentCommentImages = [];
+let currentAtTargetInput = '';
+let currentPageTarget = 'post';
+let currentPostId = '';
+let currentCommentId = '';
+let longPressTimer = null;
+let isLongPress = false;
+let pressStartX = 0;
+let pressStartY = 0;
+let postsData = [];
+// 分页状态：currentPage 从 1 开始，hasMore 由后端返回
+let currentPage = 1;
+const PAGE_SIZE = 20;
+let hasMorePosts = false;
+let isLoadingMore = false;
+let commentDrafts = {};
+let replyDrafts = {};
+// 草稿持久化：刷新/切分类后不丢。用 try/catch 包住，隐私模式下 localStorage 可能不可用。
+const DRAFT_KEY = 'community_drafts_v1';
+try {
+  const savedDrafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+  if (savedDrafts && typeof savedDrafts === 'object') {
+    commentDrafts = savedDrafts.comment || {};
+    replyDrafts = savedDrafts.reply || {};
+  }
+} catch (e) { commentDrafts = {}; replyDrafts = {}; }
+
+function persistDrafts() {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ comment: commentDrafts, reply: replyDrafts }));
+  } catch (e) {}
+}
+let isMuted = false;
+let muteUntil = 0;
+let userUid = '';
+
+let currentRedPacket = null;
+let allActiveRedPackets = [];
+
+let globalConfig = { postCategories: [], siteNotice: { isOpen: false, content: '' } };
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// ===== 主题切换（与 profile.html 共用 localStorage.theme）=====
+const sunIconSvg = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"/>';
+const moonIconSvg = '<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>';
+
+function updateThemeIcon(theme) {
+  const icon = document.getElementById('themeIcon');
+  if (icon) icon.innerHTML = theme === 'dark' ? sunIconSvg : moonIconSvg;
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+  updateThemeIcon(next);
+}
+
+function escapeHTML(str) {
+  // 只有 null / undefined 才算空。原来写 if (!str) 会把数字 0 也当成空，
+  // 导致「积分 0」「点赞 0」这类字段显示成空白。
+  if (str === undefined || str === null) return '';
+  return String(str).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
+}
+
+function safeDateString(dateVal) {
+  if (!dateVal) return '未知时间';
+  try {
+    const d = new Date(dateVal);
+    if (isNaN(d.getTime())) return '未知时间';
+    return d.toLocaleString();
+  } catch (e) {
+    return '未知时间';
+  }
+}
+
+function formatContent(text) {
+  if (!text) return '';
+  let safe = escapeHTML(text);
+  let lines = safe.split('\n');
+  let cleanLines = [];
+  
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i].replace(/^[\s\u3000]+|[\s\u3000]+$/g, '');
+    if (line !== '') {
+      cleanLines.push(line);
+    } else {
+      if (cleanLines.length > 0 && cleanLines[cleanLines.length - 1] !== '') {
+        cleanLines.push('');
+      }
+    }
+  }
+  if (cleanLines.length > 0 && cleanLines[cleanLines.length - 1] === '') {
+    cleanLines.pop();
+  }
+  
+  let clean = cleanLines.join('\n');
+  clean = clean.replace(/\n/g, '<br>');
+  return clean.replace(/(@[\w\u4e00-\u9fa5-]+)/g, (match, p1) => {
+    let uname = p1.substring(1);
+    return `<span class="highlight-at" style="cursor:pointer;" onclick="event.stopPropagation(); goToUserProfile('${uname}')">${p1}</span>`;
+  });
+}
+
+function renderCert(cert) {
+  if (!cert || !cert.title || !cert.type) return '';
+  const cls = cert.type === 'blue' ? 'badge-cert-blue' : 'badge-cert-yellow';
+  return `<span class="${cls}">${escapeHTML(cert.title)}</span>`;
+}
+
+// 头像渲染：有已审核头像则显示图片，否则回退昵称首字母
+function renderAvatar(name, avatar, cls) {
+  const initial = escapeHTML(name || '?').charAt(0).toUpperCase();
+  if (avatar) {
+    return `<div class="${cls}" style="padding:0; overflow:hidden;"><img src="${escapeHTML(avatar)}" alt="" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;"></div>`;
+  }
+  return `<div class="${cls}">${initial}</div>`;
+}
+
+function showAlert(msg) {
+  document.getElementById('alertMsg').innerText = msg;
+  document.getElementById('alertModal').classList.add('show');
+  
+  const btn = document.getElementById('alertConfirmBtn');
+  const newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  newBtn.addEventListener('click', () => {
+    document.getElementById('alertModal').classList.remove('show');
+    if (msg.includes('登录')) {
+      window.location.href = './index.html';
+    }
+  });
+}
+
+function showConfirm(title, msg, callback) {
+  document.getElementById('confirmTitle').innerText = title;
+  document.getElementById('confirmMsg').innerText = msg;
+  document.getElementById('confirmModal').classList.add('show');
+  const btn = document.getElementById('confirmBtn');
+  const newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  newBtn.onclick = () => {
+    closeConfirm();
+    callback();
+  };
+}
+function closeConfirm() { document.getElementById('confirmModal').classList.remove('show'); }
+
+function showPrompt(title, callback, targetInfo = null) {
+  document.getElementById('promptTitle').innerText = title;
+  document.getElementById('promptInput').value = '';
+  
+  const infoBox = document.getElementById('promptTargetInfo');
+  if (targetInfo) {
+    infoBox.innerHTML = `
+      <div style="color:var(--c-text); margin-bottom: 6px; font-weight: bold;">举报对象：${targetInfo.type}</div>
+      <div style="color:var(--c-text-sub); margin-bottom: 2px;">发言人：${escapeHTML(targetInfo.name)}</div>
+      <div style="color:var(--c-text-sub);">UID：${escapeHTML(targetInfo.uid)}</div>
+      <div style="color:var(--c-text-sub); margin-top: 8px; padding-top:8px; border-top:1px dashed var(--c-border); max-height:80px; overflow-y:auto;">
+        <span style="font-weight:bold;">内容：</span>${escapeHTML(targetInfo.content)}
+      </div>
+    `;
+    infoBox.style.display = 'block';
+  } else {
+    infoBox.style.display = 'none';
+  }
+  
+  document.getElementById('promptModal').classList.add('show');
+  const btn = document.getElementById('promptBtn');
+  const newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  newBtn.onclick = () => {
+    const val = document.getElementById('promptInput').value.trim();
+    document.getElementById('promptModal').classList.remove('show');
+    callback(val);
+  };
+}
+
+function openImageViewer(src) {
+  document.getElementById('imgViewerSrc').src = src;
+  document.getElementById('imgViewer').classList.add('show');
+}
+
+function handleSearch(e) {
+  if (e.key === 'Enter') {
+    searchKeyword = e.target.value.trim();
+    currentPage = 1;   // 换搜索词必须回到第 1 页，否则会从中间页开始
+    loadPosts();
+  }
+}
+
+function closeRedPacketModal(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('redPacketModal').classList.remove('show');
+}
+
+async function loadGlobalConfig() {
+  try {
+    const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'get_global_config' }) });
+    const result = await res.json();
+    if (result.success && result.data) {
+      globalConfig = result.data;
+      
+      if (globalConfig.siteNotice && globalConfig.siteNotice.isOpen && globalConfig.siteNotice.content) {
+        const noticeBar = document.getElementById('siteNoticeBar');
+        noticeBar.textContent = globalConfig.siteNotice.content;
+        noticeBar.style.display = 'block';
+      }
+
+      const cats = globalConfig.postCategories || [];
+      const allCats = ['全部', ...cats];
+      const catBar = document.getElementById('categoryBar');
+      catBar.innerHTML = allCats.map(c => `<div class="category-btn ${c === '全部' ? 'active' : ''}" onclick="switchCategory('${c}')">${escapeHTML(c)}</div>`).join('');
+      
+      const postCatSelect = document.getElementById('postCategory');
+      postCatSelect.innerHTML = cats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+      if (cats.length === 0) postCatSelect.innerHTML = '<option value="闲聊">闲聊</option>';
+    }
+  } catch(e) {}
+}
+
+function switchCategory(cat) {
+  currentCategory = cat;
+  currentPage = 1;   // 换分类必须回到第 1 页
+  document.querySelectorAll('.category-btn').forEach(el => {
+    el.classList.toggle('active', el.textContent === cat);
+  });
+  loadPosts();
+}
+
+async function checkUserMuteStatus() {
+  if (!userEmail) return;
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'get_profile', email: userEmail, userToken: userToken })
+    });
+    const result = await res.json();
+    if (result.success && result.user) {
+      muteUntil = result.user.muteUntil || 0;
+      userUid = result.user.uid || '';
+      updateMuteUI();
+    }
+  } catch (e) {}
+}
+
+function updateMuteUI() {
+  const now = Date.now();
+  let msg = '';
+  if (muteUntil === -1) {
+    isMuted = true;
+    msg = '您已被管理员永久封禁，无法发帖和评论。';
+  } else if (muteUntil > now) {
+    isMuted = true;
+    const dateStr = safeDateString(muteUntil);
+    msg = `您已被管理员禁言，解禁时间：${dateStr}，期间无法发帖和评论。`;
+  } else {
+    isMuted = false;
+  }
+
+  const banner = document.getElementById('muteBanner');
+  const btn = document.getElementById('btnOpenPostModal');
+  if (isMuted) {
+    banner.innerText = msg;
+    banner.style.display = 'block';
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'not-allowed';
+  } else {
+    banner.style.display = 'none';
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+  }
+}
+
+document.getElementById('btnOpenPostModal').addEventListener('click', () => {
+  if (!userEmail || !userToken) return showAlert('请先回主页登录！');
+  if (isMuted) {
+    if (muteUntil === -1) return showAlert('您已被管理员永久封禁，无法发帖。');
+    return showAlert(`您已被管理员禁言，解禁时间：${safeDateString(muteUntil)}，期间无法发帖。`);
+  }
+  const editData = localStorage.getItem('edit_post_data');
+  if (editData) {
+    const p = JSON.parse(editData);
+    document.getElementById('postModalTitle').innerText = '编辑动态';
+    document.getElementById('editPostId').value = p._id;
+    document.getElementById('postTitle').value = p.title;
+    document.getElementById('postContent').value = p.content;
+    if (p.category) document.getElementById('postCategory').value = p.category;
+    currentPostImages = p.images || [];
+    renderPreview();
+    localStorage.removeItem('edit_post_data');
+  } else {
+    document.getElementById('postModalTitle').innerText = '发布新动态';
+    document.getElementById('editPostId').value = '';
+    document.getElementById('postTitle').value = '';
+    document.getElementById('postContent').value = '';
+    if (document.getElementById('postCategory').options.length > 0) {
+      document.getElementById('postCategory').selectedIndex = 0;
+    }
+    currentPostImages = [];
+    renderPreview();
+  }
+  document.getElementById('postModal').classList.add('show');
+});
+
+function closePostModal() { document.getElementById('postModal').classList.remove('show'); }
+
+// ===== 图片处理：统一走 canvas 压缩 =====
+// 所有格式（含 GIF）都压缩成 JPEG，GIF 会变成静态图。
+// 原因：云函数请求体上限 3MB，GIF 不压缩转 base64 后会超限导致发布失败。
+function readImageAsBase64(file, maxWidth, quality, onDone, onError) {
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      let w = img.width, h = img.height;
+      if (w > maxWidth) { h = Math.round(h * maxWidth / w); w = maxWidth; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      onDone(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = function() { onError('图片解码失败'); };
+    img.src = e.target.result;
+  };
+  reader.onerror = function() { onError('读取失败'); };
+  reader.readAsDataURL(file);
+}
+
+function handleImageUpload(input) {
+  const files = input.files;
+  if (!files.length) return;
+  if (currentPostImages.length + files.length > 9) return showAlert('最多只能上传9张图片');
+  
+  for (let i = 0; i < files.length; i++) {
+    readImageAsBase64(files[i], 600, 0.8,
+      (base64) => { currentPostImages.push(base64); renderPreview(); },
+      (msg) => showAlert(msg)
+    );
+  }
+  input.value = '';
+}
+
+function renderPreview() {
+  const c = document.getElementById('imagePreviewContainer');
+  c.innerHTML = currentPostImages.map((src, i) => `
+    <div style="position:relative;">
+      <img src="${src}" style="width:60px;height:60px;object-fit:cover;border-radius:4px;">
+      <span style="position:absolute;top:-5px;right:-5px;background:red;color:#fff;border-radius:50%;width:16px;height:16px;font-size:12px;line-height:16px;text-align:center;cursor:pointer;" onclick="currentPostImages.splice(${i},1);renderPreview()">×</span>
+    </div>
+  `).join('');
+}
+
+async function submitPost(isDraft) {
+  if (isMuted && !isDraft) return showAlert('您当前处于禁言/封禁状态，无法发帖。');
+  const title = document.getElementById('postTitle').value.trim();
+  const content = document.getElementById('postContent').value.trim();
+  const category = document.getElementById('postCategory').value;
+  const editId = document.getElementById('editPostId').value;
+  
+  if (!title && !content) return showAlert('内容不能为空');
+  
+  const btn = document.querySelector('#postModal .btn-primary');
+  const orig = btn.innerText;
+  btn.innerText = '处理中...'; btn.disabled = true;
+  
+  try {
+    const action = editId ? 'update_post' : 'submit_post';
+    const payload = { action, userEmail, userToken, title, content, images: currentPostImages, category };
+    if (editId) payload.postId = editId;
+    else payload.isDraft = isDraft;
+
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify(payload) });
+    const result = await res.json();
+    if (result.success) {
+      closePostModal();
+      if (isDraft) {
+        showAlert('已存草稿');
+      } else if (result.autoApproved) {
+        showAlert(editId ? '修改成功，已通过自动审核！' : '发布成功，已通过自动审核！');
+      } else if (result.auditReason) {
+        showAlert((editId ? '重新提交成功' : '发布成功') + '，等待审核！\n（' + result.auditReason + '）');
+      } else {
+        showAlert(editId ? '重新提交成功，等待审核！' : '发布成功，等待审核！');
+      }
+      if (!isDraft) loadPosts();
+    } else {
+      // 兜底：平台级错误（如请求体超限）没有 error 字段，避免弹出 undefined
+      showAlert(result.error || result.message || '发布失败，请稍后重试');
+    }
+  } catch (e) {
+    showAlert('网络错误');
+  } finally {
+    btn.innerText = orig; btn.disabled = false;
+  }
+}
+
+function showPostMenu(e, postId, authorEmail) {
+  e.stopPropagation();
+  const menu = document.getElementById('contextMenu');
+  const isMine = (authorEmail === userEmail);
+  let items = [];
+  
+  if (isMine) {
+    items.push({ text: '编辑帖子', action: () => editMyPost(postId) });
+    items.push({ text: '删除帖子', action: () => deleteMyPost(postId) });
+  } else {
+    items.push({ text: '举报帖子', action: () => reportPost(postId) });
+  }
+
+  if (items.length === 0) return;
+
+  menu.innerHTML = items.map((item, idx) => `<div class="context-menu-item ${item.text.includes('删除') ? 'danger' : ''}" data-idx="${idx}">${item.text}</div>`).join('');
+  
+  let x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+  let y = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+  
+  menu.style.left = Math.min(x, window.innerWidth - 150) + 'px';
+  menu.style.top = Math.min(y, window.innerHeight - 200) + 'px';
+  menu.classList.add('show');
+  
+  menu.querySelectorAll('.context-menu-item').forEach((el, idx) => {
+    el.onclick = (ev) => {
+      ev.stopPropagation();
+      menu.classList.remove('show');
+      items[idx].action();
+    };
+  });
+}
+
+function editMyPost(postId) {
+  const post = postsData.find(p => p._id === postId);
+  if (!post) return;
+  
+  document.getElementById('postModalTitle').innerText = '编辑动态';
+  document.getElementById('editPostId').value = post._id;
+  document.getElementById('postTitle').value = post.title;
+  document.getElementById('postContent').value = post.content;
+  if (post.category) document.getElementById('postCategory').value = post.category;
+  currentPostImages = post.images || [];
+  renderPreview();
+  document.getElementById('postModal').classList.add('show');
+}
+
+function deleteMyPost(postId) {
+  showConfirm('删除帖子', '确定要删除这篇帖子吗？删除后不可恢复。', () => {
+    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_my_post', userEmail, userToken, postId }) })
+      .then(res => res.json()).then(res => {
+        if (res.success) { showAlert('删除成功'); loadPosts(); }
+        else { showAlert(res.error || '删除失败'); }
+      });
+  });
+}
+
+function handlePressStart(e, targetType, pId, cId, authorEmail) {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  
+  e.stopPropagation(); 
+
+  isLongPress = false;
+  let clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+  let clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+  pressStartX = clientX;
+  pressStartY = clientY;
+
+  longPressTimer = setTimeout(() => {
+    isLongPress = true;
+    currentPageTarget = targetType;
+    currentPostId = pId;
+    currentCommentId = cId;
+    // 震动反馈：让用户确认「按到了」，避免误以为没反应而反复长按
+    if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) {} }
+    showContextMenu(e, targetType, authorEmail);
+  }, 500);   // 500ms 对齐微信等主流 App 的长按手感（原来 1000ms 太慢）
+}
+
+function handlePressMove(e) {
+  if (!longPressTimer) return;
+  let clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+  let clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+  let dist = Math.hypot(clientX - pressStartX, clientY - pressStartY);
+  if (dist > 10) {
+    clearTimeout(longPressTimer);
+    longPressTimer = null;
+    isLongPress = true;
+  }
+}
+
+function handlePressEnd(e) {
+  if (e) e.stopPropagation();
+  if (longPressTimer) {
+    clearTimeout(longPressTimer);
+    longPressTimer = null;
+  }
+}
+
+function showCommentMenu(e, postId, commentId, authorEmail) {
+  e.stopPropagation();
+  currentPageTarget = 'comment';
+  currentPostId = postId;
+  currentCommentId = commentId;
+  showContextMenu(e, 'comment', authorEmail);
+}
+
+function showContextMenu(e, type, authorEmail) {
+  const menu = document.getElementById('contextMenu');
+  const isMine = (authorEmail === userEmail);
+  let isPostAuthor = false;
+  if (type === 'comment') {
+    const post = document.querySelector(`.feed-card[data-post-id="${currentPostId}"]`);
+    if (post) isPostAuthor = (post.dataset.author === userEmail);
+  }
+
+  let items = [];
+  if (type === 'post') {
+    if (!isMine) {
+      items.push({ text: '举报帖子', action: () => reportPost(currentPostId) });
+      items.push({ text: '拉黑该用户', action: () => blockUser(authorEmail) });
+    }
+  } else if (type === 'comment') {
+    if (isPostAuthor) {
+      items.push({ text: '置顶/取消置顶', action: () => pinComment(currentPostId, currentCommentId) });
+      items.push({ text: '删除评论', action: () => deleteComment(currentPostId, currentCommentId) });
+      if (!isMine) items.push({ text: '举报评论', action: () => reportComment(currentPostId, currentCommentId) });
+    } else if (isMine) {
+      items.push({ text: '删除评论', action: () => deleteComment(currentPostId, currentCommentId) });
+    } else {
+      items.push({ text: '举报评论', action: () => reportComment(currentPostId, currentCommentId) });
+    }
+  }
+
+  if (items.length === 0) return;
+
+  menu.innerHTML = items.map((item, idx) => `<div class="context-menu-item ${item.text.includes('删除') || item.text.includes('拉黑') ? 'danger' : ''}" data-idx="${idx}">${item.text}</div>`).join('');
+  
+  let x = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+  let y = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+  
+  menu.style.left = Math.min(x, window.innerWidth - 150) + 'px';
+  menu.style.top = Math.min(y, window.innerHeight - 200) + 'px';
+  menu.classList.add('show');
+  
+  menu.querySelectorAll('.context-menu-item').forEach((el, idx) => {
+    el.onclick = (ev) => {
+      ev.stopPropagation();
+      menu.classList.remove('show');
+      items[idx].action();
+    };
+  });
+}
+
+document.addEventListener('click', () => {
+  document.getElementById('contextMenu').classList.remove('show');
+});
+
+function reportPost(postId) {
+  const post = postsData.find(p => p._id === postId);
+  if (!post) return;
+  
+  const uid = (post.authorStats && post.authorStats.uid) || post.uid || post.authorUid || post.authorEmail || '未知';
+  const targetInfo = {
+    type: '帖子',
+    name: post.authorName,
+    uid: uid,
+    content: post.title || '无标题'
+  };
+  
+  showPrompt('请输入举报理由', (reason) => {
+    if (!reason) return;
+    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'report_post', userEmail, userToken, postId, reason }) })
+      .then(res => res.json()).then(res => { 
+        if (res.success) {
+          showAlert('举报成功，等待管理员处理'); 
+        } else {
+          showAlert('举报失败：' + (res.error || '未知错误'));
+        }
+      }).catch(err => {
+        showAlert('网络请求失败');
+      });
+  }, targetInfo);
+}
+
+function blockUser(targetEmail) {
+  showConfirm('确认拉黑', '拉黑后你将看不到该用户的所有动态，确定继续吗？', () => {
+    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'block_user', userEmail, userToken, targetEmail }) })
+      .then(res => res.json()).then(res => { if (res.success) { showAlert('已拉黑'); loadPosts(); } });
+  });
+}
+
+function pinComment(postId, commentId) {
+  fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'pin_comment', userEmail, userToken, postId, commentId }) })
+    .then(res => res.json()).then(res => { if (res.success) loadPosts(); });
+}
+
+function deleteComment(postId, commentId) {
+  showConfirm('删除评论', '确定要删除这条评论吗？', () => {
+    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_comment', userEmail, userToken, postId, commentId }) })
+      .then(res => res.json()).then(res => { if (res.success) loadPosts(); });
+  });
+}
+
+function reportComment(postId, commentId) {
+  const post = postsData.find(p => p._id === postId);
+  if (!post) return;
+  const comment = (post.comments || []).find(c => c.id === commentId);
+  if (!comment) return;
+  
+  const uid = (comment.authorStats && comment.authorStats.uid) || comment.uid || comment.authorUid || comment.authorEmail || '未知';
+  const targetInfo = {
+    type: '评论',
+    name: comment.authorName,
+    uid: uid,
+    content: comment.content || '无文字内容'
+  };
+
+  showPrompt('请输入举报理由', (reason) => {
+    if (!reason) return;
+    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'report_comment', userEmail, userToken, postId, commentId, reason }) })
+      .then(res => res.json()).then(res => { 
+        if (res.success) {
+          showAlert('举报成功，等待管理员处理'); 
+        } else {
+          showAlert('举报失败：' + (res.error || '未知错误'));
+        }
+      }).catch(err => {
+        showAlert('网络请求失败');
+      });
+  }, targetInfo);
+}
+
+function openAtModal(inputId) {
+  currentAtTargetInput = inputId;
+  document.getElementById('atSearchInput').value = '';
+  document.getElementById('atUserList').innerHTML = '';
+  document.getElementById('atModal').classList.add('show');
+  document.getElementById('atSearchInput').focus();
+}
+
+function checkAtInput(e) {
+  const val = e.target.value;
+  if (val.endsWith('@')) {
+    openAtModal(e.target.id);
+  }
+}
+
+async function goToUserProfile(username) {
+  if (!username) return;
+  try {
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'search_users', keyword: username }) });
+    const result = await res.json();
+    if (result.success && result.data) {
+      const targetUser = result.data.find(u => u.username === username);
+      if (targetUser) {
+        window.location.href = `./my-posts.html?email=${encodeURIComponent(targetUser.email)}`;
+      } else {
+        showAlert('未找到该用户');
+      }
+    } else {
+      showAlert('查找用户失败');
+    }
+  } catch (e) {
+    showAlert('网络错误');
+  }
+}
+
+async function searchAtUsers(keyword) {
+  if (!keyword) { document.getElementById('atUserList').innerHTML = ''; return; }
+  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'search_users', keyword }) });
+  const result = await res.json();
+  if (result.success && result.data) {
+    const list = document.getElementById('atUserList');
+    list.innerHTML = result.data.map(u => `
+      <div class="at-user-item" onclick="insertAtUser('${escapeHTML(u.username)}')">
+        <div class="at-user-avatar">${escapeHTML(u.username).charAt(0).toUpperCase()}</div>
+        <div class="at-user-info">
+          <div class="at-user-name">${escapeHTML(u.username)}</div>
+          <div class="at-user-uid">UID: ${escapeHTML(u.uid)}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function insertAtUser(username) {
+  let target = document.getElementById(currentAtTargetInput);
+  if (target && target.tagName !== 'TEXTAREA') {
+    target = target.querySelector('textarea');
+  }
+  if (target) {
+    let val = target.value;
+    if (val.endsWith('@')) {
+      target.value = val + `${username} `;
+    } else {
+      target.value = val + `@${username} `;
+    }
+    target.focus();
+  }
+  document.getElementById('atModal').classList.remove('show');
+}
+
+async function togglePostAction(postId, type) {
+  if (!userEmail || !userToken) return showAlert('请先登录！');
+  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'like_post', userEmail, userToken, postId, type }) });
+  if ((await res.json()).success) loadPosts();
+}
+
+async function toggleFollow(targetEmail, isFollowing) {
+  if (!userEmail || !userToken) return showAlert('请先登录！');
+  const type = isFollowing ? 'unfollow' : 'follow';
+  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'follow_user', userEmail, userToken, targetEmail, type }) });
+  if ((await res.json()).success) loadPosts();
+}
+
+function toggleReplyBox(postId, commentId, targetEmail, targetName, parentId) {
+  if (!userEmail) return showAlert('请先登录');
+  if (isMuted) return showAlert('您当前处于禁言/封禁状态，无法回复。');
+  const boxes = document.querySelectorAll('.inline-reply-box');
+  boxes.forEach(b => b.classList.remove('active'));
+
+  const box = document.getElementById(`reply-box-${commentId}`);
+  if (box) {
+    replyTarget = { email: targetEmail, name: targetName, parentId: parentId };
+    const input = box.querySelector('textarea');
+    input.value = '';
+    box.classList.add('active');
+    input.focus();
+  }
+}
+
+function closeReplyBox(commentId) {
+  const box = document.getElementById(`reply-box-${commentId}`);
+  if (box) box.classList.remove('active');
+}
+
+async function submitReply(postId, commentId) {
+  if (isMuted) return showAlert('您当前处于禁言/封禁状态，无法回复。');
+  const box = document.getElementById(`reply-box-${commentId}`);
+  const input = box.querySelector('textarea');
+  const content = input.value.trim();
+  if (!content) return;
+
+  const btn = box.querySelector('.btn-submit-reply');
+  btn.innerText = '发送中...'; btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ 
+      action: 'add_comment', userEmail, userToken, postId, content, 
+      replyToEmail: replyTarget.email, replyToName: replyTarget.name, parentId: replyTarget.parentId
+    }) });
+    if ((await res.json()).success) {
+      input.value = '';
+      if (replyDrafts[box.id]) delete replyDrafts[box.id];
+      closeReplyBox(commentId);
+      loadPosts();
+    }
+  } catch(e) {
+    showAlert('网络错误');
+  } finally {
+    btn.innerText = '回复'; btn.disabled = false;
+  }
+}
+
+function handleCommentImageUpload(input, postId) {
+  const files = input.files;
+  if (!files.length) return;
+  if (currentCommentImages.length + files.length > 3) return showAlert('最多只能上传3张图片');
+  
+  for (let i = 0; i < files.length; i++) {
+    readImageAsBase64(files[i], 400, 0.7,
+      (base64) => { currentCommentImages.push(base64); renderCommentPreview(postId); },
+      (msg) => showAlert(msg)
+    );
+  }
+  input.value = '';
+}
+
+function renderCommentPreview(postId) {
+  const c = document.getElementById(`comment-preview-${postId}`);
+  c.innerHTML = currentCommentImages.map((src, i) => `
+    <div style="position:relative;">
+      <img src="${src}" style="width:40px;height:40px;object-fit:cover;border-radius:4px;">
+      <span style="position:absolute;top:-5px;right:-5px;background:red;color:#fff;border-radius:50%;width:14px;height:14px;font-size:10px;line-height:14px;text-align:center;cursor:pointer;" onclick="currentCommentImages.splice(${i},1);renderCommentPreview('${postId}')">×</span>
+    </div>
+  `).join('');
+}
+
+async function submitComment(postId) {
+  if (!userEmail) return showAlert('请先登录');
+  if (isMuted) return showAlert('您当前处于禁言/封禁状态，无法评论。');
+  const input = document.getElementById(`comment-input-${postId}`);
+  const content = input.value.trim();
+  if (!content && currentCommentImages.length === 0) return;
+  
+  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ 
+    action: 'add_comment', userEmail, userToken, postId, content, images: currentCommentImages,
+    replyToEmail: '', replyToName: '', parentId: ''
+  }) });
+  const result = await res.json();
+  if (result.success) {
+    input.value = '';
+    delete commentDrafts[input.id];
+    currentCommentImages = [];
+    renderCommentPreview(postId);
+    loadPosts();
+  } else {
+    // 兜底：平台级错误没有 error 字段，避免静默失败
+    showAlert(result.error || result.message || '评论失败，请稍后重试');
+  }
+}
+
+async function toggleCommentLike(postId, commentId, type) {
+  if (!userEmail) return showAlert('请先登录');
+  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'like_comment', userEmail, userToken, postId, commentId, type }) });
+  if ((await res.json()).success) loadPosts();
+}
+
+function toggleFold(cid) {
+  const txt = document.getElementById(`ctext-${cid}`);
+  const fold = document.getElementById(`cfold-${cid}`);
+  const act = document.getElementById(`cact-${cid}`);
+  if (txt.style.display === 'none') {
+    txt.style.display = 'block'; fold.style.display = 'none'; act.style.display = 'flex';
+  } else {
+    txt.style.display = 'none'; fold.style.display = 'inline-block'; act.style.display = 'none';
+  }
+}
+
+async function checkNotifications() {
+  if (!userEmail) return;
+  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail, userToken }) });
+  const result = await res.json();
+  if (result.success && result.data) {
+    const unread = result.data.filter(n => !n.isRead).length;
+    document.getElementById('notifyBadge').classList.toggle('show', unread > 0);
+  }
+}
+
+function saveDrafts() {
+  document.querySelectorAll('textarea[id^="comment-input-"]').forEach(el => {
+    if (el.value.trim() !== '') {
+      commentDrafts[el.id] = el.value;
+    } else {
+      delete commentDrafts[el.id];
+    }
+  });
+  document.querySelectorAll('.inline-reply-box textarea').forEach(el => {
+    const box = el.closest('.inline-reply-box');
+    if (box) {
+      if (el.value.trim() !== '') {
+        replyDrafts[box.id] = el.value;
+      } else {
+        delete replyDrafts[box.id];
+      }
+    }
+  });
+  persistDrafts();
+}
+
+function restoreDrafts() {
+  Object.keys(commentDrafts).forEach(id => {
+    let el = document.getElementById(id);
+    if (el) el.value = commentDrafts[id];
+  });
+  Object.keys(replyDrafts).forEach(boxId => {
+    let box = document.getElementById(boxId);
+    if (box) {
+      let el = box.querySelector('textarea');
+      if (el) {
+        el.value = replyDrafts[boxId];
+        box.classList.add('active');
+      }
+    }
+  });
+}
+
+const thumbUpSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2 9h3v12H2a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zm5 12V9l6-6a2 2 0 0 1 2 2v3h5a2 2 0 0 1 2 2v2l-3 9H7z"/></svg>`;
+const thumbDownSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 15h-3V3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1zm-5-12v12l-6 6a2 2 0 0 1-2-2v-3H4a2 2 0 0 1-2-2v-2l3-9h12z"/></svg>`;
+const starSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+const emptyStarSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>`;
+
+// 统一渲染红包卡片，避免两处逻辑不一致
+function buildRedPacketCards(packets) {
+  return packets.map(rp => {
+    let exclusiveTag = '';
+    if (rp.isExclusive) {
+      exclusiveTag = `<span style="font-size:0.75rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:10px; margin-left:8px;">专属: ${escapeHTML(rp.targetName)} (${escapeHTML(rp.targetUid)})</span>`;
+    }
+    // 状态文案：已领取 > 已领完 > 去领取
+    let statusText = '去领取';
+    let statusClass = 'red-packet-status';
+    if (rp.grabbed) {
+      statusText = '已领取';
+      statusClass = 'red-packet-status grabbed';
+    } else if (rp.isSoldOut) {
+      statusText = '已领完';
+      statusClass = 'red-packet-status sold-out';
+    }
+    const grabbedCount = rp.details ? rp.details.length : (rp.totalCount - (rp.remainCount || 0));
+    return `
+      <div class="red-packet-card${rp.grabbed ? ' is-grabbed' : ''}" onclick="openRedPacket('${rp._id}')">
+        <div class="red-packet-icon">🧧</div>
+        <div class="red-packet-info">
+          <div class="red-packet-title">${escapeHTML(rp.title || '恭喜发财，大吉大利')} ${exclusiveTag}</div>
+          <div class="red-packet-sub">共 ${rp.totalCount} 个，已领 ${grabbedCount} 个</div>
+        </div>
+        <div class="${statusClass}">${statusText}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function loadRedPackets() {
+  try {
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_active_red_packets', userEmail }) });
+    const result = await res.json();
+    const container = document.getElementById('redPacketContainer');
+    if (result.success && result.data && result.data.length > 0) {
+      allActiveRedPackets = result.data;
+      container.innerHTML = buildRedPacketCards(result.data);
+    } else {
+      allActiveRedPackets = [];
+      container.innerHTML = '';
+    }
+  } catch(e) {}
+}
+
+function renderRedPacketBar(newPackets) {
+  const container = document.getElementById('redPacketContainer');
+  if (newPackets && newPackets.length > 0) {
+    allActiveRedPackets = newPackets;
+    container.innerHTML = buildRedPacketCards(newPackets);
+  } else {
+    allActiveRedPackets = [];
+    container.innerHTML = '';
+  }
+}
+
+function openRedPacket(packetId) {
+  try {
+    if (!userEmail) return showAlert('请先登录！');
+    
+    const rp = allActiveRedPackets.find(r => String(r._id) === String(packetId));
+    if (!rp) return showAlert('红包已过期或不存在');
+    
+    currentRedPacket = rp;
+    
+    if (rp.isExclusive && rp.targetUid !== userUid) {
+      return showAlert(`这是给 ${rp.targetName} 的专属红包，你无法领取哦`);
+    }
+
+    const isPoints = rp.packetType === 'points';
+    const unit = isPoints ? '积分' : '元';
+    
+    const btn = document.getElementById('rpOpenBtn');
+    const amtEl = document.getElementById('rpAmount');
+    const statusEl = document.getElementById('rpStatus');
+    const remainEl = document.getElementById('rpRemain');
+    const listEl = document.getElementById('rpList');
+    const listTitle = document.getElementById('rpListTitle');
+    
+    btn.style.display = 'none';
+    btn.disabled = false;
+    btn.innerText = '開';
+    amtEl.style.display = 'none';
+    statusEl.innerText = '';
+    remainEl.style.display = 'none';
+    remainEl.innerText = '';
+    listEl.innerHTML = '';
+    listTitle.style.display = 'none';
+
+    document.getElementById('rpUnit').innerText = unit;
+    document.getElementById('rpMsg').innerText = rp.title || '恭喜发财，大吉大利';
+    
+    const myRecord = (rp.details || []).find(d => d.email === userEmail);
+    const hasRemain = Number(rp.remainCount) > 0;
+
+    if (rp.status === 'revoked') {
+      statusEl.innerText = '该红包已被撤回';
+    } else if (myRecord && !(rp.isExclusive && hasRemain)) {
+      amtEl.style.display = 'block';
+      amtEl.innerHTML = `${Number(myRecord.amount || 0).toFixed(isPoints ? 0 : 2)} <span id="rpUnit">${unit}</span>`;
+      statusEl.innerText = '已存入你的账户';
+      if (hasRemain) {
+        remainEl.style.display = 'block';
+        remainEl.innerText = `剩余未领：${Number(rp.remainAmount || 0).toFixed(isPoints ? 0 : 2)} ${unit}`;
+      }
+    } else if (!hasRemain) {
+      statusEl.innerText = '手慢了，红包派完了';
+    } else {
+      btn.style.display = 'flex';
+      statusEl.innerText = myRecord ? `你已领 ${Number(myRecord.amount || 0).toFixed(isPoints ? 0 : 2)}，还有剩余` : '';
+    }
+
+    if (rp.details && rp.details.length > 0) {
+      listTitle.style.display = 'block';
+      listEl.style.display = 'block';
+      listEl.innerHTML = rp.details.map(d => `
+        <div class="rp-list-item">
+          <div class="name">${escapeHTML(d.name)}</div>
+          <div class="time">${safeDateString(d.time)}</div>
+          <div class="amt">${Number(d.amount || 0).toFixed(isPoints ? 0 : 2)} ${unit}</div>
+        </div>
+      `).join('');
+    }
+    
+    document.getElementById('redPacketModal').classList.add('show');
+  } catch (err) {
+    console.error("打开红包出错:", err);
+    document.getElementById('redPacketModal').classList.add('show');
+  }
+}
+
+async function handleGrabRedPacket() {
+  if (!currentRedPacket) return;
+  const btn = document.getElementById('rpOpenBtn');
+  btn.innerText = '...';
+  btn.disabled = true;
+  
+  try {
+    const res = await fetch('/api/submit', { 
+      method: 'POST', 
+      body: JSON.stringify({ action: 'grab_red_packet', userEmail, userToken, redPacketId: currentRedPacket._id }) 
+    });
+    const result = await res.json();
+    
+    if (result.success) {
+      const isPoints = currentRedPacket.packetType === 'points';
+      const unit = isPoints ? '积分' : '元';
+      
+      const amtEl = document.getElementById('rpAmount');
+      amtEl.style.display = 'block';
+      amtEl.innerHTML = `${Number(result.amount || 0).toFixed(isPoints ? 0 : 2)} <span id="rpUnit">${unit}</span>`;
+      
+      currentRedPacket = result.redPacket;
+      
+      const cacheIndex = allActiveRedPackets.findIndex(r => r._id === currentRedPacket._id);
+      if (cacheIndex !== -1) {
+        if (currentRedPacket.remainCount <= 0) {
+          allActiveRedPackets.splice(cacheIndex, 1);
+        } else {
+          // 标记为已领取，让红包条立即显示「已领取」
+          allActiveRedPackets[cacheIndex] = {
+            ...allActiveRedPackets[cacheIndex],
+            ...currentRedPacket,
+            grabbed: true,
+            myAmount: result.amount,
+            isSoldOut: (currentRedPacket.remainCount || 0) <= 0
+          };
+        }
+        renderRedPacketBar(allActiveRedPackets);
+      }
+
+      const listEl = document.getElementById('rpList');
+      document.getElementById('rpListTitle').style.display = 'block';
+      listEl.style.display = 'block';
+      listEl.innerHTML = currentRedPacket.details.map(d => `
+        <div class="rp-list-item">
+          <div class="name">${escapeHTML(d.name)}</div>
+          <div class="time">${safeDateString(d.time)}</div>
+          <div class="amt">${Number(d.amount || 0).toFixed(isPoints ? 0 : 2)} ${unit}</div>
+        </div>
+      `).join('');
+      
+      const remainEl = document.getElementById('rpRemain');
+      const hasRemain = Number(currentRedPacket.remainCount) > 0;
+      
+      if (hasRemain) {
+        remainEl.style.display = 'block';
+        remainEl.innerText = `剩余未领：${Number(currentRedPacket.remainAmount || 0).toFixed(isPoints ? 0 : 2)} ${unit}`;
+        
+        if (currentRedPacket.isExclusive) {
+          btn.style.display = 'flex';
+          btn.innerText = '開';
+          btn.disabled = false;
+          document.getElementById('rpStatus').innerText = `你已领 ${Number(result.amount || 0).toFixed(isPoints ? 0 : 2)}，还有剩余`;
+        } else {
+          btn.style.display = 'none';
+          document.getElementById('rpStatus').innerText = '已存入你的账户';
+        }
+      } else {
+        remainEl.style.display = 'none';
+        btn.style.display = 'none';
+        document.getElementById('rpStatus').innerText = '已存入你的账户';
+      }
+      
+      loadRedPackets();
+      checkUserMuteStatus();
+    } else {
+      showAlert(result.error || '领取失败');
+      btn.innerText = '開';
+      btn.disabled = false;
+    }
+  } catch(e) {
+    showAlert('网络错误');
+    btn.innerText = '開';
+    btn.disabled = false;
+  }
+}
+
+async function loadPosts() {
+  saveDrafts();
+  const container = document.getElementById('postListContainer');
+  try {
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_posts', userEmail: userEmail || '', search: searchKeyword, category: currentCategory, page: currentPage, pageSize: PAGE_SIZE }) });
+    const result = await res.json();
+    
+    if (result.success && result.data) {
+      postsData = result.data;
+      hasMorePosts = !!result.hasMore;
+      container.innerHTML = '';
+      if (result.data.length === 0) {
+        container.innerHTML = '<div style="text-align:center;color:var(--c-text-muted);padding:40px;">没有找到相关内容</div>';
+        restoreDrafts();
+        return;
+      }
+      result.data.forEach(post => {
+        const card = buildPostCard(post);
+        if (card) container.appendChild(card);
+      });
+      restoreDrafts();
+      if (isMuted) {
+        document.querySelectorAll('textarea[id^="comment-input-"]').forEach(el => {
+          el.disabled = true;
+          el.placeholder = "您已被禁言，无法发表评论";
+        });
+        document.querySelectorAll('.comment-submit-btn').forEach(el => {
+          el.disabled = true;
+        });
+        document.querySelectorAll('.inline-reply-box textarea').forEach(el => {
+          el.disabled = true;
+          el.placeholder = "您已被禁言，无法回复";
+        });
+        document.querySelectorAll('.btn-submit-reply').forEach(el => {
+          el.disabled = true;
+        });
+      }
+      renderLoadMore();
+    }
+  } catch (e) {}
+}
+
+// 构建单条动态卡片（loadPosts 和 loadMorePosts 共用）
+function buildPostCard(post) {
+        const date = safeDateString(post.createdAt);
+        const isMy = post.authorEmail === userEmail;
+        
+        let imagesHtml = '';
+        let postImgs = post.images && post.images.length > 0 ? post.images : (post.imageBase64 ? [post.imageBase64] : []);
+        if (postImgs.length > 0) {
+          if (postImgs.length === 1) {
+            imagesHtml = `<div style="margin-top: 8px;"><img src="${postImgs[0]}" style="max-width: 100%; max-height: 400px; border-radius: 6px; object-fit: contain; cursor: zoom-in; display: block;" onclick="openImageViewer(this.src)"></div>`;
+          } else {
+            imagesHtml = `<div class="image-grid">${postImgs.map(src => `<img src="${src}" class="feed-image" onclick="openImageViewer(this.src)">`).join('')}</div>`;
+          }
+        }
+
+        let followBtn = '';
+        if (!isMy) {
+          followBtn = `<button class="btn-outline" style="padding:2px 8px; font-size:0.75rem;" onclick="toggleFollow('${post.authorEmail}', ${post.authorStats.isFollowing})">${post.authorStats.isFollowing?'已关注':'+关注'}</button>`;
+        }
+
+        let commentsHtml = '';
+        if (post.comments && post.comments.length > 0) {
+          const mainComments = post.comments.filter(c => !c.parentId).sort((a,b) => {
+            if (a.isPinned && !b.isPinned) return -1;
+            if (!a.isPinned && b.isPinned) return 1;
+            return new Date(b.createdAt) - new Date(a.createdAt);
+          });
+
+          mainComments.forEach(c => {
+            const cDate = safeDateString(c.createdAt);
+            const hasLiked = (c.likesList||[]).includes(userEmail);
+            const hasDisliked = (c.dislikesList||[]).includes(userEmail);
+            const isFolded = (c.dislikes||0) > (c.likes||0);
+            const subComments = post.comments.filter(sub => sub.parentId === c.id).sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
+            
+            let cImgsHtml = '';
+            if (c.images && c.images.length > 0) {
+              cImgsHtml = `<div class="comment-imgs">${c.images.map(src => `<img src="${src}" onclick="openImageViewer(this.src)">`).join('')}</div>`;
+            }
+
+            let subsHtml = '';
+            if (subComments.length > 0) {
+              subsHtml = `<div class="sub-comments">` + subComments.map(sub => {
+                const subLiked = (sub.likesList||[]).includes(userEmail);
+                const subDisliked = (sub.dislikesList||[]).includes(userEmail);
+                
+                let subImgsHtml = '';
+                if (sub.images && sub.images.length > 0) {
+                  subImgsHtml = `<div class="comment-imgs">${sub.images.map(src => `<img src="${src}" onclick="openImageViewer(this.src)">`).join('')}</div>`;
+                }
+
+                return `
+                  <div class="sub-comment">
+                    <div onclick="window.location.href='./my-posts.html?email=${encodeURIComponent(sub.authorEmail)}'">${renderAvatar(sub.authorName, sub.authorAvatar, 'avatar-xs')}</div>
+                    <div class="comment-body">
+                      <div class="reply-content">
+                        <span class="reply-user" onclick="window.location.href='./my-posts.html?email=${encodeURIComponent(sub.authorEmail)}'">${escapeHTML(sub.authorName)}</span> 
+                        ${renderCert(sub.authorCert)}
+                        ${sub.replyToName ? `<span class="reply-to-user">回复 @${escapeHTML(sub.replyToName)}</span>` : ''}：
+                        ${formatContent(sub.content)}
+                      </div>
+                      ${subImgsHtml}
+                      <div class="reply-actions">
+                        <span class="${subLiked?'active-like':''}" onclick="toggleCommentLike('${post._id}', '${sub.id}', 'like')">${thumbUpSvg} ${sub.likes||0}</span>
+                        <span class="${subDisliked?'active-dislike':''}" onclick="toggleCommentLike('${post._id}', '${sub.id}', 'dislike')">${thumbDownSvg}</span>
+                        <span onclick="toggleReplyBox('${post._id}', '${c.id}', '${sub.authorEmail}', '${sub.authorName}', '${c.id}')">回复</span>
+                        <span onclick="showCommentMenu(event, '${post._id}', '${sub.id}', '${sub.authorEmail}')" style="margin-left: auto; padding: 0 10px; cursor: pointer; font-weight: bold; font-size: 1.2rem; line-height: 1;">...</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('') + `</div>`;
+            }
+
+            commentsHtml += `
+              <div class="comment-item">
+                <div class="comment-main">
+                  <div onclick="window.location.href='./my-posts.html?email=${encodeURIComponent(c.authorEmail)}'">${renderAvatar(c.authorName, c.authorAvatar, 'avatar-sm')}</div>
+                  <div class="comment-body">
+                    <div class="comment-user">
+                      <span onclick="window.location.href='./my-posts.html?email=${encodeURIComponent(c.authorEmail)}'">${escapeHTML(c.authorName)}</span> 
+                      ${renderCert(c.authorCert)}
+                      <span style="font-size:0.75rem; color:var(--c-text-muted); font-weight:normal;">${cDate}</span>
+                      ${c.isPinned ? '<span style="color:#ff6699;border:1px solid #ff6699;padding:0 4px;font-size:0.7rem;border-radius:2px;">置顶</span>' : ''}
+                    </div>
+                    <div class="comment-text" id="ctext-${c.id}" style="display:${isFolded?'none':'block'};">
+                      ${formatContent(c.content)}
+                    </div>
+                    <div id="cimgs-${c.id}" style="display:${isFolded?'none':'block'};">${cImgsHtml}</div>
+                    <div class="folded-comment" id="cfold-${c.id}" style="display:${isFolded?'inline-block':'none'};" onclick="toggleFold('${c.id}')">被折叠，点击展开</div>
+                    
+                    <div class="comment-actions" id="cact-${c.id}" style="display:${isFolded?'none':'flex'};">
+                      <span class="${hasLiked?'active-like':''}" onclick="toggleCommentLike('${post._id}', '${c.id}', 'like')">${thumbUpSvg} ${c.likes||0}</span>
+                      <span class="${hasDisliked?'active-dislike':''}" onclick="toggleCommentLike('${post._id}', '${c.id}', 'dislike')">${thumbDownSvg}</span>
+                      <span onclick="toggleReplyBox('${post._id}', '${c.id}', '${c.authorEmail}', '${c.authorName}', '${c.id}')">回复</span>
+                      <span onclick="showCommentMenu(event, '${post._id}', '${c.id}', '${c.authorEmail}')" style="margin-left: auto; padding: 0 10px; cursor: pointer; font-weight: bold; font-size: 1.2rem; line-height: 1;">...</span>
+                    </div>
+                  </div>
+                </div>
+                
+                ${subsHtml}
+
+                <div class="inline-reply-box" id="reply-box-${c.id}">
+                  <textarea id="reply-input-${c.id}" placeholder="回复..." oninput="checkAtInput(event)"></textarea>
+                  <div class="inline-reply-actions">
+                    <button class="btn-cancel-reply" onclick="closeReplyBox('${c.id}')">取消</button>
+                    <button class="btn-submit-reply" onclick="submitReply('${post._id}', '${c.id}')">回复</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        const card = document.createElement('div');
+        card.className = 'feed-card';
+        card.dataset.postId = post._id;
+        card.dataset.author = post.authorEmail;
+
+        card.innerHTML = `
+          <div class="feed-header">
+            <div class="feed-header-left" onclick="window.location.href='./my-posts.html?email=${encodeURIComponent(post.authorEmail)}'">
+              ${renderAvatar(post.authorName, post.authorAvatar, 'feed-avatar')}
+              <div class="feed-meta">
+                <div class="feed-author">${escapeHTML(post.authorName)} ${renderCert(post.authorStats.cert)} ${followBtn}</div>
+                <div class="feed-time">${date} · ${post.authorStats.followersCount} 粉丝</div>
+              </div>
+            </div>
+            <div class="feed-menu-btn" onclick="showPostMenu(event, '${post._id}', '${post.authorEmail}')">...</div>
+          </div>
+          <div class="feed-title" 
+            onmousedown="handlePressStart(event, 'post', '${post._id}', '', '${post.authorEmail}')" 
+            onmousemove="handlePressMove(event)"
+            onmouseup="handlePressEnd(event)" 
+            onmouseleave="handlePressEnd(event)"
+            ontouchstart="handlePressStart(event, 'post', '${post._id}', '', '${post.authorEmail}')" 
+            ontouchmove="handlePressMove(event)"
+            ontouchend="handlePressEnd(event)">
+            ${post.isPinned ? '<span style="color:#ff6699;border:1px solid #ff6699;padding:0 4px;font-size:0.7rem;border-radius:2px;margin-right:6px;vertical-align:middle;">置顶</span>' : ''}${escapeHTML(post.title)}
+          </div>
+          <div class="feed-content" 
+            onmousedown="handlePressStart(event, 'post', '${post._id}', '', '${post.authorEmail}')" 
+            onmousemove="handlePressMove(event)"
+            onmouseup="handlePressEnd(event)" 
+            onmouseleave="handlePressEnd(event)"
+            ontouchstart="handlePressStart(event, 'post', '${post._id}', '', '${post.authorEmail}')" 
+            ontouchmove="handlePressMove(event)"
+            ontouchend="handlePressEnd(event)">
+            ${formatContent(post.content)}
+          </div>
+          ${imagesHtml}
+          
+          <div class="feed-actions">
+            <div class="feed-action-btn ${post.isLiked?'active-like':''}" onclick="togglePostAction('${post._id}', 'like')">
+              ${thumbUpSvg}
+              ${post.likesCount || 0}
+            </div>
+            <div class="feed-action-btn ${post.isFavorited?'active-fav':''}" onclick="togglePostAction('${post._id}', 'favorite')">
+              ${post.isFavorited ? starSvg : emptyStarSvg}
+              收藏
+            </div>
+          </div>
+          
+          <div class="comment-section">
+            <div class="comment-input-area" id="comment-area-${post._id}">
+              <div class="comment-input-top">
+                <textarea id="comment-input-${post._id}" placeholder="发一条友善的评论..." oninput="checkAtInput(event)"></textarea>
+                <button class="comment-submit-btn" onclick="submitComment('${post._id}')">发布</button>
+              </div>
+              <div class="comment-tools">
+                <span onclick="openAtModal('comment-input-${post._id}')">@</span>
+                <span onclick="document.getElementById('comment-img-${post._id}').click()">图片</span>
+                <input type="file" id="comment-img-${post._id}" accept="image/*" multiple style="display:none;" onchange="handleCommentImageUpload(this, '${post._id}')">
+              </div>
+              <div id="comment-preview-${post._id}" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:5px;"></div>
+            </div>
+            <div class="comment-list">${commentsHtml}</div>
+          </div>
+        `;
+        return card;
+}
+
+// 「加载更多」按钮：有下一页才显示，避免第 21 条之后的帖子彻底看不到
+function renderLoadMore() {
+  const old = document.getElementById('loadMoreWrap');
+  if (old) old.remove();
+  if (!hasMorePosts) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'loadMoreWrap';
+  wrap.style.cssText = 'text-align:center;padding:16px 0 32px;';
+  wrap.innerHTML = '<button id="loadMoreBtn" class="btn-outline" style="padding:8px 24px;font-size:0.9rem;" onclick="loadMorePosts()">加载更多</button>';
+  document.getElementById('postListContainer').after(wrap);
+}
+
+async function loadMorePosts() {
+  if (isLoadingMore || !hasMorePosts) return;
+  isLoadingMore = true;
+  const btn = document.getElementById('loadMoreBtn');
+  if (btn) { btn.disabled = true; btn.innerText = '加载中...'; }
+  try {
+    const nextPage = currentPage + 1;
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_posts', userEmail: userEmail || '', search: searchKeyword, category: currentCategory, page: nextPage, pageSize: PAGE_SIZE }) });
+    const result = await res.json();
+    if (result.success && result.data && result.data.length > 0) {
+      currentPage = nextPage;
+      hasMorePosts = !!result.hasMore;
+      // 追加渲染：只把新卡片插到「加载更多」之前，
+      // 不整页重绘，避免用户正在输入的评论框失焦、草稿被覆盖。
+      const container = document.getElementById('postListContainer');
+      const wrap = document.getElementById('loadMoreWrap');
+      const appendTarget = document.createElement('div');
+      result.data.forEach(post => {
+        const card = buildPostCard(post);
+        if (card) container.appendChild(card);
+      });
+      postsData = postsData.concat(result.data);
+      renderLoadMore();
+    } else {
+      hasMorePosts = false;
+      renderLoadMore();
+    }
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.innerText = '加载更多'; }
+  } finally {
+    isLoadingMore = false;
+  }
+}
+
+updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'light');
+loadGlobalConfig();
+checkUserMuteStatus();
+checkNotifications();
+
+// 启动 5 秒静默轮询（仅针对红点和红包，不刷新帖子）
+// 用轻量接口：只取「未读数」和「红包状态摘要」，不再每次拉 50 条通知全文和领取名单。
+// 数据量从几十 KB 降到几十字节，流量和函数执行时间都省一个数量级。
+setInterval(async () => {
+  // 页面在后台时不轮询，省流量也省配额
+  if (document.hidden) return;
+
+  if (userEmail) {
+    try {
+      const nRes = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_unread_count', userEmail, userToken }) });
+      const nData = await nRes.json();
+      if (nData.success) {
+        const badge = document.getElementById('notifyBadge');
+        if (badge) {
+          if (nData.unread > 0) badge.classList.add('show');
+          else badge.classList.remove('show');
+        }
+      }
+    } catch(e) {}
+  }
+
+  try {
+    const rRes = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_red_packet_status', userEmail }) });
+    const rData = await rRes.json();
+    if (rData.success && rData.data) {
+      const brief = rData.data;
+      let changed = false;
+      if (brief.length !== allActiveRedPackets.length) {
+        changed = true;
+      } else {
+        for (let i = 0; i < brief.length; i++) {
+          if (brief[i]._id !== allActiveRedPackets[i]._id
+              || brief[i].remainCount !== allActiveRedPackets[i].remainCount
+              || !!brief[i].grabbed !== !!allActiveRedPackets[i].grabbed) {
+            changed = true; break;
+          }
+        }
+      }
+      // 只有真的变了才去拉完整列表（含领取名单），平时一次都不拉
+      if (changed) loadRedPackets();
+    }
+  } catch(e) {}
+}, 5000);
+
+loadRedPackets();
+loadPosts();
+</script>
+</body>
+</html>

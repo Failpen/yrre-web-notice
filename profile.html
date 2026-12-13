@@ -1,0 +1,3499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>个人中心</title>
+<link rel="icon" href="./logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+<link rel="dns-prefetch" href="https://fonts.loli.net">
+<link href="https://fonts.loli.net/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-color: #f4f5f7; --text-main: #333333; --text-muted: #666666;
+  --card-bg: #ffffff; --border-color: #e5e5e5; --header-bg: rgba(255, 255, 255, 0.95);
+  --banner-bg: linear-gradient(135deg, #e8eaf0 0%, #dcdcdc 100%); --banner-grid: rgba(0, 0, 0, 0.04);
+  --accent-color: #000000; --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1); --tag-bg: #f0f0f0;
+
+  /* ===== 抽奖/盲盒：跟随个人中心卡片风格 ===== */
+  --metal-base: var(--card-bg);
+  --metal-deep: var(--tag-bg);
+  --metal-edge: var(--border-color);
+  --metal-edge-light: transparent;
+  --metal-inner-shadow: none;
+  --metal-drop: var(--shadow);
+  --metal-texture: none;
+  --gold: #ff9800; --gold-light: #ffb74d; --gold-glow: rgba(255, 152, 0, 0.25);
+  --gold-metal: var(--tag-bg);
+  --steel-blue: #ff9800; --steel-blue-light: #ffb74d;
+  --steel-metal: rgba(255, 152, 0, 0.12);
+  --win-glow: rgba(255, 152, 0, 0.2);
+  --center-metal: var(--accent-color);
+  --center-edge: var(--accent-color);
+  --center-text: var(--bg-color);
+}
+[data-theme="dark"] {
+  --bg-color: #050308; --text-main: #cccccc; --text-muted: #888888;
+  --card-bg: rgba(15, 12, 18, 0.8); --border-color: #2a2433; --header-bg: rgba(10, 8, 12, 0.8);
+  --banner-bg: linear-gradient(135deg, #0a0812 0%, #170b22 100%); --banner-grid: rgba(255, 255, 255, 0.05);
+  --accent-color: #ffffff; --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 8px 24px rgba(255, 255, 255, 0.1); --tag-bg: rgba(255, 255, 255, 0.05);
+
+  /* ===== 抽奖/盲盒：跟随个人中心卡片风格 ===== */
+  --metal-base: var(--card-bg);
+  --metal-deep: var(--tag-bg);
+  --metal-edge: var(--border-color);
+  --metal-edge-light: transparent;
+  --metal-inner-shadow: none;
+  --metal-drop: var(--shadow);
+  --metal-texture: none;
+  --gold: #ff9800; --gold-light: #ffb74d; --gold-glow: rgba(255, 152, 0, 0.25);
+  --gold-metal: var(--tag-bg);
+  --steel-blue: #ff9800; --steel-blue-light: #ffb74d;
+  --steel-metal: rgba(255, 152, 0, 0.12);
+  --win-glow: rgba(255, 152, 0, 0.2);
+  --center-metal: var(--accent-color);
+  --center-edge: var(--accent-color);
+  --center-text: var(--bg-color);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { background-color: var(--bg-color); color: var(--text-main); font-family: "Microsoft YaHei", sans-serif; line-height: 1.6; min-height: 100vh; overflow-x: hidden; transition: background-color 0.3s, color 0.3s; }
+header { width: 100%; padding: 0.8rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); background: var(--header-bg); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; transition: background-color 0.3s, border-color 0.3s; }
+.logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-img { width: 40px; height: 40px; object-fit: contain; transition: filter 0.3s; }
+:root .logo-img { filter: brightness(0); }
+[data-theme="dark"] .logo-img { filter: none; }
+.logo-text { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; font-style: italic; color: var(--text-main); letter-spacing: 2px; }
+.header-actions { display: flex; align-items: center; gap: 15px; }
+.theme-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+.theme-btn:hover { background: var(--tag-bg); }
+.theme-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.logout-btn { background: transparent; border: 1px solid #ff4a4a; color: #ff4a4a; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem; transition: 0.3s; text-decoration: none; }
+.logout-btn:hover { background: #ff4a4a; color: #fff; }
+/* 返回社区：蓝色描边，长按/悬停不填充红色 */
+.btn-back-community,
+.btn-back-community:hover,
+.btn-back-community:active,
+.btn-back-community:focus,
+.btn-back-community:focus-visible {
+  background: transparent !important;
+  color: #4a9eff !important;
+  border: 1px solid #4a9eff !important;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  box-shadow: none;
+}
+.btn-back-community:active { opacity: 0.75; }
+.banner { width: 100%; height: 200px; background: var(--banner-bg); position: relative; background-image: linear-gradient(var(--banner-grid) 1px, transparent 1px), linear-gradient(90deg, var(--banner-grid) 1px, transparent 1px); background-size: 30px 30px; border-bottom: 1px solid var(--border-color); overflow: hidden; transition: background 0.3s; }
+.main-wrapper { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 10; }
+.user-profile-area { display: flex; align-items: flex-end; gap: 1.5rem; margin-top: -50px; margin-bottom: 2rem; position: relative; }
+.avatar-box { width: 110px; height: 110px; border-radius: 50%; background: var(--card-bg); border: 4px solid var(--bg-color); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); flex-shrink: 0; position: relative; z-index: 2; overflow: hidden; }
+.avatar-char { font-size: 3rem; font-weight: bold; color: var(--text-main); font-family: 'Rajdhani', sans-serif; }
+.avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.avatar-pending-tag { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,157,0,0.92); color: #fff; font-size: 0.65rem; text-align: center; padding: 2px 0; letter-spacing: 1px; }
+.info-basic { padding-bottom: 10px; }
+.info-basic h1 { font-size: 1.8rem; color: var(--text-main); margin-bottom: 0.2rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.info-basic p { color: var(--text-muted); font-size: 0.9rem; font-family: 'JetBrains Mono', monospace; }
+.content-wrapper { display: flex; gap: 2rem; padding-bottom: 4rem; align-items: flex-start; }
+.nav-sidebar { width: 180px; flex-shrink: 0; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem 0; position: sticky; top: 80px; box-shadow: var(--shadow); }
+.nav-item { padding: 0.8rem 1.5rem; color: var(--text-muted); font-size: 1rem; cursor: pointer; transition: 0.2s; border-left: 3px solid transparent; text-decoration: none; }
+.nav-item:hover { color: var(--text-main); background: var(--tag-bg); }
+.nav-item.active { color: var(--text-main); border-left-color: var(--accent-color); background: var(--tag-bg); font-weight: bold; }
+.nav-item { position: relative; }
+.nav-red-dot { display: none; width: 8px; height: 8px; background: #ff4a4a; border-radius: 50%; margin-left: 6px; vertical-align: middle; box-shadow: 0 0 0 2px var(--card-bg); }
+.nav-red-dot.show { display: inline-block; }
+.main-content { flex: 1; min-width: 0; }
+.tab-pane { display: none; animation: fadeIn 0.3s ease; }
+.tab-pane.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.data-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; display: flex; gap: 2.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); flex-wrap: wrap; }
+.stat-item { display: flex; flex-direction: column; }
+.stat-num { font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: bold; color: var(--text-main); line-height: 1.2; }
+.stat-num.highlight { color: #ff9800; }
+.stat-num.reward { color: #00c853; }
+.stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem; }
+.signin-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); }
+.signin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.signin-title { font-size: 1.1rem; font-weight: bold; color: var(--text-main); }
+.signin-btn { background: #ff9800; color: #fff; border: none; padding: 0.5rem 1.2rem; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+.signin-btn:hover:not(:disabled) { background: #f57c00; }
+.signin-btn:disabled { background: var(--tag-bg); color: var(--text-muted); cursor: not-allowed; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+.cal-header { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 0.85rem; background: var(--tag-bg); color: var(--text-main); }
+.cal-day.empty { background: transparent; }
+.cal-day.signed { background: rgba(255, 152, 0, 0.2); color: #ff9800; font-weight: bold; border: 1px solid #ff9800; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem; flex-wrap: wrap; gap: 10px; }
+.section-title { font-size: 1.2rem; color: var(--text-main); font-weight: bold; display: flex; align-items: center; gap: 8px; }
+.section-title::before { content: ''; display: inline-block; width: 4px; height: 16px; background: var(--accent-color); border-radius: 2px; }
+.idea-list { display: flex; flex-direction: column; gap: 1rem; }
+.idea-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 6px; padding: 1.2rem; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease; box-shadow: var(--shadow); }
+.idea-card:hover { border-color: var(--accent-color); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.idea-info h3 { font-size: 1.15rem; color: var(--text-main); margin-bottom: 0.4rem; font-weight: normal; }
+.idea-info p { font-size: 0.85rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+.status-tag { padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.85rem; font-weight: bold; flex-shrink: 0; letter-spacing: 1px; }
+.status-pending { background: rgba(255, 152, 0, 0.1); border: 1px solid #ff9800; color: #ff9800; }
+.status-approved { background: rgba(76, 175, 80, 0.1); border: 1px solid #4caf50; color: #4caf50; }
+.empty-tip { text-align: center; color: var(--text-muted); padding: 3rem 0; background: var(--card-bg); border-radius: 8px; border: 1px dashed var(--border-color); }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+.shop-item { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; cursor: pointer; transition: 0.3s; box-shadow: var(--shadow); position: relative; }
+.shop-item:hover { transform: translateY(-5px); border-color: var(--accent-color); box-shadow: var(--shadow-hover); }
+.shop-item-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee; border-bottom: 1px solid var(--border-color); }
+[data-theme="dark"] .shop-item-img { background: #111; }
+.shop-item-info { padding: 1rem; text-align: center; }
+.shop-item-name { font-weight: bold; font-size: 1.1rem; color: var(--text-main); margin-bottom: 0.2rem; }
+.shop-item-price { font-family: 'JetBrains Mono', monospace; color: #ff9800; font-weight: bold; }
+
+/* ===== 积分抽奖九宫格（个人中心卡片风格） ===== */
+.lottery-panel {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  max-width: 460px; margin: 0 auto;
+  overflow: hidden;
+}
+.lottery-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+
+.lottery-cell {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--tag-bg);
+  border: 1px solid var(--border-color);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 6px; text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  overflow: hidden;
+}
+.lottery-cell .cell-name {
+  position: relative;
+  z-index: 1;
+  font-size: 0.85rem; font-weight: 700; color: var(--text-main);
+  line-height: 1.3; word-break: break-word;
+}
+
+/* 跑动中的格子：橙色描边高亮 */
+.lottery-cell.active {
+  border-color: #ff9800;
+  background: rgba(255, 152, 0, 0.12);
+}
+.lottery-cell.active .cell-name { color: #ff9800; }
+
+/* 中奖格：橙色实心强调 */
+.lottery-cell.winner {
+  border-color: #ff9800;
+  background: rgba(255, 152, 0, 0.2);
+  transition: none;
+}
+.lottery-cell.winner .cell-name { color: #ff9800; font-weight: 800; }
+
+/* 中心按钮：主色实心按钮，与 .btn-confirm 一致 */
+.lottery-center {
+  position: relative;
+  border-radius: 6px;
+  background: var(--accent-color);
+  color: var(--bg-color);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-weight: 800; cursor: pointer;
+  border: 1px solid var(--accent-color);
+  font-size: 1rem; line-height: 1.3; letter-spacing: 1px;
+  transition: opacity 0.2s ease;
+  overflow: hidden;
+}
+.lottery-center:hover:not(:disabled) { opacity: 0.8; }
+.lottery-center:active:not(:disabled) { opacity: 0.7; }
+.lottery-center:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.5); }
+.lottery-center .center-cost { font-size: 0.72rem; opacity: 0.75; font-weight: 500; letter-spacing: 0; margin-top: 2px; }
+
+.lottery-result { position: relative; text-align: center; font-size: 0.95rem; min-height: 1.5rem; margin-bottom: 0.5rem; color: var(--text-muted); }
+.lottery-result.win { color: #ff9800; font-weight: 700; }
+.lottery-tip { position: relative; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+.lottery-tip strong { color: #ff9800; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+
+/* ===== 每日次数提示（抽奖 / 蜡烛共用） ===== */
+.daily-limit {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.daily-limit strong { color: #ff9800; font-weight: 700; }
+.daily-limit.exhausted strong { color: #ff4a4a; }
+.lottery-skip { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 0.6rem; font-size: 0.8rem; color: var(--text-muted); cursor: pointer; user-select: none; }
+.lottery-skip input { width: 15px; height: 15px; margin: 0; accent-color: #ff9800; cursor: pointer; }
+.sold-out-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.72); display: flex; justify-content: center; align-items: center; color: #ff4a4a; font-size: 1.5rem; font-weight: bold; z-index: 2; }
+
+/* ===== 积分盲盒（个人中心卡片风格） ===== */
+.blindbox-section { margin-top: 1.5rem; }
+.blindbox-panel {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow);
+  max-width: 460px; margin: 0 auto;
+  text-align: center; overflow: hidden;
+}
+.blindbox-sub { position: relative; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.8rem; line-height: 1.5; }
+
+/* ===== 蜡烛积分盈亏面板 ===== */
+/* 复用个人中心 .data-panel / .stat-item / .stat-num 的卡片风格，
+   这里只做容器与配色，不改动原有 stat 类定义 */
+.candle-stats {
+  margin-bottom: 1.2rem;
+  padding: 1rem 0.8rem;
+  background: var(--tag-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  text-align: center;
+}
+.candle-stats-loading {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 0.4rem 0;
+}
+.candle-stats-body {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+.candle-stats-body .stat-item {
+  align-items: center;
+  min-width: 68px;
+}
+.candle-stats-body .stat-num {
+  font-size: 1.35rem;
+}
+/* 收入红色、支出绿色（按需求约定，与常见记账习惯相反） */
+.candle-stats-body .stat-num.candle-income { color: #ff4a4a; }
+.candle-stats-body .stat-num.candle-expense { color: #00c853; }
+/* 净盈亏按正负着色，由 JS 切换 class */
+.candle-stats-body .stat-num.profit-up { color: #ff4a4a; }
+.candle-stats-body .stat-num.profit-down { color: #00c853; }
+.candle-stats-body .stat-num.profit-even { color: var(--text-main); }
+
+/* 盲盒本体：橙色强调方块 */
+/* ===== 蜡烛进度 ===== */
+.candle-track {
+  position: relative;
+  display: flex; gap: 8px; justify-content: center; align-items: flex-end;
+  margin: 0 auto 0.5rem;
+  padding: 0 4px;
+  min-height: 80px;
+}
+.candle-slot {
+  position: relative;
+  flex: 1; max-width: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 4px;
+}
+/* 蜡烛本体：SVG 绘制，未点亮是灰色轮廓，点亮后烛身暖色 + 火焰 */
+.candle-body {
+  position: relative;
+  width: 100%; height: 62px;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.candle-body svg {
+  width: 100%; height: 100%;
+  display: block;
+  overflow: visible;
+}
+/* 烛身：默认灰色空槽 */
+.candle-wax {
+  fill: var(--tag-bg);
+  stroke: var(--border-color);
+  stroke-width: 1.2;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+/* 滴蜡细节：跟随烛身颜色 */
+.candle-drip {
+  fill: var(--tag-bg);
+  stroke: var(--border-color);
+  stroke-width: 1;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+/* 烛芯：未点亮是暗色 */
+.candle-wick {
+  stroke: var(--border-color);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  transition: stroke 0.25s ease;
+}
+/* 火焰：默认隐藏 */
+.candle-flame, .candle-flame-core {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  transform-origin: center bottom;
+}
+.candle-flame { fill: #ff9800; }
+.candle-flame-core { fill: #ffd166; }
+/* 光晕：点亮后出现 */
+.candle-glow {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  fill: #ff9800;
+}
+
+/* 已点亮 */
+.candle-slot.lit .candle-wax {
+  fill: rgba(255, 152, 0, 0.22);
+  stroke: #ff9800;
+}
+.candle-slot.lit .candle-drip {
+  fill: rgba(255, 152, 0, 0.3);
+  stroke: #ff9800;
+}
+.candle-slot.lit .candle-wick { stroke: #ff9800; }
+.candle-slot.lit .candle-flame,
+.candle-slot.lit .candle-flame-core { opacity: 1; }
+.candle-slot.lit .candle-glow { opacity: 0.32; }
+
+/* 当前这一根：正在等待投放，用虚线轮廓提示 */
+.candle-slot.next .candle-wax {
+  stroke: #ff9800;
+  stroke-dasharray: 3 2.5;
+}
+.candle-slot.next.lit .candle-wax { stroke-dasharray: none; }
+
+/* 死亡区：第 6 根必被没收，红色 */
+.candle-slot.dead .candle-wax { stroke: #ff4a4a; }
+.candle-slot.dead .candle-drip { stroke: #ff4a4a; }
+.candle-slot.dead.next .candle-wax { stroke-dasharray: 3 2.5; }
+.candle-slot.dead.lit .candle-wax {
+  fill: rgba(255, 74, 74, 0.2);
+  stroke: #ff4a4a;
+}
+.candle-slot.dead.lit .candle-drip {
+  fill: rgba(255, 74, 74, 0.28);
+  stroke: #ff4a4a;
+}
+.candle-slot.dead.lit .candle-wick { stroke: #ff4a4a; }
+.candle-slot.dead.lit .candle-flame { fill: #ff4a4a; }
+.candle-slot.dead.lit .candle-flame-core { fill: #ff8a8a; }
+.candle-slot.dead.lit .candle-glow { fill: #ff4a4a; }
+
+/* 点亮瞬间：烛身轻微弹一下 + 火焰跳动一次，属于操作反馈 */
+.candle-slot.just-lit .candle-body { animation: candleLight 0.5s ease-out; }
+.candle-slot.just-lit .candle-flame,
+.candle-slot.just-lit .candle-flame-core {
+  animation: flamePop 0.55s ease-out;
+}
+@keyframes candleLight {
+  0% { transform: scaleY(0.86); }
+  55% { transform: scaleY(1.05); }
+  100% { transform: scaleY(1); }
+}
+@keyframes flamePop {
+  0% { transform: scale(0.3); opacity: 0; }
+  45% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.candle-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem; font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+/* 保底轮：概率数字换成绿色，提示「已减半」 */
+.candle-track.pity .candle-label { color: #00c853; }
+.candle-slot.lit .candle-label { color: #ff9800; }
+.candle-slot.dead .candle-label { color: #ff4a4a; }
+
+.candle-tier {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 0.5rem;
+  min-height: 1.2em;
+}
+.candle-tier strong { color: #ff9800; }
+.candle-tier .tier-danger { color: #ff4a4a; }
+
+/* 本轮状态条：轮次进行中显示累计投入与返还 */
+.candle-round {
+  margin-bottom: 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  border: 1px solid var(--border-color);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+.candle-round strong { color: #ff9800; }
+.candle-round .round-warn { color: #ff4a4a; font-weight: 700; }
+
+/* ===== 蜡烛保底进度条 ===== */
+.candle-pity {
+  margin: 0 auto 0.6rem;
+  max-width: 320px;
+  text-align: left;
+}
+.candle-pity-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+.candle-pity-text {
+  font-family: 'JetBrains Mono', monospace;
+  color: #ff9800;
+  font-weight: 700;
+}
+.candle-pity-track {
+  height: 8px;
+  background: var(--tag-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.candle-pity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff9800, #ffb74d);
+  border-radius: 3px;
+  transition: width 0.45s ease;
+}
+/* 保底已触发：进度条变红并闪烁提示 */
+.candle-pity.ready .candle-pity-fill {
+  background: linear-gradient(90deg, #ff4a4a, #ff8a8a);
+  animation: pityPulse 1.2s ease-in-out infinite;
+}
+.candle-pity.ready .candle-pity-text { color: #ff4a4a; }
+@keyframes pityPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.candle-pity-tip {
+  margin-top: 3px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.candle-pity.ready .candle-pity-tip { color: #ff4a4a; font-weight: 700; }
+
+.blindbox-bet-row { position: relative; display: flex; gap: 8px; margin-bottom: 0.6rem; }
+.blindbox-bet-input {
+  flex: 1; min-width: 0; padding: 0.7rem 0.9rem;
+  background: var(--tag-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-main); font-size: 1.05rem;
+  font-family: 'JetBrains Mono', monospace; outline: none;
+  transition: border-color 0.2s;
+}
+.blindbox-bet-input:focus { border-color: #ff9800; }
+.blindbox-bet-input::placeholder { color: var(--text-muted); font-family: inherit; }
+
+.blindbox-quick { position: relative; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 0.6rem; }
+.blindbox-quick button {
+  flex: 0 0 auto; padding: 0.4rem 0.85rem; font-size: 0.8rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-muted); cursor: pointer;
+  transition: border-color 0.18s, color 0.18s;
+  font-family: 'JetBrains Mono', monospace;
+}
+.blindbox-quick button:hover { border-color: #ff9800; color: #ff9800; }
+
+/* 开启按钮：主色实心按钮，与 .btn-confirm 一致 */
+.blindbox-btn {
+  position: relative;
+  width: 100%; padding: 0.8rem;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  background: var(--accent-color);
+  color: var(--bg-color);
+  font-size: 1.05rem; font-weight: 800; cursor: pointer; letter-spacing: 2px;
+  transition: opacity 0.2s ease;
+  overflow: hidden;
+}
+.blindbox-btn:hover:not(:disabled) { opacity: 0.8; }
+.blindbox-btn:active:not(:disabled) { opacity: 0.7; }
+.blindbox-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.blindbox-result { position: relative; margin-top: 0.7rem; min-height: 2.2rem; font-size: 0.95rem; line-height: 1.5; }
+.blindbox-result .bb-outcome { font-size: 1.15rem; font-weight: 800; display: block; margin-bottom: 2px; letter-spacing: 0.5px; }
+/* 颜色按股票习惯：正收益红色，负收益绿色 */
+.blindbox-result.win .bb-outcome { color: #ff4a4a; }
+.blindbox-result.lose .bb-outcome { color: #00c853; }
+.blindbox-result.neutral .bb-outcome { color: var(--text-muted); }
+.blindbox-result .bb-detail { font-size: 0.82rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+.blindbox-result .bb-pity { display: block; margin-top: 4px; font-size: 0.75rem; color: #ff9800; font-family: 'JetBrains Mono', monospace; }
+
+/* ===== 规则按钮 =====
+   注意：按钮同时挂了 .action-card-btn，而它定义在更后面（第 360 行附近），
+   同权重下会把这里的 border 覆盖成 transparent，导致边框消失。
+   因此这里用 .action-card-btn.metal-rule-btn 提高特异性。 */
+.action-card-btn.metal-rule-btn {
+  position: relative;
+  padding: 0.4rem 0.8rem; font-size: 0.85rem; font-weight: 700;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-main) !important;
+  cursor: pointer; letter-spacing: 0.5px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  overflow: hidden;
+}
+.action-card-btn.metal-rule-btn:hover {
+  border-color: #ff9800 !important;
+  color: #ff9800 !important;
+  background: rgba(255, 152, 0, 0.08);
+}
+
+/* 抽奖/盲盒区积分数字 */
+#lotteryPoints, #blindBoxPoints {
+  color: #ff9800;
+  font-weight: 700;
+}
+.inventory-list { display: flex; flex-direction: column; gap: 1rem; }
+.inventory-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 6px; padding: 1rem; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
+.inv-info { display: flex; align-items: center; gap: 1rem; }
+.inv-img { width: 50px; height: 50px; object-fit: contain; }
+.inv-name { font-weight: bold; color: var(--text-main); }
+.inv-desc { font-size: 0.85rem; color: var(--text-muted); }
+.action-card-btn { padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; font-weight: bold; border: 1px solid transparent; }
+.edit-btn { background: rgba(74, 158, 255, 0.1); border: 1px solid #4a9eff; color: #4a9eff; }
+.edit-btn:hover { background: #4a9eff; color: #000; box-shadow: 0 0 10px rgba(74, 158, 255, 0.5); }
+.rules-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; box-shadow: var(--shadow); }
+.rule-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px dashed var(--border-color); font-size: 1.05rem; }
+.rule-item:last-child { border-bottom: none; }
+.rule-name { color: var(--text-main); font-weight: bold; }
+.rule-val { color: #ff9800; font-family: 'JetBrains Mono', monospace; font-weight: bold; }
+.settings-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); }
+.settings-card h3 { font-size: 1.1rem; color: var(--text-main); margin-bottom: 1rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 0.8rem; }
+.avatar-edit-row { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.avatar-preview-box { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: var(--tag-bg); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.avatar-preview-img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-preview-char { font-size: 2.6rem; font-weight: bold; color: var(--text-muted); font-family: 'Rajdhani', sans-serif; }
+.avatar-edit-info { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 10px; }
+.avatar-status-line { font-size: 0.95rem; color: var(--text-main); font-weight: bold; }
+.avatar-hint { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+.avatar-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.avatar-btn { padding: 9px 18px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--tag-bg); color: var(--text-main); cursor: pointer; font-size: 0.9rem; font-weight: bold; transition: 0.2s; }
+.avatar-btn:hover { border-color: var(--accent-color); }
+.avatar-btn.primary { background: var(--accent-color); color: var(--bg-color); border-color: var(--accent-color); }
+.avatar-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.notify-list { display: flex; flex-direction: column; gap: 10px; }
+.notify-item { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); }
+.notify-item.unread { border-left: 3px solid #ff4a4a; }
+.notify-item-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.notify-sender { font-weight: bold; color: var(--text-main); font-size: 0.95rem; }
+.notify-time { font-size: 0.78rem; color: var(--text-muted); }
+.notify-content { font-size: 0.9rem; color: var(--text-main); line-height: 1.6; word-break: break-word; }
+.form-row { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: center; flex-wrap: wrap; }
+.form-row input { flex: 1; min-width: 200px; padding: 0.8rem; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; outline: none; font-family: inherit; }
+.form-row input:focus { border-color: var(--accent-color); }
+.form-row button { padding: 0.8rem 1.5rem; background: var(--accent-color); color: var(--bg-color); border: none; border-radius: 4px; cursor: pointer; font-weight: bold; white-space: nowrap; transition: 0.3s; }
+.form-row button:hover { opacity: 0.8; }
+.form-row button.danger { background: #ff4a4a; color: #fff; }
+.form-row button.danger:hover { background: #ff6b6b; }
+/* ===== 分类筛选按钮组（通知 / 明细共用） ===== */
+.log-filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.log-filter-btn {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.log-filter-btn:hover { border-color: #ff9800; color: #ff9800; }
+.log-filter-btn.active {
+  background: #ff9800;
+  border-color: #ff9800;
+  color: #fff;
+  font-weight: bold;
+}
+
+.point-log-list { display: flex; flex-direction: column; gap: 0.5rem; max-height: 400px; overflow-y: auto; }
+.point-log-item { display: flex; justify-content: space-between; padding: 0.8rem; background: var(--tag-bg); border-radius: 4px; font-size: 0.9rem; }
+
+.point-log-desc { color: var(--text-main); }
+.point-log-time { color: var(--text-muted); font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; white-space: nowrap; margin-left: 10px; }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; padding: 1rem; }
+.modal-overlay.show { opacity: 1; visibility: visible; }
+.modal-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; width: 100%; max-width: 600px; display: flex; overflow: hidden; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.modal-close { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; z-index: 10; }
+.modal-close:hover { color: var(--text-main); }
+.modal-left { width: 50%; background: rgba(0,0,0,0.02); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; border-right: 1px solid var(--border-color); }
+[data-theme="dark"] .modal-left { background: rgba(255,255,255,0.02); }
+.modal-left img { width: 100%; max-width: 150px; object-fit: contain; margin-bottom: 1rem; }
+.modal-left-name { font-size: 1.2rem; font-weight: bold; color: var(--text-main); text-align: center; margin-bottom: 0.5rem; }
+.modal-left-desc { font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 0 10px; line-height: 1.4; }
+.modal-right { width: 50%; padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+.modal-price { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; color: #ff9800; font-weight: bold; margin-bottom: 0.5rem; }
+.modal-stock { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.modal-error { color: #ff4a4a; font-size: 0.85rem; margin-bottom: 10px; display: none; font-weight: bold; }
+.qty-selector { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+.qty-btn { width: 30px; height: 30px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--tag-bg); color: var(--text-main); cursor: pointer; font-weight: bold; }
+.qty-input { width: 50px; text-align: center; border: 1px solid var(--border-color); background: transparent; color: var(--text-main); padding: 0.3rem; border-radius: 4px; font-family: inherit; }
+.size-control { margin-bottom: 1.5rem; }
+.size-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-main); }
+.size-row input[type="range"] { flex: 1; margin-left: 10px; }
+.modal-actions { display: flex; gap: 10px; margin-top: auto; }
+.btn-confirm { flex: 1; background: var(--accent-color); color: var(--bg-color); border: none; padding: 0.8rem; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+.btn-confirm:hover { opacity: 0.8; }
+.btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-cancel { flex: 1; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 0.8rem; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.custom-alert-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: 0.3s; padding: 1rem; }
+.custom-alert-overlay.show { opacity: 1; visibility: visible; }
+.custom-alert-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; width: 100%; max-width: 320px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: translateY(20px); transition: 0.3s; }
+.custom-alert-overlay.show .custom-alert-box { transform: translateY(0); }
+.custom-alert-title { font-size: 1.1rem; font-weight: bold; color: var(--text-main); margin-bottom: 0.8rem; }
+.custom-alert-msg { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5; }
+
+/* ===== 规则弹窗里的概率表 ===== */
+.rule-prob-wrap {
+  margin: -0.5rem 0 1.2rem;
+  max-height: 40vh;
+  overflow-y: auto;
+  text-align: left;
+}
+.rule-prob-title {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  font-weight: bold;
+  margin-bottom: 0.6rem;
+}
+.rule-prob-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.rule-prob-table th {
+  padding: 5px 8px;
+  text-align: right;
+  font-weight: normal;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+.rule-prob-table th:first-child { text-align: left; }
+.rule-prob-table td {
+  padding: 5px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--border-color);
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+.rule-prob-table td:first-child {
+  text-align: left;
+  font-family: inherit;
+  color: var(--text-main);
+}
+.rule-prob-table tr:last-child td { border-bottom: none; }
+.rule-prob-table .prob-hi { color: #ff9800; }
+.rule-prob-table .prob-dead { color: #ff4a4a; }
+.rule-prob-note {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.custom-alert-btn { background: var(--accent-color); color: var(--bg-color); border: none; padding: 0.6rem 2rem; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.3s; width: 100%; }
+.custom-alert-btn:hover { opacity: 0.8; }
+.trade-modal-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; width: 100%; max-width: 380px; padding: 2rem; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; }
+.trade-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 1rem; color: var(--text-main); }
+.reward-form { text-align: left; margin-top: 1rem; }
+.reward-form label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+.reward-form input, .reward-form select { width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; outline: none; font-family: inherit; margin-bottom: 1rem; }
+.reward-form input:focus, .reward-form select:focus { border-color: var(--accent-color); }
+.reward-error { color: #ff4a4a; font-size: 0.85rem; margin-bottom: 10px; display: none; font-weight: bold; text-align: left; }
+.reward-hint { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; text-align: left; }
+.reward-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.qr-upload-area { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 1rem; border: 1px dashed var(--border-color); border-radius: 6px; background: var(--tag-bg); cursor: pointer; transition: 0.2s; }
+.qr-upload-area:hover { border-color: var(--accent-color); }
+.qr-upload-text { font-size: 0.85rem; color: var(--text-muted); text-align: center; line-height: 1.4; }
+.qr-preview { max-width: 160px; max-height: 160px; display: none; border-radius: 4px; border: 1px solid var(--border-color); }
+.qr-preview.show { display: block; }
+.qr-file-input { display: none; }
+.badge-cert-blue { display: inline-block; background: #00a1d6; color: #fff; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; vertical-align: middle; font-weight: normal; }
+.badge-cert-yellow { display: inline-block; background: #ffb800; color: #fff; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; vertical-align: middle; font-weight: normal; }
+
+@media (max-width: 768px) {
+  .banner { height: 140px; }
+  .user-profile-area { flex-direction: column; align-items: center; margin-top: -40px; text-align: center; gap: 0.5rem; }
+  .avatar-box { width: 90px; height: 90px; }
+  .avatar-char { font-size: 2.2rem; }
+  .info-basic h1 { font-size: 1.4rem; justify-content: center; }
+  .content-wrapper { flex-direction: column; gap: 1rem; }
+  .nav-sidebar { width: 100%; display: flex; flex-direction: row; overflow-x: auto; padding: 0; position: static; border-radius: 0; border-left: none; border-right: none; scrollbar-width: auto; padding-bottom: 6px; }
+  .nav-sidebar::-webkit-scrollbar { height: 6px; }
+  .nav-sidebar::-webkit-scrollbar-track { background: var(--tag-bg); border-radius: 4px; }
+  .nav-sidebar::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+  .nav-item { padding: 1rem 1.2rem; border-left: none; border-bottom: 3px solid transparent; white-space: nowrap; flex: 1; justify-content: center; font-size: 0.95rem; }
+  .nav-item.active { border-left-color: transparent; border-bottom-color: var(--accent-color); background: transparent; }
+  .data-panel { flex-direction: column; gap: 15px; }
+  .stat-item { align-items: center; text-align: center; }
+  .idea-card { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .status-tag { align-self: flex-start; }
+  .modal-box { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+  .modal-left { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); padding: 1.5rem; }
+  .modal-left img { max-width: 100px; }
+  .modal-right { width: 100%; padding: 1.5rem; }
+  .point-log-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .point-log-time { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="./index.html" class="logo-container">
+    <img src="./logo.png" alt="Logo" class="logo-img">
+    <div class="logo-text">Bohemia Project</div>
+  </a>
+  <div class="header-actions">
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">
+      <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+    </button>
+    <a href="./community.html" class="logout-btn btn-back-community" style="text-decoration:none;">返回社区</a>
+    <a href="#" class="logout-btn" onclick="logout()">退出登录</a>
+  </div>
+</header>
+
+<div class="banner"></div>
+
+<div class="main-wrapper">
+  <div class="user-profile-area">
+    <div class="avatar-box">
+      <div class="avatar-char" id="avatarChar">?</div>
+      <img class="avatar-img" id="avatarImg" alt="" style="display:none;">
+      <div class="avatar-pending-tag" id="avatarPendingTag" style="display:none;">审核中</div>
+    </div>
+    <div class="info-basic">
+      <div id="certDisplay" style="min-height: 24px; margin-bottom: 2px;"></div>
+      <h1 id="usernameDisplay">加载中...</h1>
+      <p id="emailDisplay">加载中...</p>
+      <p id="uidDisplay" style="font-size:0.9rem; color:#ff9800; font-family: 'JetBrains Mono', monospace; margin-top: 5px; cursor: pointer;" onclick="copyUID()">UID (邀请码): 获取中...</p>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <aside class="nav-sidebar">
+      <div class="nav-item active" onclick="switchTab('home', this)">个人主页</div>
+      <div class="nav-item" onclick="switchTab('shop', this)">积分兑换</div>
+      <div class="nav-item" onclick="switchTab('lottery', this)">积分玩法</div>
+<div class="nav-item" onclick="openMinidelta()">MINIDELTA（测试版）</div>
+      <div class="nav-item" onclick="switchTab('inventory', this)">我的物品</div>
+      <div class="nav-item" onclick="switchTab('rules', this)">积分明细</div>
+      <div class="nav-item" onclick="switchTab('profile', this)">资料修改</div>
+      <div class="nav-item" onclick="switchTab('notifications', this)">消息通知<span class="nav-red-dot" id="navNotifyDot"></span></div>
+      <div class="nav-item" onclick="switchTab('settings', this)">设置</div>
+    </aside>
+
+    <main class="main-content">
+      <div id="tab-home" class="tab-pane active">
+        <div class="data-panel">
+          <div class="stat-item">
+            <span class="stat-num" id="ideasCountDisplay">0</span>
+            <span class="stat-label">提交设计</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num highlight" id="pointsDisplay">0</span>
+            <span class="stat-label">我的积分</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num reward" id="balanceDisplay">0.00</span>
+            <span class="stat-label">奖励余额 (元)</span>
+          </div>
+        </div>
+
+        <div class="signin-card">
+          <div class="signin-header">
+            <div class="signin-title">每日签到</div>
+            <button class="signin-btn" id="signinBtn" onclick="handleSignIn()">立即签到</button>
+          </div>
+          <div id="autoSignBuff" style="font-size: 0.85rem; color: #ff9800; margin-bottom: 10px; font-weight: bold; display: none;"></div>
+          <div id="monthCardBuff" style="font-size: 0.85rem; color: #4a9eff; margin-bottom: 10px; font-weight: bold; display: none;"></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">我的设计提交记录</div>
+        </div>
+        <div class="idea-list" id="ideaListContainer">
+          <div class="empty-tip">加载中...</div>
+        </div>
+      </div>
+
+      <div id="tab-shop" class="tab-pane">
+        <div class="section-header">
+          <div class="section-title">
+            积分兑换商城 
+            <span style="font-size: 0.9rem; color: #ff9800; margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-weight: normal;">(当前积分: <span id="shopPointsDisplay">0</span>)</span>
+          </div>
+          <div class="reward-actions">
+            <button class="action-card-btn" style="background: rgba(0,200,83,0.1); border-color:#00c853; color:#00c853; padding:0.4rem 0.8rem; font-size:0.85rem;" onclick="openExchangeModal()">兑换积分</button>
+            <button class="action-card-btn" style="background: rgba(255,152,0,0.1); border-color:#ff9800; color:#ff9800; padding:0.4rem 0.8rem; font-size:0.85rem;" onclick="openWithdrawModal()">申请提现</button>
+          </div>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+
+      <div id="tab-lottery" class="tab-pane">
+        <div class="section-header">
+          <div class="section-title">
+            积分玩法
+            <span style="font-size: 0.9rem; color: var(--text-muted); margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-weight: normal;">(当前积分: <span id="lotteryPoints">0</span>)</span>
+            <span id="lotteryTestPointsWrap" style="display:none; font-size: 0.9rem; color: var(--text-muted); margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-weight: normal;">(测试积分: <span id="lotteryTestPoints" style="color:#4a9eff;">0</span><span id="lotteryTestExpire" style="font-size:0.75rem; color:#888;"></span>)</span>
+          </div>
+          <div class="reward-actions">
+            <button class="action-card-btn metal-rule-btn" onclick="showLotteryRules()">抽奖规则</button>
+          </div>
+        </div>
+        <div class="lottery-panel">
+          <div class="lottery-grid" id="lotteryGrid"></div>
+          <div class="lottery-result" id="lotteryResult"></div>
+          <div class="lottery-tip">每次抽奖消耗 <strong id="lotteryCost">20</strong> 积分</div>
+          <div class="daily-limit" id="lotteryDailyTip"></div>
+          <label class="lottery-skip">
+            <input type="checkbox" id="lotterySkipAnim">
+            <span>跳过抽奖动画</span>
+          </label>
+          <label class="lottery-skip">
+            <input type="checkbox" id="lotteryFiveDraw">
+            <span>5 连抽（消耗 <strong id="lotteryFiveCost">100</strong> 积分）</span>
+          </label>
+        </div>
+
+        <!-- 积分盲盒（蜡烛玩法） -->
+        <div class="blindbox-section" id="blindBoxSection">
+          <div class="section-header">
+            <div class="section-title">
+              路灯蜡烛
+              <span style="font-size: 0.9rem; color: var(--text-muted); margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-weight: normal;">(当前积分: <span id="blindBoxPoints">0</span>)</span>
+              <span id="candleTestPointsWrap" style="display:none; font-size: 0.9rem; color: var(--text-muted); margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-weight: normal;">(测试积分: <span id="candleTestPoints" style="color:#4a9eff;">0</span><span id="candleTestExpire" style="font-size:0.75rem; color:#888;"></span>)</span>
+            </div>
+            <div class="reward-actions">
+              <button class="action-card-btn metal-rule-btn" onclick="showBlindBoxRules()">玩法规则</button>
+              <button class="action-card-btn metal-rule-btn" onclick="toggleCandleStats()">积分盈亏</button>
+            </div>
+          </div>
+          <div class="blindbox-panel">
+            <div class="blindbox-sub">老实赚积分很枯燥吧？</div>
+
+            <!-- 积分盈亏面板：默认收起，点「积分盈亏」按钮展开 -->
+            <div class="candle-stats" id="candleStats" style="display:none;">
+              <div class="candle-stats-loading" id="candleStatsLoading">统计中...</div>
+              <div class="candle-stats-body" id="candleStatsBody" style="display:none;">
+                <div class="stat-item">
+                  <span class="stat-num candle-income" id="candleIncome">0</span>
+                  <span class="stat-label">累计收入</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num candle-expense" id="candleExpense">0</span>
+                  <span class="stat-label">累计支出</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num" id="candleProfit">0</span>
+                  <span class="stat-label">净盈亏</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num" id="candleRounds">0</span>
+                  <span class="stat-label">投放次数</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-num" id="candleRoundProfit">0</span>
+                  <span class="stat-label">本轮盈亏</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 蜡烛进度：6 根，点亮数 = 当前进度 -->
+            <div class="candle-track" id="candleTrack"></div>
+            <div class="candle-tier" id="candleTier"></div>
+
+            <!-- 本轮状态条：仅在轮次进行中显示 -->
+            <div class="candle-round" id="candleRound" style="display:none;"></div>
+
+            <!-- 保底进度：连续未保底轮数，满 3 轮后下一轮触发保底 -->
+            <div class="candle-pity" id="candlePity">
+              <div class="candle-pity-head">
+                <span>保底进度</span>
+                <span class="candle-pity-text" id="candlePityText">0 / 3</span>
+              </div>
+              <div class="candle-pity-track">
+                <div class="candle-pity-fill" id="candlePityFill" style="width:0%;"></div>
+              </div>
+              <div class="candle-pity-tip" id="candlePityTip">连续 3 轮被没收后，下一轮保底</div>
+            </div>
+
+            <div class="blindbox-bet-row">
+              <input type="number" class="blindbox-bet-input" id="blindBoxBet" placeholder="输入投入积分" min="2" step="1">
+            </div>
+            <div class="blindbox-quick" id="blindBoxQuick"></div>
+            <button class="blindbox-btn" id="blindBoxBtn" onclick="drawBlindBox()">点亮蜡烛</button>
+            <div class="daily-limit" id="candleDailyTip"></div>
+            <div class="blindbox-result" id="blindBoxResult"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-inventory" class="tab-pane">
+        <div class="section-header">
+          <div class="section-title">我的物品</div>
+        </div>
+        <div class="inventory-list" id="inventoryList">
+          <div class="empty-tip">加载中...</div>
+        </div>
+      </div>
+
+      <div id="tab-rules" class="tab-pane">
+        <div class="section-header">
+          <div class="section-title">积分与余额变动明细</div>
+          <div class="reward-actions">
+            <button class="action-card-btn metal-rule-btn" id="pointLogRefreshBtn" onclick="refreshPointLogs()">刷新</button>
+          </div>
+        </div>
+
+        <div class="rules-card" style="margin-bottom: 2rem;">
+          <div class="point-log-list" id="pointLogList">
+            <div style="text-align:center; padding: 1rem; color: var(--text-muted);">加载中...</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">积分规则说明</div>
+        </div>
+        <div class="rules-card" id="pointRuleContainer">
+          <!-- 动态渲染 -->
+        </div>
+      </div>
+
+      <div id="tab-profile" class="tab-pane">
+        <div class="section-header">
+          <div class="section-title">资料修改</div>
+        </div>
+
+        <div class="settings-card">
+          <h3>我的头像</h3>
+          <div class="avatar-edit-row">
+            <div class="avatar-preview-box">
+              <img id="avatarEditPreview" class="avatar-preview-img" alt="头像预览" style="display:none;">
+              <div id="avatarEditPlaceholder" class="avatar-preview-char">?</div>
+            </div>
+            <div class="avatar-edit-info">
+              <div class="avatar-status-line" id="avatarStatusLine">正在加载...</div>
+              <div class="avatar-hint">要求：<b>1:1 正方形</b>，建议分辨率 256×256（最大 512×512），支持 png / jpg / webp（不支持 GIF 动图），大小不超过 <span id="avatarMaxSizeText">1</span>MB。上传后会自动居中裁切为正方形。</div>
+              <div class="avatar-actions">
+                <button class="avatar-btn primary" id="avatarUnlockBtn" onclick="unlockAvatar()" style="display:none;">花 <span id="avatarCostText">50</span> 积分解锁</button>
+                <button class="avatar-btn primary" id="avatarUploadBtn" onclick="triggerAvatarPick()" style="display:none;">选择图片</button>
+                <input type="file" id="avatarFileInput" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="handleAvatarPick(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-notifications" class="tab-pane">
+        <div class="section-header">
+          <div class="section-title">消息通知</div>
+          <button class="avatar-btn" style="padding:6px 14px; font-size:0.85rem;" onclick="loadNotifications(true)">刷新</button>
+        </div>
+
+        <!-- 通知分类：按类型过滤，全部 / 互动 / 评论 / 审核 / 系统 -->
+        <div class="log-filter-bar" id="notifyFilterBar">
+          <button class="log-filter-btn active" data-filter="all" onclick="setNotifyFilter('all', this)">全部</button>
+          <button class="log-filter-btn" data-filter="interact" onclick="setNotifyFilter('interact', this)">互动</button>
+          <button class="log-filter-btn" data-filter="comment" onclick="setNotifyFilter('comment', this)">评论</button>
+          <button class="log-filter-btn" data-filter="review" onclick="setNotifyFilter('review', this)">审核</button>
+          <button class="log-filter-btn" data-filter="system" onclick="setNotifyFilter('system', this)">系统</button>
+        </div>
+
+        <div class="notify-list" id="notifyList">
+          <div class="empty-tip">加载中...</div>
+        </div>
+      </div>
+
+      <div id="tab-settings" class="tab-pane">
+        <div class="settings-card">
+          <h3>修改用户名 (30天冷却)</h3>
+          <div class="form-row">
+            <input type="text" id="newUsername" placeholder="输入新用户名">
+            <button onclick="changeUsername()">修改</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>修改密码</h3>
+          <div class="form-row">
+            <input type="password" id="oldPassword" placeholder="原密码">
+            <input type="password" id="newPassword" placeholder="新密码">
+            <button onclick="changePassword()">修改</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>修改绑定邮箱</h3>
+          <div class="form-row">
+            <input type="email" id="newEmail" placeholder="新邮箱地址">
+            <input type="text" id="emailCode" placeholder="验证码">
+            <button onclick="sendEmailCode()" id="sendEmailCodeBtn">获取验证码</button>
+          </div>
+          <div class="form-row" style="margin-top: -0.5rem;">
+            <button onclick="changeEmail()" style="width: 100%; background: #4a9eff; color: #fff;">确认更换</button>
+          </div>
+        </div>
+
+        <div class="settings-card" style="border-color: rgba(255, 74, 74, 0.3);">
+          <h3 style="color: #ff4a4a;">危险操作</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">注销账号将永久删除您的所有设计、积分及物品，此操作不可恢复。</p>
+          <div class="form-row">
+            <input type="password" id="deleteAccountPassword" placeholder="输入密码以确认注销">
+            <button class="danger" onclick="deleteAccount()">注销账号</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay" id="shopModal">
+  <div class="modal-box">
+    <span class="modal-close" onclick="closeShopModal()">&times;</span>
+    <div class="modal-left">
+      <img id="modalImg" src="" alt="商品图片">
+      <div class="modal-left-name" id="modalName">商品名</div>
+      <div class="modal-left-desc" id="modalDesc">商品介绍</div>
+    </div>
+    <div class="modal-right">
+      <div class="modal-price" id="modalPrice">0</div>
+      <div class="modal-stock" id="modalStock">无限库存</div>
+      
+      <div class="qty-selector" id="qtySelector">
+        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+        <input type="number" class="qty-input" id="qtyInput" value="1" min="1" readonly>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+
+      <div class="size-control" id="sizeControl" style="display: none;">
+        <div class="size-row">
+          <span>长: <span id="widthVal">50</span></span>
+          <input type="range" id="widthSlider" min="50" max="200" value="50" step="5" oninput="updateMapPrice()">
+        </div>
+        <div class="size-row">
+          <span>宽: <span id="heightVal">50</span></span>
+          <input type="range" id="heightSlider" min="50" max="200" value="50" step="5" oninput="updateMapPrice()">
+        </div>
+      </div>
+
+      <div class="modal-error" id="modalError"></div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeShopModal()">取消</button>
+        <button class="btn-confirm" onclick="confirmPurchase(this)">兑换</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="exchangeModal">
+  <div class="trade-modal-box">
+    <span class="modal-close" onclick="closeExchangeModal()">&times;</span>
+    <div class="trade-title">奖励兑换积分</div>
+    <div class="reward-hint">当前奖励余额：<strong id="exchangeBalanceHint">0.00</strong> 元<br>兑换比例：1 元 = 20 积分<br>兑换后奖励余额减少，积分增加。</div>
+    <div class="reward-form">
+      <label>兑换金额 (元)</label>
+      <input type="number" id="exchangeAmount" min="0.05" step="0.01" placeholder="例如 1.00" oninput="calcExchangePoints()">
+      <div id="exchangePreview" style="font-size:0.85rem; color:#ff9800; margin-bottom:1rem; display:none;">预计获得 <span id="previewPoints">0</span> 积分</div>
+    </div>
+    <div class="reward-error" id="exchangeError"></div>
+    <button class="btn-confirm" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem;" id="exchangeSubmitBtn" onclick="submitExchange()">确认兑换</button>
+    <button class="btn-cancel" style="width:100%; margin-top:10px; padding:0.8rem;" onclick="closeExchangeModal()">取消</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="withdrawModal">
+  <div class="trade-modal-box">
+    <span class="modal-close" onclick="closeWithdrawModal()">&times;</span>
+    <div class="trade-title">申请提现</div>
+    <div class="reward-hint">当前奖励余额：<strong id="withdrawBalanceHint">0.00</strong> 元<br>最低提现门槛：10 元<br>提交后奖励余额立即扣除，管理员转账后标记为已打款。</div>
+    <div class="reward-form">
+      <label>提现金额 (元)</label>
+      <input type="number" id="withdrawAmount" min="10" step="0.01" placeholder="最低 10.00">
+      <label>收款二维码</label>
+      <div class="qr-upload-area" onclick="document.getElementById('withdrawQrFile').click()">
+        <img class="qr-preview" id="withdrawQrPreview" alt="收款二维码">
+        <div class="qr-upload-text" id="withdrawQrText">点击上传支付宝或微信收款二维码<br>图片会自动压缩后提交</div>
+      </div>
+      <input type="file" class="qr-file-input" id="withdrawQrFile" accept="image/*" onchange="handleQrUpload(event)">
+    </div>
+    <div class="reward-error" id="withdrawError"></div>
+    <button class="btn-confirm" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem;" id="withdrawSubmitBtn" onclick="submitWithdraw()">提交申请</button>
+    <button class="btn-cancel" style="width:100%; margin-top:10px; padding:0.8rem;" onclick="closeWithdrawModal()">取消</button>
+  </div>
+</div>
+
+<div class="custom-alert-overlay" id="lotteryRulesModal">
+  <div class="custom-alert-box">
+    <div class="custom-alert-title">抽奖规则</div>
+    <div class="custom-alert-msg" id="lotteryRulesText" style="text-align:left; white-space:pre-wrap; max-height:50vh; overflow-y:auto;"></div>
+    <!-- 奖品概率表：由 showLotteryRules 动态渲染 -->
+    <div class="rule-prob-wrap" id="lotteryProbTable"></div>
+    <button class="custom-alert-btn" onclick="document.getElementById('lotteryRulesModal').classList.remove('show')">我知道了</button>
+  </div>
+</div>
+
+<div class="custom-alert-overlay" id="blindBoxRulesModal">
+  <div class="custom-alert-box">
+    <div class="custom-alert-title">路灯蜡烛规则</div>
+    <div class="custom-alert-msg" id="blindBoxRulesText" style="text-align:left; white-space:pre-wrap; max-height:50vh; overflow-y:auto;"></div>
+    <!-- 档位概率表：由 showBlindBoxRules 动态渲染 -->
+    <div class="rule-prob-wrap" id="candleProbTable"></div>
+    <button class="custom-alert-btn" onclick="document.getElementById('blindBoxRulesModal').classList.remove('show')">我知道了</button>
+  </div>
+</div>
+
+<div class="custom-alert-overlay" id="customAlert">
+  <div class="custom-alert-box">
+    <div class="custom-alert-title" id="alertTitle">提示</div>
+    <div class="custom-alert-msg" id="alertMsg">消息内容</div>
+    <button class="custom-alert-btn" onclick="closeCustomAlert()">确定</button>
+  </div>
+</div>
+
+<div class="custom-alert-overlay" id="makeupModal">
+  <div class="custom-alert-box">
+    <div class="custom-alert-title">使用补签卡</div>
+    <div class="custom-alert-msg" style="text-align:left;">
+      <label style="display:block; margin-bottom:5px;">请选择要补签的日期 (当月内任意漏签的一天)：</label>
+      <input type="date" id="makeupDateInput" style="width:100%; padding:0.6rem; border:1px solid var(--border-color); background:transparent; color:var(--text-main); border-radius:4px;">
+    </div>
+    <button class="custom-alert-btn" onclick="confirmUseMakeup()">确定</button>
+    <button class="custom-alert-btn" style="margin-top:10px; background:transparent; border:1px solid var(--border-color); color:var(--text-main);" onclick="document.getElementById('makeupModal').classList.remove('show')">取消</button>
+  </div>
+</div>
+
+<script>
+function escapeHTML(str) {
+  if (str === undefined || str === null) return '';
+  return String(str).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
+}
+
+// 按本地时区格式化为 YYYY-MM-DD，避免 toISOString() 的 UTC 偏移导致日期错一天
+function getLocalDateStr(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function checkUsernameFormat(name) {
+  if (!name) return '用户名不能为空';
+  if (!/^[\u4e00-\u9fa5a-zA-Z0-9_-]+$/.test(name)) return '用户名仅限中文、英文、数字、下划线、短横，且不能包含特殊符号或表情';
+  
+  let len = 0;
+  for (let i = 0; i < name.length; i++) {
+    if (/[\u4e00-\u9fa5]/.test(name[i])) len += 2;
+    else len += 1;
+  }
+  if (len < 2 || len > 20) return '用户名长度需在 2-20 个字之间（中文算2字，英文算1字）';
+  return null;
+}
+
+let userEmail = localStorage.getItem('userEmail');
+let userToken = localStorage.getItem('userToken');
+if (!userEmail) {
+  showCustomAlert('未登录', '请先登录后再访问个人中心', () => {
+    window.location.href = './index.html';
+  });
+}
+
+let userData = null;
+let currentShopItems = [];
+let currentModalItem = null;
+let currentQty = 1;
+let currentUid = '';
+let currentWithdrawQr = '';
+let currentMakeupIndex = -1;
+let lotteryConfig = { enabled: true, cost: 20, dailyLimit: 100, rules: '', prizes: [] };
+let blindBoxConfig = { enabled: true, minBet: 2, maxBet: 1000, dailyLimit: 20, rules: '' };
+let blindBoxPityCache = null;
+let blindBoxCandleCache = null;
+// 每日次数缓存：{ limit, used, remaining }，remaining=-1 表示不限
+let lotteryDailyCache = null;
+let candleDailyCache = null;
+let blindBoxBusy = false;
+let lotteryRunning = false;
+let avatarConfig = { unlockPoints: 50, needReview: true, maxSizeKB: 1024 };
+let avatarState = { avatar: '', avatarStatus: 'none', avatarPending: '', avatarUnlocked: false, avatarReviewReason: '' };
+
+const sunIcon = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06z"/>';
+const moonIcon = '<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>';
+
+function initTheme() {
+  const theme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  updateThemeIcon(theme);
+}
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  updateThemeIcon(next);
+}
+function updateThemeIcon(theme) {
+  const icon = document.getElementById('themeIcon');
+  if (icon) icon.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+}
+initTheme();
+
+function switchTab(tabId, element) {
+  document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  element.classList.add('active');
+  if (tabId === 'rules') {
+    loadPointLogs();
+  } else if (tabId === 'profile') {
+    renderAvatarPanel();
+  } else if (tabId === 'notifications') {
+    loadNotifications();
+  } else if (tabId === 'lottery') {
+    initLotteryTab();
+    initBlindBoxTab();
+  }
+}
+
+function logout() {
+  localStorage.removeItem('username');
+  localStorage.removeItem('userEmail');
+  localStorage.removeItem('userToken');
+  window.location.href = './index.html';
+}
+
+function showCustomAlert(title, msg, callback) {
+  document.getElementById('alertTitle').textContent = title;
+  document.getElementById('alertMsg').innerHTML = msg;
+  document.getElementById('customAlert').classList.add('show');
+  
+  const btn = document.querySelector('#customAlert .custom-alert-btn');
+  const newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  newBtn.addEventListener('click', () => {
+    document.getElementById('customAlert').classList.remove('show');
+    if (callback) callback();
+  });
+}
+function closeCustomAlert() {
+  document.getElementById('customAlert').classList.remove('show');
+}
+
+function copyUID() {
+  if (!currentUid || currentUid === '未分配') return;
+  navigator.clipboard.writeText(currentUid).then(() => {
+    showCustomAlert('复制成功', '邀请码已复制，快分享给好友吧！');
+  }).catch(() => {
+    showCustomAlert('复制失败', '请手动长按复制：' + currentUid);
+  });
+}
+
+function calcExchangePoints() {
+  const val = document.getElementById('exchangeAmount').value;
+  const preview = document.getElementById('exchangePreview');
+  const ptsEl = document.getElementById('previewPoints');
+  if (!val) { preview.style.display = 'none'; return; }
+  const num = Number(val);
+  if (isNaN(num) || num <= 0) { preview.style.display = 'none'; return; }
+  const pts = Math.floor(Math.round(num * 100) / 100 * 20);
+  if (pts <= 0) { preview.style.display = 'none'; return; }
+  ptsEl.textContent = pts;
+  preview.style.display = 'block';
+}
+
+function openExchangeModal() {
+  document.getElementById('exchangeAmount').value = '';
+  document.getElementById('exchangePreview').style.display = 'none';
+  document.getElementById('exchangeError').style.display = 'none';
+  document.getElementById('exchangeBalanceHint').textContent = (userData && userData.balance ? Number(userData.balance) : 0).toFixed(2);
+  document.getElementById('exchangeModal').classList.add('show');
+}
+function closeExchangeModal() { document.getElementById('exchangeModal').classList.remove('show'); }
+
+async function submitExchange() {
+  const amountStr = document.getElementById('exchangeAmount').value.trim();
+  const errEl = document.getElementById('exchangeError');
+  errEl.style.display = 'none';
+  const numAmount = Number(amountStr);
+  if (!amountStr || isNaN(numAmount) || numAmount <= 0) {
+    errEl.textContent = '请输入有效的兑换金额';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (Math.floor(Math.round(numAmount * 100) / 100 * 20) <= 0) {
+    errEl.textContent = '兑换金额过小，至少需要 0.05 元';
+    errEl.style.display = 'block';
+    return;
+  }
+  const btn = document.getElementById('exchangeSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = '兑换中...';
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'exchange_balance_to_points', email: userEmail, userToken: userToken, amount: numAmount })
+    });
+    const result = await res.json();
+    if (result.success) {
+      closeExchangeModal();
+      showCustomAlert('兑换成功', `已兑换 ${result.pointsAdded || Math.floor(numAmount * 20)} 积分，奖励余额已扣除。`);
+      loadProfile();
+    } else {
+      errEl.textContent = result.error || '兑换失败';
+      errEl.style.display = 'block';
+    }
+  } catch (err) {
+    errEl.textContent = '网络错误，请稍后再试';
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '确认兑换';
+  }
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        let w = img.width;
+        let h = img.height;
+        const maxSide = 400;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) {
+            h = Math.round(h * maxSide / w);
+            w = maxSide;
+          } else {
+            w = Math.round(w * maxSide / h);
+            h = maxSide;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.75));
+      };
+      img.onerror = function() { reject(new Error('图片读取失败')); };
+      img.src = e.target.result;
+    };
+    reader.onerror = function() { reject(new Error('文件读取失败')); };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleQrUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const errEl = document.getElementById('withdrawError');
+  errEl.style.display = 'none';
+  if (!file.type || !file.type.startsWith('image/')) {
+    errEl.textContent = '请上传图片文件';
+    errEl.style.display = 'block';
+    event.target.value = '';
+    return;
+  }
+  try {
+    const dataUrl = await compressImage(file);
+    currentWithdrawQr = dataUrl;
+    const preview = document.getElementById('withdrawQrPreview');
+    preview.src = dataUrl;
+    preview.classList.add('show');
+    document.getElementById('withdrawQrText').textContent = '二维码已上传，点击可重新选择';
+  } catch (e) {
+    errEl.textContent = '图片处理失败，请换一张试试';
+    errEl.style.display = 'block';
+    currentWithdrawQr = '';
+    event.target.value = '';
+  }
+}
+
+function openWithdrawModal() {
+  document.getElementById('withdrawAmount').value = '';
+  document.getElementById('withdrawError').style.display = 'none';
+  document.getElementById('withdrawBalanceHint').textContent = (userData && userData.balance ? Number(userData.balance) : 0).toFixed(2);
+  currentWithdrawQr = '';
+  document.getElementById('withdrawQrFile').value = '';
+  const preview = document.getElementById('withdrawQrPreview');
+  preview.src = '';
+  preview.classList.remove('show');
+  document.getElementById('withdrawQrText').innerHTML = '点击上传支付宝或微信收款二维码<br>图片会自动压缩后提交';
+  document.getElementById('withdrawModal').classList.add('show');
+}
+function closeWithdrawModal() { document.getElementById('withdrawModal').classList.remove('show'); }
+
+async function submitWithdraw() {
+  const amountStr = document.getElementById('withdrawAmount').value.trim();
+  const errEl = document.getElementById('withdrawError');
+  errEl.style.display = 'none';
+  const numAmount = Number(amountStr);
+  if (!amountStr || isNaN(numAmount) || numAmount < 10) {
+    errEl.textContent = '最低提现门槛为 10 元';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (!currentWithdrawQr) {
+    errEl.textContent = '请上传收款二维码';
+    errEl.style.display = 'block';
+    return;
+  }
+  const btn = document.getElementById('withdrawSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = '提交中...';
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'apply_withdraw', email: userEmail, userToken: userToken, amount: numAmount, qrCode: currentWithdrawQr })
+    });
+    const result = await res.json();
+    if (result.success) {
+      closeWithdrawModal();
+      showCustomAlert('申请已提交', '提现申请已记录，奖励余额已扣除。管理员转账后会标记为已打款。');
+      loadProfile();
+    } else {
+      errEl.textContent = result.error || '提交失败';
+      errEl.style.display = 'block';
+    }
+  } catch (err) {
+    errEl.textContent = '网络错误，请稍后再试';
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '提交申请';
+  }
+}
+
+function renderCalendar(signHistory, autoSignUntil) {
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  
+  const btn = document.getElementById('signinBtn');
+  const todayTime = new Date(todayStr).getTime();
+  const hasAutoSign = autoSignUntil && autoSignUntil >= todayTime;
+
+  if (signHistory.includes(todayStr)) {
+    btn.textContent = hasAutoSign ? '自动已签到' : '今日已签到';
+    btn.disabled = true;
+  } else {
+    btn.textContent = '立即签到';
+    btn.disabled = false;
+  }
+
+  const buffEl = document.getElementById('autoSignBuff');
+  if (hasAutoSign) {
+    const remainDays = Math.ceil((autoSignUntil - todayTime) / (24 * 60 * 60 * 1000));
+    buffEl.textContent = `自动签到生效中 (剩余约 ${remainDays} 天)`;
+    buffEl.style.display = 'block';
+  } else {
+    buffEl.style.display = 'none';
+  }
+
+  // 积分月卡状态：显示剩余天数
+  const mcEl = document.getElementById('monthCardBuff');
+  if (mcEl) {
+    const mcExpire = Number(userData && userData.monthCardExpireAt) || 0;
+    if (mcExpire > Date.now()) {
+      const mcDays = Math.ceil((mcExpire - Date.now()) / (24 * 60 * 60 * 1000));
+      mcEl.textContent = `积分月卡生效中 (剩余 ${mcDays} 天，每天登录 +50 积分)`;
+      mcEl.style.display = 'block';
+    } else {
+      mcEl.style.display = 'none';
+    }
+  }
+
+  const weeks = ['日', '一', '二', '三', '四', '五', '六'];
+  weeks.forEach(w => {
+    const div = document.createElement('div');
+    div.className = 'cal-header';
+    div.textContent = w;
+    grid.appendChild(div);
+  });
+
+  for (let i = 0; i < firstDay; i++) {
+    const div = document.createElement('div');
+    div.className = 'cal-day empty';
+    grid.appendChild(div);
+  }
+
+  for (let i = 1; i <= daysInMonth; i++) {
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+    const isSigned = signHistory.includes(dateStr);
+    const div = document.createElement('div');
+    div.className = `cal-day ${isSigned ? 'signed' : ''}`;
+    div.textContent = i;
+    grid.appendChild(div);
+  }
+}
+
+async function handleSignIn() {
+  const btn = document.getElementById('signinBtn');
+  btn.disabled = true;
+  btn.textContent = '签到中...';
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'user_signin', email: userEmail, userToken: userToken })
+    });
+    const result = await res.json();
+    if (result.success) { 
+      if (result.fullMonth && result.fullMonth.awarded) {
+        showCustomAlert('满勤奖励', `恭喜你 ${result.fullMonth.month} 满勤！<br>额外获得 <b>${result.fullMonth.points} 积分</b>`); 
+      } else {
+        const got = (result.points !== undefined) ? result.points : 1;
+        showCustomAlert('签到成功', `积分 +${got}`);
+      }
+      loadProfile(); 
+    } 
+    else { 
+      showCustomAlert('签到失败', result.error); 
+      btn.disabled = false; btn.textContent = '立即签到'; 
+    }
+  } catch (err) { 
+    showCustomAlert('网络错误', '请稍后再试'); 
+    btn.disabled = false; btn.textContent = '立即签到'; 
+  }
+}
+
+async function loadProfile() {
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'get_profile', email: userEmail, userToken: userToken })
+    });
+    const result = await res.json();
+
+    if (result.success) {
+      userData = result.user;
+      currentShopItems = result.shopItems || [];
+      
+      const ideas = result.ideas || [];
+      const signHistory = userData.signHistory || [];
+
+      const uname = userData.username || '未知用户';
+      currentUid = userData.uid || '未分配';
+      
+      document.getElementById('usernameDisplay').textContent = uname;
+      document.getElementById('emailDisplay').textContent = userData.email;
+      document.getElementById('uidDisplay').textContent = `UID (邀请码): ${currentUid}`;
+      
+      let certHtml = '';
+      if (userData.certType && userData.certTitle && (userData.certExpireAt === -1 || userData.certExpireAt > Date.now())) {
+        const cls = userData.certType === 'blue' ? 'badge-cert-blue' : 'badge-cert-yellow';
+        certHtml = `<span class="${cls}">${escapeHTML(userData.certTitle)}</span>`;
+      }
+      document.getElementById('certDisplay').innerHTML = certHtml;
+      
+      document.getElementById('avatarChar').textContent = uname.charAt(0).toUpperCase();
+      // 头像：有图就显示图，否则显示首字母；待审核时叠加角标
+      avatarState = {
+        avatar: userData.avatar || '',
+        avatarStatus: userData.avatarStatus || (userData.avatar ? 'approved' : 'none'),
+        avatarPending: userData.avatarPending || '',
+        avatarUnlocked: userData.avatarUnlocked === true,
+        avatarReviewReason: userData.avatarReviewReason || ''
+      };
+      if (result.avatarConfig) avatarConfig = result.avatarConfig;
+      if (result.lotteryConfig) lotteryConfig = result.lotteryConfig;
+      if (result.blindBoxConfig) blindBoxConfig = result.blindBoxConfig;
+      if (result.blindBoxPity) blindBoxPityCache = result.blindBoxPity;
+      if (result.blindBoxCandle) blindBoxCandleCache = result.blindBoxCandle;
+      // 每日次数：后端下发当日已用数，跨天自动归零
+      if (result.lotteryDaily) lotteryDailyCache = result.lotteryDaily;
+      // 测试积分：抽奖与蜡烛面板各显示一份
+      renderTestPoints('lottery', userData.testPoints, userData.testPointsExpireAt);
+      renderTestPoints('candle', userData.testPoints, userData.testPointsExpireAt);
+      if (result.candleDaily) candleDailyCache = result.candleDaily;
+      applyAvatarToHeader();
+      renderAvatarPanel();
+      document.getElementById('pointsDisplay').textContent = userData.points || 0;
+      document.getElementById('shopPointsDisplay').textContent = userData.points || 0;
+      document.getElementById('balanceDisplay').textContent = (Number(userData.balance) || 0).toFixed(2);
+      document.getElementById('ideasCountDisplay').textContent = ideas.length;
+
+      renderCalendar(signHistory, userData.autoSignUntil);
+      renderShop();
+      renderInventory();
+      renderPointRules(result.pointRules || []);
+      // 若用户已切到抽奖页，配置到位后补渲染一次
+      if (document.getElementById('tab-lottery') && document.getElementById('tab-lottery').classList.contains('active')) {
+        initLotteryTab();
+        initBlindBoxTab();
+      }
+
+      // 登录自动签到触发满勤奖励时提示（只提示一次）
+      if (userData.fullMonthJustAwarded && userData.fullMonthJustAwarded.awarded) {
+        const fm = userData.fullMonthJustAwarded;
+        delete userData.fullMonthJustAwarded;
+        showCustomAlert('满勤奖励', `恭喜你 ${fm.month} 满勤！<br>额外获得 <b>${fm.points} 积分</b>`);
+      }
+
+      const container = document.getElementById('ideaListContainer');
+      container.innerHTML = '';
+      if (ideas.length === 0) { container.innerHTML = '<div class="empty-tip">暂无设计记录</div>'; return; }
+      ideas.forEach(idea => {
+        const date = idea.createdAt ? new Date(idea.createdAt).toLocaleDateString() : '未知时间';
+        let statusClass = idea.status === 'approved' ? 'status-approved' : 'status-pending';
+        let statusText = idea.status === 'approved' ? '已通过' : '待审核';
+        if (idea.status === 'rejected') statusText = '已拒绝';
+
+        const card = document.createElement('div');
+        card.className = 'idea-card';
+        card.innerHTML = `
+          <div class="idea-info">
+            <h3>《${escapeHTML(idea.unitName || '未命名单位')}》</h3>
+            <p>阵营: ${escapeHTML(idea.faction || '未知')} | 提交: ${date}</p>
+          </div>
+          <div class="status-tag ${statusClass}">${statusText}</div>
+        `;
+        container.appendChild(card);
+      });
+
+    } else { showCustomAlert('获取失败', result.error); }
+  } catch (err) { showCustomAlert('网络错误', '无法加载数据'); }
+}
+
+// ===== 积分抽奖 =====
+// ===== 每日次数提示 =====
+// 抽奖按次、蜡烛按轮，两者共用同一套渲染。
+// remaining=-1 表示不限次数，此时显示「今日不限次数」。
+// ===== 测试积分显示 =====
+// 测试积分独立于普通积分，只能用于抽奖和蜡烛，过期后后端按 0 下发。
+// 有测试积分时才显示，避免没发过的用户看到一排 0。
+function renderTestPoints(prefix, amount, expireAt) {
+  const wrap = document.getElementById(prefix + 'TestPointsWrap');
+  const numEl = document.getElementById(prefix + 'TestPoints');
+  const expEl = document.getElementById(prefix + 'TestExpire');
+  if (!wrap || !numEl) return;
+
+  const n = Number(amount) || 0;
+  if (n <= 0) {
+    wrap.style.display = 'none';
+    return;
+  }
+
+  wrap.style.display = '';
+  numEl.textContent = n;
+
+  if (expEl) {
+    const ts = Number(expireAt) || 0;
+    if (ts > 0) {
+      const d = new Date(ts);
+      const pad = (v) => String(v).padStart(2, '0');
+      expEl.textContent = ` 至 ${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    } else {
+      expEl.textContent = ' 永久';
+    }
+  }
+}
+
+function renderDailyLimit(elId, daily) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+
+  const d = daily || {};
+  const limit = Number(d.limit) || 0;
+  const used = Number(d.used) || 0;
+  const remaining = d.remaining !== undefined ? Number(d.remaining) : (limit > 0 ? Math.max(0, limit - used) : -1);
+
+  el.classList.remove('exhausted');
+
+  if (limit <= 0) {
+    el.innerHTML = '今日不限次数';
+    return;
+  }
+
+  if (remaining <= 0) {
+    el.classList.add('exhausted');
+    el.innerHTML = `今日次数已用完（<strong>${used}</strong> / ${limit}）`;
+  } else {
+    el.innerHTML = `今日剩余 <strong>${remaining}</strong> 次（已用 ${used} / ${limit}）`;
+  }
+}
+
+// 九宫格布局：8 个奖品格 + 中心抽奖按钮
+// 格位顺序（顺时针）：0 1 2 / 7 中 3 / 6 5 4
+const LOTTERY_CELL_ORDER = [0, 1, 2, 5, 8, 7, 6, 3];
+
+function initLotteryTab() {
+  const grid = document.getElementById('lotteryGrid');
+  if (!grid) return;
+  if (lotteryConfig.enabled === false) {
+    grid.innerHTML = '<div class="empty-tip" style="grid-column: 1 / -1;">抽奖活动暂未开放</div>';
+    document.getElementById('lotteryResult').textContent = '';
+    return;
+  }
+  renderLotteryGrid();
+  document.getElementById('lotteryPoints').textContent = (userData && userData.points) || 0;
+  document.getElementById('lotteryCost').textContent = lotteryConfig.cost || 20;
+  // 每日次数：优先用后端下发的当日已用数，没有则按 0 算
+  renderDailyLimit('lotteryDailyTip', lotteryDailyCache || {
+    limit: lotteryConfig.dailyLimit || 0,
+    used: 0,
+    remaining: (lotteryConfig.dailyLimit || 0) > 0 ? lotteryConfig.dailyLimit : -1
+  });
+
+  // 恢复「跳过抽奖动画」勾选状态，并记住后续选择
+  const skipEl = document.getElementById('lotterySkipAnim');
+  if (skipEl) {
+    skipEl.checked = localStorage.getItem('lotterySkipAnim') === '1';
+    skipEl.onchange = () => {
+      localStorage.setItem('lotterySkipAnim', skipEl.checked ? '1' : '0');
+    };
+  }
+
+  // 5 连抽：显示总消耗，并记住勾选状态
+  const fiveCostEl = document.getElementById('lotteryFiveCost');
+  if (fiveCostEl) fiveCostEl.textContent = (lotteryConfig.cost || 20) * 5;
+  const fiveEl = document.getElementById('lotteryFiveDraw');
+  if (fiveEl) {
+    fiveEl.checked = localStorage.getItem('lotteryFiveDraw') === '1';
+    fiveEl.onchange = () => {
+      localStorage.setItem('lotteryFiveDraw', fiveEl.checked ? '1' : '0');
+    };
+  }
+}
+
+function renderLotteryGrid() {
+  const grid = document.getElementById('lotteryGrid');
+  const prizes = lotteryConfig.prizes || [];
+  grid.innerHTML = '';
+
+  // 按九宫格物理位置生成 9 个格子，索引 4 是中心按钮
+  const cells = new Array(9).fill(null);
+  for (let i = 0; i < 8; i++) {
+    cells[LOTTERY_CELL_ORDER[i]] = prizes[i] || null;
+  }
+
+  for (let pos = 0; pos < 9; pos++) {
+    if (pos === 4) {
+      const btn = document.createElement('button');
+      btn.className = 'lottery-center';
+      btn.id = 'lotteryCenterBtn';
+      btn.type = 'button';
+      btn.innerHTML = `<span class="center-label">抽奖</span><span class="center-cost">${lotteryConfig.cost || 20} 积分</span>`;
+      btn.onclick = drawLottery;
+      grid.appendChild(btn);
+      continue;
+    }
+    const p = cells[pos];
+    const div = document.createElement('div');
+    div.className = 'lottery-cell';
+    div.dataset.pos = pos;
+    if (p) {
+      // 只显示奖品名，不暴露剩余数量与概率
+      div.innerHTML = `<div class="cell-name">${escapeHTML(p.name)}</div>`;
+    } else {
+      div.innerHTML = `<div class="cell-name">—</div>`;
+    }
+    grid.appendChild(div);
+  }
+}
+
+async function drawLottery() {
+  if (lotteryRunning) return;
+  const cost = lotteryConfig.cost || 20;
+  const fiveEl = document.getElementById('lotteryFiveDraw');
+  const isFive = !!(fiveEl && fiveEl.checked);
+  const drawCount = isFive ? 5 : 1;
+  const totalCost = cost * drawCount;
+  const myPoints = (userData && userData.points) || 0;
+
+  // 前端先做一次粗校验，具体以后端为准
+  if (myPoints < totalCost) {
+    return showCustomAlert('积分不足', `${drawCount > 1 ? drawCount + ' 连抽' : '抽奖'}需要 ${totalCost} 积分，你当前只有 ${myPoints} 积分。`);
+  }
+  if (lotteryDailyCache && lotteryDailyCache.limit > 0 && lotteryDailyCache.remaining >= 0 && lotteryDailyCache.remaining < drawCount) {
+    return showCustomAlert('次数不足', `今日剩余次数不足 ${drawCount} 次（剩余 ${lotteryDailyCache.remaining} 次）。`);
+  }
+
+  lotteryRunning = true;
+  const centerBtn = document.getElementById('lotteryCenterBtn');
+  const resultEl = document.getElementById('lotteryResult');
+  if (centerBtn) centerBtn.disabled = true;
+  resultEl.className = 'lottery-result';
+  resultEl.textContent = drawCount > 1 ? `${drawCount} 连抽中...` : '抽奖中...';
+
+  // 清除上一轮高亮
+  document.querySelectorAll('.lottery-cell').forEach(c => c.classList.remove('active', 'winner'));
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'lottery_draw', email: userEmail, userToken, count: drawCount })
+    });
+    const result = await res.json();
+
+    if (!result.success) {
+      resultEl.textContent = result.error || '抽奖失败';
+      lotteryRunning = false;
+      if (centerBtn) centerBtn.disabled = false;
+      return;
+    }
+
+    // 统一成数组：后端连抽返回 results，单抽也兼容
+    const draws = Array.isArray(result.results) && result.results.length
+      ? result.results
+      : [{ prizeIndex: result.prizeIndex, prize: result.prize }];
+
+    const allCells = [...document.querySelectorAll('.lottery-cell')];
+    const posToCell = {};
+    allCells.forEach(c => { posToCell[Number(c.dataset.pos)] = c; });
+
+    // 结算：显示结果、同步积分余额、刷新库存与次数
+    const settle = () => {
+      allCells.forEach(c => c.classList.remove('active'));
+
+      // 连抽时把所有中奖格都标出来
+      draws.forEach(d => {
+        const pos = LOTTERY_CELL_ORDER[d.prizeIndex];
+        const cell = posToCell[pos];
+        if (cell) cell.classList.add('winner');
+      });
+
+      if (draws.length === 1) {
+        const p = draws[0].prize || {};
+        if (p.type === 'none') {
+          resultEl.className = 'lottery-result';
+          resultEl.textContent = '很遗憾，这次没中奖';
+        } else {
+          resultEl.className = 'lottery-result win';
+          resultEl.textContent = `恭喜获得 ${p.name}！`;
+        }
+      } else {
+        // 连抽：列出每次结果
+        const names = draws.map(d => (d.prize && d.prize.type !== 'none') ? d.prize.name : '未中奖');
+        resultEl.className = 'lottery-result win';
+        resultEl.innerHTML = `${draws.length} 连抽结果：` + names.map((n, i) => `<br>第 ${i + 1} 次：${escapeHTML(n)}`).join('');
+      }
+
+      // 同步最新积分/余额
+      if (typeof result.pointsAfter === 'number') {
+        userData.points = result.pointsAfter;
+        document.getElementById('pointsDisplay').textContent = result.pointsAfter;
+        document.getElementById('shopPointsDisplay').textContent = result.pointsAfter;
+        document.getElementById('lotteryPoints').textContent = result.pointsAfter;
+      }
+      // 同步测试积分（抽奖与蜡烛面板各一份）
+      if (typeof result.testPointsAfter === 'number') {
+        userData.testPoints = result.testPointsAfter;
+        userData.testPointsExpireAt = result.testPointsExpireAt || 0;
+        renderTestPoints('lottery', result.testPointsAfter, result.testPointsExpireAt);
+        renderTestPoints('candle', result.testPointsAfter, result.testPointsExpireAt);
+      }
+      if (result.balanceGain > 0) {
+        userData.balance = (Number(userData.balance) || 0) + Number(result.balanceGain);
+        document.getElementById('balanceDisplay').textContent = userData.balance.toFixed(2);
+      }
+
+      if (Array.isArray(result.prizes) && result.prizes.length) {
+        lotteryConfig.prizes = result.prizes;
+      }
+
+      // 更新每日次数显示
+      if (result.dailyLimit !== undefined) {
+        lotteryDailyCache = {
+          limit: Number(result.dailyLimit) || 0,
+          used: Number(result.dailyUsed) || 0,
+          remaining: result.dailyRemaining !== undefined ? Number(result.dailyRemaining) : -1
+        };
+        renderDailyLimit('lotteryDailyTip', lotteryDailyCache);
+      }
+
+      lotteryRunning = false;
+      if (centerBtn) centerBtn.disabled = false;
+    };
+
+    // 勾选「跳过抽奖动画」时直接出结果
+    const skipEl = document.getElementById('lotterySkipAnim');
+    if (skipEl && skipEl.checked) {
+      settle();
+      return;
+    }
+
+    // 动画：连抽时依次转 5 次，每次停在对应中奖格
+    let drawIdx = 0;
+    const runOne = () => {
+      if (drawIdx >= draws.length) { settle(); return; }
+      const targetPos = LOTTERY_CELL_ORDER[draws[drawIdx].prizeIndex];
+      const totalSteps = 8 * 2 + LOTTERY_CELL_ORDER.indexOf(targetPos);
+      let step = 0;
+      let delay = 55;
+
+      const tick = () => {
+        allCells.forEach(c => c.classList.remove('active'));
+        const curPos = LOTTERY_CELL_ORDER[step % 8];
+        if (posToCell[curPos]) posToCell[curPos].classList.add('active');
+        step++;
+
+        if (step > totalSteps) {
+          // 本次停格标为 winner，短暂停留后继续下一次
+          const winCell = posToCell[targetPos];
+          if (winCell) winCell.classList.add('winner');
+          drawIdx++;
+          if (drawIdx < draws.length) {
+            setTimeout(runOne, 260);
+          } else {
+            settle();
+          }
+          return;
+        }
+
+        const remain = totalSteps - step;
+        if (remain < 6) delay += 40;
+        else if (remain < 12) delay += 10;
+        setTimeout(tick, delay);
+      };
+      tick();
+    };
+    runOne();
+  } catch (err) {
+    resultEl.textContent = '网络错误，请稍后再试';
+    lotteryRunning = false;
+    if (centerBtn) centerBtn.disabled = false;
+  }
+}
+
+function showLotteryRules() {
+  const rules = lotteryConfig.rules || '';
+  document.getElementById('lotteryRulesText').textContent = rules || '管理员暂未填写规则说明。';
+  renderLotteryProbTable();
+  document.getElementById('lotteryRulesModal').classList.add('show');
+}
+
+/**
+ * 渲染抽奖奖品概率表。
+ * 概率 = 单项权重 ÷ 合计权重，与后端 pickLotteryPrize 的抽取逻辑一致。
+ * 库存为 0 的奖品标灰并注明已抽完，避免玩家误以为还能抽到。
+ */
+function renderLotteryProbTable() {
+  const el = document.getElementById('lotteryProbTable');
+  if (!el) return;
+
+  const prizes = Array.isArray(lotteryConfig.prizes) ? lotteryConfig.prizes : [];
+  if (!prizes.length) {
+    el.innerHTML = '';
+    return;
+  }
+
+  const total = prizes.reduce((s, p) => s + (Number(p.weight) || 0), 0);
+  if (total <= 0) {
+    el.innerHTML = '';
+    return;
+  }
+
+  const rows = prizes.map(p => {
+    const w = Number(p.weight) || 0;
+    const pct = (w / total * 100).toFixed(2);
+    const soldOut = p.stock !== -1 && Number(p.stock) <= 0;
+    const nameCls = soldOut ? ' class="prob-dead"' : '';
+    const nameTxt = escapeHTML(p.name || '奖品') + (soldOut ? '（已抽完）' : '');
+    return `<tr>
+      <td${nameCls}>${nameTxt}</td>
+      <td>${pct}%</td>
+    </tr>`;
+  }).join('');
+
+  el.innerHTML = `<div class="rule-prob-title">奖品概率</div>
+    <table class="rule-prob-table">
+      <thead><tr><th>奖品</th><th>概率</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="rule-prob-note">概率 = 单项权重 ÷ 合计权重，每次抽奖独立计算。</div>`;
+}
+
+// ==================== 路灯蜡烛（盲盒玩法） ====================
+const BLIND_BOX_MIN_BET = 2;   // 最低投入 2 积分
+const CANDLE_MAX = 6;          // 蜡烛总数，与后端 BB_CANDLE.maxCandles 一致
+
+// 当前蜡烛进度缓存，结构同后端下发的 blindBoxCandle
+let candleCache = null;
+// 渲染序号：轮结束延迟切回新一轮时，用它判断期间是否有新投放，避免旧数据覆盖
+let candleRenderStamp = 0;
+
+function initBlindBoxTab() {
+  const section = document.getElementById('blindBoxSection');
+  if (!section) return;
+
+  const cfg = blindBoxConfig || {};
+  if (cfg.enabled === false) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = '';
+
+  document.getElementById('blindBoxPoints').textContent = (userData && userData.points) || 0;
+
+  const minBet = Math.max(Number(cfg.minBet) || BLIND_BOX_MIN_BET, BLIND_BOX_MIN_BET);
+  const maxBet = Math.max(Number(cfg.maxBet) || 1000, minBet);
+
+  const betEl = document.getElementById('blindBoxBet');
+  betEl.min = minBet;
+  betEl.max = maxBet;
+  betEl.placeholder = `输入投入积分（${minBet} ~ ${maxBet}）`;
+
+  // 快捷金额
+  const quick = document.getElementById('blindBoxQuick');
+  const presets = [minBet, minBet * 2, 10, 50, 100].filter(v => v >= minBet && v <= maxBet);
+  const uniq = [...new Set(presets)].sort((a, b) => a - b);
+  quick.innerHTML = uniq.map(v => `<button type="button" onclick="setBlindBoxBet(${v})">${v}</button>`).join('');
+
+  // 输入框回车直接投放
+  betEl.onkeydown = (e) => {
+    if (e.key === 'Enter') drawBlindBox();
+  };
+  betEl.oninput = updateBlindBoxButton;
+
+  // 每日轮数：优先用后端下发的当日已用数
+  renderDailyLimit('candleDailyTip', candleDailyCache || {
+    limit: cfg.dailyLimit || 0,
+    used: 0,
+    remaining: (cfg.dailyLimit || 0) > 0 ? cfg.dailyLimit : -1
+  });
+
+  renderCandle(blindBoxCandleCache);
+  updateBlindBoxButton();
+}
+
+/**
+ * 渲染蜡烛进度。
+ * state 结构：{ lit, maxCandles, tier, nextConfiscateRate, nextHiRate,
+ *              inRound, roundBet, roundPay, levels, tierNames, mult }
+ * 后端未下发时用默认值兜底，保证进度可见。
+ */
+/**
+ * 生成一根蜡烛的 SVG。
+ * 蜡烛高度随序号递增（越靠后越高），视觉上呼应风险与收益同步上升。
+ * 用 viewBox 固定坐标系，靠 CSS 控制实际尺寸与配色，方便适配深浅色主题。
+ */
+function candleSVG(index, total) {
+  // 蜡烛高度：从 26 到 44 线性递增，让 6 根形成上升的阶梯
+  const minH = 26, maxH = 44;
+  const h = total > 1 ? minH + (maxH - minH) * (index / (total - 1)) : minH;
+  // 火焰 + 烛芯 + 光晕需要的顶部空间，固定 24，保证任何高度都不被裁
+  const headroom = 24;
+  const w = 20;
+  const cx = 20;
+  const left = cx - w / 2;
+  const right = cx + w / 2;
+
+  // 画布高度按这根蜡烛的实际高度算，底部留 4 给投影
+  const canvasH = Math.ceil(h + headroom + 4);
+  // 蜡烛底部对齐，火焰在顶部
+  const baseY = canvasH - 4;
+  const topY = baseY - h;
+
+  // 烛身：顶部略窄、底部略宽的梯形，更像真实蜡烛
+  const bodyPath = `M${left + 1.2},${topY} L${right - 1.2},${topY} L${right},${baseY} L${left},${baseY} Z`;
+
+  // 滴蜡：烛顶两处向下的圆润凸起
+  const dripA = `M${left + 3},${topY} q0.6,4 1.6,5.4 q0.9,1.2 1.6,-0.2 q0.5,-1.2 0.4,-5.2 Z`;
+  const dripB = `M${right - 7},${topY} q0.5,3 1.3,4.2 q0.8,1 1.4,-0.2 q0.4,-1 0.3,-4 Z`;
+
+  // 烛芯
+  const wickTop = topY - 4;
+  const wick = `M${cx},${topY} L${cx},${wickTop}`;
+
+  // 火焰：水滴形，外焰 + 内焰
+  const flameBase = wickTop;
+  const flamePath = `M${cx},${flameBase - 13} `
+    + `C${cx + 4.6},${flameBase - 7.5} ${cx + 5.2},${flameBase - 2.5} ${cx},${flameBase} `
+    + `C${cx - 5.2},${flameBase - 2.5} ${cx - 4.6},${flameBase - 7.5} ${cx},${flameBase - 13} Z`;
+  const corePath = `M${cx},${flameBase - 7.5} `
+    + `C${cx + 2.4},${flameBase - 4.2} ${cx + 2.6},${flameBase - 1.4} ${cx},${flameBase - 0.4} `
+    + `C${cx - 2.6},${flameBase - 1.4} ${cx - 2.4},${flameBase - 4.2} ${cx},${flameBase - 7.5} Z`;
+
+  return `<svg viewBox="0 0 40 ${canvasH}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">`
+    // 光晕：点亮后由 CSS 打开透明度
+    + `<circle class="candle-glow" cx="${cx}" cy="${flameBase - 7}" r="13"></circle>`
+    + `<path class="candle-wax" d="${bodyPath}"></path>`
+    + `<path class="candle-drip" d="${dripA}"></path>`
+    + `<path class="candle-drip" d="${dripB}"></path>`
+    + `<path class="candle-wick" d="${wick}"></path>`
+    + `<path class="candle-flame" d="${flamePath}"></path>`
+    + `<path class="candle-flame-core" d="${corePath}"></path>`
+    + `</svg>`;
+}
+
+// 渲染保底进度条
+// streak: 连续未保底轮数；threshold: 触发阈值
+// 满阈值时进度条变红闪烁，提示下一轮保底
+// 渲染保底进度条
+// streak: 连续未保底轮数；threshold: 触发阈值；inPityRound: 当前是否正处于保底轮
+// 三种状态：
+//   1. 进度未满：显示「连续 N 轮被没收后，下一轮保底」
+//   2. 进度已满但还没开始保底轮：显示「下一轮保底：...」
+//   3. 正在保底轮中：显示「本轮保底：...」，不再提示下一轮
+function renderCandlePity(streak, threshold, inPityRound) {
+  const wrap = document.getElementById('candlePity');
+  const fill = document.getElementById('candlePityFill');
+  const text = document.getElementById('candlePityText');
+  const tip = document.getElementById('candlePityTip');
+  if (!wrap || !fill || !text) return;
+
+  const th = Math.max(1, Number(threshold) || 3);
+  const s = Math.max(0, Math.min(th, Number(streak) || 0));
+  const ready = s >= th;
+  const active = inPityRound === true;
+
+  text.textContent = s + ' / ' + th;
+  fill.style.width = (s / th * 100) + '%';
+  wrap.classList.toggle('ready', ready || active);
+
+  if (tip) {
+    if (active) {
+      tip.textContent = '本轮保底：没收概率减半，且不会亏损';
+    } else if (ready) {
+      tip.textContent = '下一轮保底：没收概率减半，且不会亏损';
+    } else {
+      tip.textContent = `连续 ${th} 轮被没收后，下一轮保底`;
+    }
+  }
+}
+
+function renderCandle(state, justLitIndex) {
+  const track = document.getElementById('candleTrack');
+  const tierEl = document.getElementById('candleTier');
+  const roundEl = document.getElementById('candleRound');
+  if (!track || !tierEl || !roundEl) return;
+
+  if (state) candleCache = state;
+  const st = candleCache || {};
+  const max = Number(st.maxCandles) || CANDLE_MAX;
+
+  // 保底进度：每次渲染都同步，保证投放后立即更新
+  renderCandlePity(st.pityStreak, st.pityThreshold, st.isPityRound);
+  const lit = Math.max(0, Math.min(max, Number(st.lit) || 0));
+  const levels = Array.isArray(st.levels) ? st.levels : [];
+  const tierNames = Array.isArray(st.tierNames) ? st.tierNames : [];
+  // 保底轮没收率减半，蜡烛下方的百分比也要跟着变，否则显示与实际不符
+  const confScale = st.isPityRound === true ? 0.5 : 1;
+
+  // 6 根蜡烛：已点亮有火焰，下一根虚线轮廓，最后一根标红（死亡区）
+  let html = '';
+  for (let i = 0; i < max; i++) {
+    const isLit = i < lit;
+    const isNext = i === lit;
+    const isDead = i === max - 1;
+    const cls = (isLit ? ' lit' : '')
+      + (isNext ? ' next' : '')
+      + (isDead ? ' dead' : '')
+      + (justLitIndex === i ? ' just-lit' : '');
+    // 标签显示该档位的没收概率，让玩家看清风险递增。
+    // 保底轮按减半后的实际概率显示，与后端 pickCandleOutcome 的 confScale 保持一致。
+    // 死亡区（原始 conf 为 1）不受保底影响，始终显示「必失」。
+    const rawConf = levels[i] ? Number(levels[i].conf) : null;
+    const conf = rawConf === null ? null : (rawConf >= 1 ? 1 : Math.min(1, rawConf * confScale));
+    const label = conf === null ? '' : (conf >= 1 ? '必失' : `${(conf * 100).toFixed(0)}%`);
+    html += `<div class="candle-slot${cls}" title="第${i + 1}根${isDead ? '（死亡区）' : ''}">`
+      + `<div class="candle-body">${candleSVG(i, max)}</div>`
+      + `<div class="candle-label">${label}</div>`
+      + `</div>`;
+  }
+  track.innerHTML = html;
+  // 保底轮时给轨道加标记，让概率数字变色，提示玩家「已减半」
+  track.classList.toggle('pity', st.isPityRound === true);
+
+  // 档位说明：当前风险等级 + 下一根被没收概率
+  // 保底轮时没收率减半，这里显示的也要是减半后的实际值
+  const tierName = st.tier || tierNames[lit] || '';
+  const rawNextConf = st.nextConfiscateRate !== undefined
+    ? Number(st.nextConfiscateRate)
+    : (levels[lit] ? Number(levels[lit].conf) : null);
+  // 死亡区不受保底影响，始终 100%
+  const nextConf = rawNextConf === null ? null : (rawNextConf >= 1 ? 1 : Math.min(1, rawNextConf * confScale));
+  const nextHi = st.nextHiRate !== undefined
+    ? Number(st.nextHiRate)
+    : (levels[lit] ? Number(levels[lit].hi) : null);
+
+  if (lit >= max) {
+    tierEl.innerHTML = '蜡烛已点满';
+  } else if (nextConf !== null) {
+    const confTxt = nextConf >= 1 ? '必被没收' : `${(nextConf * 100).toFixed(0)}%`;
+    const dangerCls = nextConf >= 1 ? ' class="tier-danger"' : '';
+    let line = `当前 <strong>${escapeHTML(tierName)}</strong>　下一根被没收概率 <span${dangerCls}>${confTxt}</span>`;
+    if (nextHi !== null && nextHi > 0) {
+      line += `　高倍积分 ${(nextHi * 100).toFixed(0)}%`;
+    }
+    tierEl.innerHTML = line;
+  } else {
+    tierEl.innerHTML = '';
+  }
+
+  // 本轮状态：进行中才显示，提示必须投到底
+  const inRound = st.inRound === true && lit > 0 && lit < max;
+  if (inRound) {
+    const bet = Number(st.roundBet) || 0;
+    const pay = Number(st.roundPay) || 0;
+    const diff = pay - bet;
+    const diffTxt = `${diff >= 0 ? '+' : ''}${diff}`;
+    roundEl.style.display = '';
+    roundEl.innerHTML = `本次已投 <strong>${bet}</strong> 积分 · 已返 <strong>${pay}</strong> 积分（${diffTxt}）`
+      + `<br><span class="round-warn">本轮进行中，必须投到被没收或点满 6 根才能结束</span>`;
+  } else {
+    roundEl.style.display = 'none';
+    roundEl.innerHTML = '';
+  }
+}
+
+function setBlindBoxBet(v) {
+  const el = document.getElementById('blindBoxBet');
+  el.value = v;
+  updateBlindBoxButton();
+}
+
+function updateBlindBoxButton() {
+  const btn = document.getElementById('blindBoxBtn');
+  if (!btn || blindBoxBusy) return;
+  const bet = Math.floor(Number(document.getElementById('blindBoxBet').value));
+  const points = (userData && userData.points) || 0;
+  const minBet = Math.max(Number(blindBoxConfig.minBet) || BLIND_BOX_MIN_BET, BLIND_BOX_MIN_BET);
+
+  // 本轮已锁定投入额时，输入值必须与锁定值一致
+  const locked = getLockedBetUnit();
+  if (locked > 0 && isFinite(bet) && bet !== locked) {
+    btn.disabled = true;
+    btn.textContent = `本轮只能投 ${locked} 积分`;
+    return;
+  }
+
+  if (!isFinite(bet) || bet < minBet) {
+    btn.disabled = false;
+    btn.textContent = '点亮蜡烛';
+  } else if (bet > points) {
+    btn.disabled = true;
+    btn.textContent = '积分不足';
+  } else {
+    btn.disabled = false;
+    btn.textContent = `投入 ${bet} 积分 · 点亮蜡烛`;
+  }
+}
+
+// 读取本轮锁定的单次投入额，0 表示本轮尚未开始
+function getLockedBetUnit() {
+  const st = candleCache || blindBoxCandleCache || {};
+  if (st.inRound !== true) return 0;
+  const v = Math.floor(Number(st.roundBetUnit) || 0);
+  return v > 0 ? v : 0;
+}
+
+async function drawBlindBox() {
+  if (blindBoxBusy) return;
+
+  const betEl = document.getElementById('blindBoxBet');
+  const resultEl = document.getElementById('blindBoxResult');
+  const btn = document.getElementById('blindBoxBtn');
+
+  const bet = Math.floor(Number(betEl.value));
+  const minBet = Math.max(Number(blindBoxConfig.minBet) || BLIND_BOX_MIN_BET, BLIND_BOX_MIN_BET);
+
+  if (!isFinite(bet) || bet < minBet) {
+    resultEl.className = 'blindbox-result lose';
+    resultEl.innerHTML = `<span class="bb-outcome">请输入有效投入</span><span class="bb-detail">最低 ${minBet} 积分</span>`;
+    return;
+  }
+
+  // 本轮已锁定投入额：自定义输入不同积分时直接拦截并提示
+  const locked = getLockedBetUnit();
+  if (locked > 0 && bet !== locked) {
+    resultEl.className = 'blindbox-result lose';
+    resultEl.innerHTML = `<span class="bb-outcome">本轮已锁定投入</span><span class="bb-detail">本轮首次投入 ${locked} 积分，后续只能以相同积分投入</span>`;
+    // 把输入框改回锁定值，避免玩家反复试
+    betEl.value = locked;
+    updateBlindBoxButton();
+    return;
+  }
+
+  const points = (userData && userData.points) || 0;
+  if (bet > points) {
+    resultEl.className = 'blindbox-result lose';
+    resultEl.innerHTML = `<span class="bb-outcome">积分不足</span><span class="bb-detail">当前只有 ${points} 积分</span>`;
+    return;
+  }
+
+  blindBoxBusy = true;
+  btn.disabled = true;
+  btn.textContent = '投放中...';
+  resultEl.className = 'blindbox-result';
+  resultEl.innerHTML = '';
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'blind_box_draw', email: userEmail, userToken: userToken, bet })
+    });
+    const result = await res.json();
+
+    // 至少转一会儿，避免瞬间出结果没有仪式感
+    await new Promise(r => setTimeout(r, 700));
+
+    if (!result.success) {
+      resultEl.className = 'blindbox-result lose';
+      resultEl.innerHTML = `<span class="bb-outcome">投放失败</span><span class="bb-detail">${escapeHTML(result.error || '请稍后重试')}</span>`;
+      return;
+    }
+
+    // 同步最新积分
+    if (typeof result.pointsAfter === 'number') {
+      if (userData) userData.points = result.pointsAfter;
+      document.getElementById('blindBoxPoints').textContent = result.pointsAfter;
+      const pd = document.getElementById('pointsDisplay');
+      if (pd) pd.textContent = result.pointsAfter;
+      const sp = document.getElementById('shopPointsDisplay');
+      if (sp) sp.textContent = result.pointsAfter;
+      const lp = document.getElementById('lotteryPoints');
+      if (lp) lp.textContent = result.pointsAfter;
+    }
+    // 同步测试积分（抽奖与蜡烛面板各一份）
+    if (typeof result.testPointsAfter === 'number') {
+      if (userData) {
+        userData.testPoints = result.testPointsAfter;
+        userData.testPointsExpireAt = result.testPointsExpireAt || 0;
+      }
+      renderTestPoints('lottery', result.testPointsAfter, result.testPointsExpireAt);
+      renderTestPoints('candle', result.testPointsAfter, result.testPointsExpireAt);
+    }
+
+    const candle = result.candle || null;
+
+    // 结果样式：被没收算输，其余按净变化判断
+    let cls = 'neutral';
+    if (result.outcome === 'conf') cls = 'lose';
+    else if (result.delta > 0) cls = 'win';
+    else if (result.delta < 0) cls = 'lose';
+
+    let detail = `投入 ${result.bet} → 返还 ${result.payout} 积分（${result.delta >= 0 ? '+' : ''}${result.delta}）`;
+
+    // 本轮结束的额外说明
+    let endLine = '';
+    if (candle && candle.roundEnded) {
+      if (candle.endReason === 'confiscated') {
+        endLine = '本轮结束：积分被没收，蜡烛全部熄灭';
+      } else if (candle.endReason === 'full') {
+        endLine = '本轮结束：点满 6 根蜡烛';
+      }
+    }
+
+    resultEl.className = `blindbox-result ${cls}`;
+    resultEl.innerHTML = `<span class="bb-outcome">${escapeHTML(result.label || '')}</span>`
+      + `<span class="bb-detail">${escapeHTML(detail)}</span>`
+      + (endLine ? `<span class="bb-pity">${escapeHTML(endLine)}</span>` : '');
+
+    // 更新蜡烛进度：刚点亮的那根加跳动反馈
+    if (candle) {
+      // 后端下发 justLit 表示本次点亮的是第几根（0-based），-1 表示被没收没点亮。
+      // 轮结束时 lit 归 0，但第 6 根红蜡烛仍要播完点燃动画再结束本轮，
+      // 所以这里优先用 justLit，而不是从 lit 反推。
+      const justLit = Number.isFinite(Number(candle.justLit)) && Number(candle.justLit) >= 0
+        ? Number(candle.justLit)
+        : undefined;
+
+      // 轮结束时先渲染「点亮状态」让动画播完，再切回新一轮的空状态
+      if (candle.roundEnded && justLit !== undefined) {
+        const litState = Object.assign({}, candle, {
+          lit: justLit + 1,
+          inRound: false,
+          roundEnded: false,
+          endReason: ''
+        });
+        renderCandle(litState, justLit);
+        // 等点燃动画播完（600ms）再切到新一轮。
+        // 加个标记防止延迟期间玩家又投放导致旧数据覆盖新状态。
+        const stamp = ++candleRenderStamp;
+        setTimeout(() => {
+          if (stamp === candleRenderStamp) renderCandle(candle, undefined);
+        }, 700);
+      } else {
+        renderCandle(candle, justLit);
+      }
+
+      // 跳动动画只播一次，播完移除 class
+      if (justLit !== undefined) {
+        setTimeout(() => {
+          const el = document.querySelector('.candle-slot.just-lit');
+          if (el) el.classList.remove('just-lit');
+        }, 600);
+      }
+      // 更新每日轮数显示
+      if (candle.dailyLimit !== undefined) {
+        candleDailyCache = {
+          limit: Number(candle.dailyLimit) || 0,
+          used: Number(candle.dailyUsed) || 0,
+          remaining: candle.dailyRemaining !== undefined ? Number(candle.dailyRemaining) : -1
+        };
+        renderDailyLimit('candleDailyTip', candleDailyCache);
+      }
+    }
+
+    // 每次投放后刷新盈亏面板，保证数字实时。
+    // 面板收起时也刷新，这样展开就能看到最新值，不用等一次请求。
+    loadCandleStats();
+  } catch (e) {
+    resultEl.className = 'blindbox-result lose';
+    resultEl.innerHTML = `<span class="bb-outcome">网络错误</span><span class="bb-detail">${escapeHTML(e.message)}</span>`;
+  } finally {
+    blindBoxBusy = false;
+    btn.disabled = false;
+    updateBlindBoxButton();
+  }
+}
+
+function showBlindBoxRules() {
+  const rules = blindBoxConfig.rules || '';
+  document.getElementById('blindBoxRulesText').textContent = rules || '管理员暂未填写规则说明。';
+  renderCandleProbTable();
+  document.getElementById('blindBoxRulesModal').classList.add('show');
+}
+
+/**
+ * 渲染蜡烛档位概率表。
+ * 数据来自后端下发的 blindBoxCandle.levels / mult，与后台配置一致。
+ * 每档显示：没收率、高倍/中倍/保本概率、对应倍率。
+ * 第 6 档为死亡区，没收率固定 100%，标红提示。
+ */
+function renderCandleProbTable() {
+  const el = document.getElementById('candleProbTable');
+  if (!el) return;
+
+  const st = candleCache || blindBoxCandleCache || {};
+  const levels = Array.isArray(st.levels) ? st.levels : [];
+  const multRange = st.multRange || {};
+  const tierNames = Array.isArray(st.tierNames) ? st.tierNames : [];
+
+  if (!levels.length) {
+    el.innerHTML = '';
+    return;
+  }
+
+  const pct = (v) => (Number(v) * 100).toFixed(0) + '%';
+  // 倍率区间显示为 ×1.5~3，单值区间只显示一个数
+  const multTxt = (key) => {
+    const rg = multRange[key];
+    if (!rg) return '';
+    const min = Number(rg.min);
+    const max = Number(rg.max);
+    if (!isFinite(min) || !isFinite(max)) return '';
+    return min === max ? '×' + min : '×' + min + '~' + max;
+  };
+
+  const rows = levels.map((lv, i) => {
+    const isDead = i === levels.length - 1;
+    const conf = Number(lv.conf) || 0;
+    const hi = Number(lv.hi) || 0;
+    const mid = Number(lv.mid) || 0;
+    const eq = Number(lv.eq) || 0;
+    const loss = Number(lv.loss) || 0;
+    const tier = tierNames[i] || '';
+    const rowCls = isDead ? ' class="prob-dead"' : '';
+    return `<tr>
+      <td${rowCls}>第 ${i} 根${tier ? '（' + escapeHTML(tier) + '）' : ''}</td>
+      <td${isDead ? ' class="prob-dead"' : ''}>${pct(conf)}</td>
+      <td>${hi > 0 ? pct(hi) + ' ' + multTxt('hi') : '-'}</td>
+      <td>${mid > 0 ? pct(mid) + ' ' + multTxt('mid') : '-'}</td>
+      <td>${eq > 0 ? pct(eq) + ' ' + multTxt('eq') : '-'}</td>
+      <td>${loss > 0 ? pct(loss) + ' ' + multTxt('loss') : '-'}</td>
+    </tr>`;
+  }).join('');
+
+  el.innerHTML = `<div class="rule-prob-title">各档位概率</div>
+    <table class="rule-prob-table">
+      <thead><tr>
+        <th>已点亮</th><th>被没收</th><th>高倍积分</th><th>中倍积分</th><th>保本积分</th><th>亏损积分</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="rule-prob-note">
+      每投放一次点亮一根，概率按当前已点亮根数决定。<br>
+      倍率为区间随机，每次抽奖在区间内取值，保留两位小数。<br>
+      保本档至少返还本金；亏损档返还部分本金。<br>
+      被没收则本次投入归零、本轮结束；点满 6 根本轮正常结束。<br>
+      一轮开始后必须投到被没收或点满 6 根才能结束，中途不能收手。
+    </div>
+    <div class="rule-prob-title" style="margin-top:1rem;">保底机制</div>
+    <div class="rule-prob-note" style="margin-top:0;">
+      连续 <strong style="color:#ff9800;">3 轮</strong>在点满 6 根之前被没收，第 4 轮触发保底：<br>
+      该轮每根蜡烛的<strong style="color:#ff9800;">被没收概率减半</strong>，其余概率按原比例分配。<br>
+      保底轮<strong style="color:#ff9800;">不会出现亏损积分</strong>，亏损概率全部转为保本积分，最差也是保本。<br>
+      保底轮结束后计数归零，重新累计。<br>
+      点满 6 根也算保底成功，计数同样归零。<br>
+      保底进度按「轮」计算，中途投放不计数。
+    </div>`;
+}
+
+// ===== 蜡烛积分盈亏 =====
+// 面板默认收起，点「积分盈亏」按钮展开并加载数据。
+// 数据来自后端 get_candle_stats，读 candle_stats 集合的累计记录。
+// 每次投放后自动刷新（见 drawBlindBox 末尾），保证数字实时。
+let candleStatsLoading = false;  // 请求进行中标记，防止连点
+
+function toggleCandleStats() {
+  const panel = document.getElementById('candleStats');
+  if (!panel) return;
+
+  // 判断依据：内联 display 是否等于 'none'。
+  // 不能写成 `display === 'none' || display === ''`：展开时设成 ''（空串），
+  // 那样 '' 会被误判为隐藏，导致面板永远收不起来。
+  const isVisible = panel.style.display !== 'none';
+  if (isVisible) {
+    panel.style.display = 'none';
+  } else {
+    panel.style.display = '';
+    // 每次展开都重新拉一次，保证数据最新
+    loadCandleStats();
+  }
+}
+
+/**
+ * 渲染本轮盈亏。
+ * 本轮数据来自 candleCache（后端下发的 blindBoxCandle）：
+ *   inRound=true 时用 roundBet / roundPay；
+ *   本轮已结束（roundEnded）时本轮盈亏归零，因为新一轮还没开始。
+ */
+function renderCandleRoundProfit() {
+  const el = document.getElementById('candleRoundProfit');
+  if (!el) return;
+
+  const st = candleCache || {};
+  const inRound = st.inRound === true;
+  const bet = inRound ? (Number(st.roundBet) || 0) : 0;
+  const pay = inRound ? (Number(st.roundPay) || 0) : 0;
+  const diff = pay - bet;
+
+  el.textContent = (diff > 0 ? '+' : '') + diff;
+  el.classList.remove('profit-up', 'profit-down', 'profit-even');
+  if (diff > 0) el.classList.add('profit-up');
+  else if (diff < 0) el.classList.add('profit-down');
+  else el.classList.add('profit-even');
+}
+
+async function loadCandleStats() {
+  if (candleStatsLoading) return;
+
+  const loadingEl = document.getElementById('candleStatsLoading');
+  const bodyEl = document.getElementById('candleStatsBody');
+  if (!loadingEl || !bodyEl) return;
+
+  candleStatsLoading = true;
+  // 已有数据时不显示「统计中」，避免每次投放后闪烁
+  const hasData = bodyEl.style.display !== 'none';
+  if (!hasData) {
+    loadingEl.style.display = '';
+    loadingEl.textContent = '统计中...';
+  }
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'get_candle_stats', email: userEmail, userToken: userToken })
+    });
+    const result = await res.json();
+
+    if (!result.success || !result.data) {
+      if (!hasData) loadingEl.textContent = result.error || '统计失败，请稍后重试';
+      return;
+    }
+
+    const d = result.data;
+    const income = Number(d.totalPay) || 0;
+    const expense = Number(d.totalBet) || 0;
+    const profit = Number(d.profit) || 0;
+    const rounds = Number(d.rounds) || 0;
+
+    document.getElementById('candleIncome').textContent = income;
+    document.getElementById('candleExpense').textContent = expense;
+    document.getElementById('candleRounds').textContent = rounds;
+
+    // 净盈亏：正数加 + 号，按正负切换颜色
+    const profitEl = document.getElementById('candleProfit');
+    profitEl.textContent = (profit > 0 ? '+' : '') + profit;
+    profitEl.classList.remove('profit-up', 'profit-down', 'profit-even');
+    if (profit > 0) profitEl.classList.add('profit-up');
+    else if (profit < 0) profitEl.classList.add('profit-down');
+    else profitEl.classList.add('profit-even');
+
+    // 本轮盈亏跟着一起刷新
+    renderCandleRoundProfit();
+
+    loadingEl.style.display = 'none';
+    bodyEl.style.display = '';
+  } catch (e) {
+    if (!hasData) loadingEl.textContent = '网络错误，请稍后重试';
+  } finally {
+    candleStatsLoading = false;
+  }
+}
+
+/**
+ * 解析物品的实际类型。
+ * 优先使用后台下发的 itemType（支持自定义商品 ID），
+ * 旧数据没有 itemType 时回退到 id 推断，保证兼容。
+ */
+function resolveItemType(item) {
+  if (item && item.itemType) return item.itemType;
+  const known = ['teacher', 'rename', 'makeup', 'map', 'log', 'monthcard'];
+  if (item && known.includes(item.id)) return item.id;
+  return 'normal';
+}
+
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  grid.innerHTML = '';
+  
+  const onSaleItems = currentShopItems.filter(i => i.status === 'on');
+  
+  if (onSaleItems.length === 0) {
+    grid.innerHTML = '<div class="empty-tip">商城空空如也，商品正在补货中...</div>';
+    return;
+  }
+
+  onSaleItems.forEach(item => {
+    const imgUrl = item.image || './logo.png';
+    const isSoldOut = item.stock === 0;
+    
+    const div = document.createElement('div');
+    div.className = 'shop-item';
+    if (!isSoldOut) {
+      div.onclick = () => openShopModal(item);
+    }
+    
+    let overlay = isSoldOut ? `<div class="sold-out-overlay">已售罄</div>` : '';
+    
+    div.innerHTML = `
+      ${overlay}
+      <img class="shop-item-img" src="${imgUrl}" onerror="this.src='./logo.png'">
+      <div class="shop-item-info">
+        <div class="shop-item-name">${escapeHTML(item.name)}</div>
+        <div class="shop-item-price">${item.price} 积分${resolveItemType(item) === 'map' ? '起' : ''}</div>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function renderPointRules(rules) {
+  const container = document.getElementById('pointRuleContainer');
+  container.innerHTML = '';
+  if (!rules || rules.length === 0) {
+    container.innerHTML = '<div class="empty-tip">暂无规则说明</div>';
+    return;
+  }
+  rules.forEach(rule => {
+    const div = document.createElement('div');
+    div.className = 'rule-item';
+    div.innerHTML = `
+      <span class="rule-name">${escapeHTML(rule.name)}</span>
+      <span class="rule-val">${escapeHTML(rule.val)}</span>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function openShopModal(item) {
+  currentModalItem = item;
+  currentQty = 1;
+  document.getElementById('modalError').style.display = 'none';
+  
+  document.getElementById('modalImg').src = item.image || './logo.png';
+  document.getElementById('modalImg').onerror = function() { this.src='./logo.png'; };
+  document.getElementById('modalName').textContent = item.name;
+  document.getElementById('qtyInput').value = 1;
+  
+  const descEl = document.getElementById('modalDesc');
+  if (descEl) {
+    descEl.textContent = item.desc || '';
+    descEl.style.display = 'block';
+  }
+
+  if (resolveItemType(item) === 'map') {
+    document.getElementById('qtySelector').style.display = 'none';
+    document.getElementById('sizeControl').style.display = 'block';
+    document.getElementById('widthSlider').value = 50;
+    document.getElementById('heightSlider').value = 50;
+    document.getElementById('modalStock').textContent = item.stock > 0 ? `库存: ${item.stock}` : '无限库存';
+    updateMapPrice();
+  } else {
+    document.getElementById('qtySelector').style.display = 'flex';
+    document.getElementById('sizeControl').style.display = 'none';
+    document.getElementById('modalStock').textContent = item.stock > 0 ? `库存: ${item.stock}` : '无限库存';
+    document.getElementById('modalPrice').textContent = item.price + ' 积分';
+  }
+  
+  document.getElementById('shopModal').classList.add('show');
+}
+
+function closeShopModal() { document.getElementById('shopModal').classList.remove('show'); }
+
+function changeQty(delta) {
+  currentQty += delta;
+  if (currentQty < 1) currentQty = 1;
+  document.getElementById('qtyInput').value = currentQty;
+  document.getElementById('modalPrice').textContent = (currentModalItem.price * currentQty) + ' 积分';
+}
+
+function updateMapPrice() {
+  const w = parseInt(document.getElementById('widthSlider').value);
+  const h = parseInt(document.getElementById('heightSlider').value);
+  document.getElementById('widthVal').textContent = w;
+  document.getElementById('heightVal').textContent = h;
+  
+  const basePrice = currentModalItem.price || 500;
+  const delta = (w - 50) + (h - 50);
+  let price = 0;
+  
+  if (delta <= 100) price = basePrice + (delta / 100) * 300;
+  else if (delta <= 200) price = basePrice + 300 + ((delta - 100) / 100) * 600;
+  else price = basePrice + 300 + 600 + ((delta - 200) / 100) * 600;
+
+  document.getElementById('modalPrice').textContent = `${price} 积分`;
+}
+
+async function confirmPurchase(btn) {
+  if (!currentModalItem) return;
+  const errEl = document.getElementById('modalError');
+  errEl.style.display = 'none';
+
+  let price = currentModalItem.price * currentQty;
+  let w = 50, h = 50;
+  
+  if (resolveItemType(currentModalItem) === 'map') {
+    w = parseInt(document.getElementById('widthSlider').value);
+    h = parseInt(document.getElementById('heightSlider').value);
+    
+    const basePrice = currentModalItem.price || 500;
+    const delta = (w - 50) + (h - 50);
+    if (delta <= 100) price = basePrice + (delta / 100) * 300;
+    else if (delta <= 200) price = basePrice + 300 + ((delta - 100) / 100) * 600;
+    else price = basePrice + 300 + 600 + ((delta - 200) / 100) * 600;
+
+    if (currentModalItem.stock > 0 && currentModalItem.stock < 1) {
+      errEl.textContent = '库存不足，该商品已售罄';
+      errEl.style.display = 'block';
+      return;
+    }
+  }
+  
+  if (userData.points < price) {
+    errEl.textContent = `积分不足！需要 ${price} 积分，你当前只有 ${userData.points} 积分。`;
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const origText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '兑换中...';
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        action: 'buy_item', 
+        email: userEmail, 
+        userToken: userToken,
+        itemId: currentModalItem.id, 
+        quantity: currentQty,
+        width: w,
+        height: h
+      })
+    });
+    const result = await res.json();
+    
+    if (result.success) {
+      closeShopModal();
+      const buyType = resolveItemType(currentModalItem);
+      if (buyType === 'log') {
+        showCustomAlert('兑换成功', result.msg || '你兑换了滚木，但什么都没发生。');
+      } else if (buyType === 'monthcard') {
+        // 月卡购买即生效，不进背包
+        showCustomAlert('购买成功', result.msg || '月卡已立即生效，无需进背包使用。');
+        loadProfile();
+      } else {
+        showCustomAlert('兑换成功', '商品已成功放入背包！');
+        loadProfile();
+      }
+    } else {
+      errEl.textContent = result.error;
+      errEl.style.display = 'block';
+    }
+  } catch (err) {
+    errEl.textContent = '网络错误，请稍后再试';
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origText;
+  }
+}
+
+function renderInventory() {
+  const container = document.getElementById('inventoryList');
+  container.innerHTML = '';
+  
+  let inventory = userData.inventory || [];
+  inventory = inventory.filter(item => item.count === undefined || item.count > 0);
+  
+  if (inventory.length === 0) {
+    container.innerHTML = '<div class="empty-tip">你的背包空空如也</div>';
+    return;
+  }
+
+  inventory.forEach((item, index) => {
+    let imgSrc = item.image || './logo.png';
+    let countText = item.count !== undefined ? ` x${item.count}` : '';
+    let desc = item.desc || '';
+    const itemType = resolveItemType(item);
+    // 名称兜底：历史数据可能没有 name，不能留空，否则用户分不清是什么物品
+    const displayName = (item.name && String(item.name).trim())
+      || (item.id && String(item.id).trim())
+      || '未知物品';
+    
+    if (itemType === 'map') {
+      desc = `定制尺寸: ${item.size || '未指定'}`;
+      countText = '';
+    }
+
+    let btnHtml = '';
+    if (['teacher', 'rename', 'makeup'].includes(itemType)) {
+      btnHtml = `<button class="action-card-btn edit-btn" onclick="useItem(${index})">使用</button>`;
+    }
+
+    const div = document.createElement('div');
+    div.className = 'inventory-card';
+    div.innerHTML = `
+      <div class="inv-info">
+        <img class="inv-img" src="${imgSrc}" onerror="this.src='./logo.png'">
+        <div>
+          <div class="inv-name">${escapeHTML(displayName)}${countText}</div>
+          <div class="inv-desc">${escapeHTML(desc)}</div>
+        </div>
+      </div>
+      ${btnHtml}
+    `;
+    container.appendChild(div);
+  });
+}
+
+function useItem(index) {
+  if (!userData.inventory || !userData.inventory[index]) return;
+  const item = userData.inventory[index];
+  
+  if (resolveItemType(item) === 'makeup') {
+    currentMakeupIndex = index;
+    const input = document.getElementById('makeupDateInput');
+    const todayStr = getLocalDateStr(new Date());
+    const monthStart = todayStr.slice(0, 8) + '01';
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayStr = getLocalDateStr(yesterday);
+
+    // 可选范围：本月1日 ~ 昨天（本月内、且不含今天）
+    input.min = monthStart;
+    input.max = yesterdayStr;
+
+    // 默认值：昨天；若今天是1号（昨天属于上月），则留空让用户自己选
+    input.value = (yesterdayStr >= monthStart) ? yesterdayStr : '';
+    document.getElementById('makeupModal').classList.add('show');
+  } else {
+    executeUseItem(index);
+  }
+}
+
+function confirmUseMakeup() {
+  const dateVal = document.getElementById('makeupDateInput').value;
+  if (!dateVal) return showCustomAlert('提示', '请选择日期');
+
+  // 前端预校验，和后端规则保持一致，避免无谓的请求往返
+  const todayStr = getLocalDateStr(new Date());
+  if (dateVal >= todayStr) {
+    return showCustomAlert('提示', '只能补签过去的时间');
+  }
+  if (dateVal.slice(0, 7) !== todayStr.slice(0, 7)) {
+    return showCustomAlert('提示', '只能补签当月的日期');
+  }
+
+  document.getElementById('makeupModal').classList.remove('show');
+  executeUseItem(currentMakeupIndex, dateVal);
+}
+
+async function executeUseItem(index, targetDate = null) {
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'use_item', email: userEmail, userToken: userToken, itemIndex: index, targetDate })
+    });
+    const result = await res.json();
+    
+    if (result.success) {
+      showCustomAlert('使用成功', result.msg);
+      loadProfile();
+    } else {
+      showCustomAlert('使用失败', result.error);
+    }
+  } catch (err) {
+    showCustomAlert('网络错误', '请稍后再试');
+  }
+}
+
+async function changeUsername() {
+  const newUsername = document.getElementById('newUsername').value.trim();
+  if (!newUsername) return showCustomAlert('提示', '请输入新用户名');
+
+  const nameErr = checkUsernameFormat(newUsername);
+  if (nameErr) return showCustomAlert('格式错误', nameErr);
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'change_username', email: userEmail, userToken: userToken, newUsername })
+    });
+    const result = await res.json();
+    if (result.success) {
+      showCustomAlert('修改成功', '用户名已更新，下次刷新即可生效。', () => {
+        localStorage.setItem('username', newUsername);
+        document.getElementById('newUsername').value = '';
+      });
+    } else {
+      showCustomAlert('修改失败', result.error);
+    }
+  } catch (err) { showCustomAlert('网络错误', '请稍后再试'); }
+}
+
+async function changePassword() {
+  const oldPassword = document.getElementById('oldPassword').value;
+  const newPassword = document.getElementById('newPassword').value;
+  if (!oldPassword || !newPassword) return showCustomAlert('提示', '请填写原密码和新密码');
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'change_password', email: userEmail, userToken: userToken, oldPassword, newPassword })
+    });
+    const result = await res.json();
+    if (result.success) {
+      showCustomAlert('修改成功', '密码已更新，请重新登录。', () => {
+        logout();
+      });
+    } else {
+      showCustomAlert('修改失败', result.error);
+    }
+  } catch (err) { showCustomAlert('网络错误', '请稍后再试'); }
+}
+
+async function sendEmailCode() {
+  const newEmail = document.getElementById('newEmail').value.trim();
+  if (!newEmail) return showCustomAlert('提示', '请输入新邮箱地址');
+  
+  const btn = document.getElementById('sendEmailCodeBtn');
+  btn.disabled = true; btn.textContent = '发送中...';
+  
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'send_code', email: newEmail, type: 'change_email' })
+    });
+    const result = await res.json();
+    if (result.success) {
+      showCustomAlert('发送成功', '验证码已发送，请前往新邮箱查收。');
+      let count = 60;
+      const timer = setInterval(() => {
+        if (count-- <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = '获取验证码'; }
+        else btn.textContent = `${count}s 后重试`;
+      }, 1000);
+    } else {
+      showCustomAlert('发送失败', result.error);
+      btn.disabled = false; btn.textContent = '获取验证码';
+    }
+  } catch (err) {
+    showCustomAlert('网络错误', '请稍后再试');
+    btn.disabled = false; btn.textContent = '获取验证码';
+  }
+}
+
+async function changeEmail() {
+  const newEmail = document.getElementById('newEmail').value.trim();
+  const code = document.getElementById('emailCode').value.trim();
+  if (!newEmail || !code) return showCustomAlert('提示', '请填写新邮箱和验证码');
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'change_email', oldEmail: userEmail, userToken: userToken, newEmail, code })
+    });
+    const result = await res.json();
+    if (result.success) {
+      showCustomAlert('修改成功', '邮箱已更换，请重新登录。', () => {
+        logout();
+      });
+    } else {
+      showCustomAlert('修改失败', result.error);
+    }
+  } catch (err) { showCustomAlert('网络错误', '请稍后再试'); }
+}
+
+function deleteAccount() {
+  const password = document.getElementById('deleteAccountPassword').value;
+  if (!password) return showCustomAlert('提示', '请输入密码以确认注销');
+  
+  showCustomAlert('高危操作', '确定要彻底注销账号吗？您的所有数据将无法找回！<br><br>如果确定，请再次点击下方注销按钮。', () => {
+    showCustomAlert('二次确认', '请再次确认！此操作不可恢复！', async () => {
+      try {
+        const res = await fetch('/api/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete_account', email: userEmail, userToken: userToken, password })
+        });
+        const result = await res.json();
+        if (result.success) {
+          showCustomAlert('账号已注销', '所有数据已清除，期待您的再次加入。', () => {
+            logout();
+          });
+        } else {
+          showCustomAlert('注销失败', result.error);
+        }
+      } catch (err) { showCustomAlert('网络错误', '请稍后再试'); }
+    });
+  });
+}
+
+/**
+ * 手动刷新变动明细。
+ * 点击后禁用按钮并显示「刷新中」，完成后恢复，避免连点重复请求。
+ * 同时刷新蜡烛盈亏汇总（与明细同源，一起更新才一致）。
+ */
+async function refreshPointLogs() {
+  const btn = document.getElementById('pointLogRefreshBtn');
+  if (!btn || btn.disabled) return;
+
+  const oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '刷新中...';
+
+  try {
+    await loadPointLogs();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+}
+
+async function loadPointLogs() {
+  const container = document.getElementById('pointLogList');
+  container.innerHTML = '<div style="text-align:center; padding: 1rem; color: var(--text-muted);">加载中...</div>';
+
+
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'get_point_logs', email: userEmail })
+    });
+    const result = await res.json();
+    
+    if (result.success && result.data) {
+      container.innerHTML = '';
+
+      // 蜡烛盈亏作为一条明细插在顶部，样式与其他条目一致。
+      if (result.candleStats) {
+        const cs = result.candleStats;
+        const profit = Number(cs.profit) || 0;
+        const profitTxt = (profit > 0 ? '+' : '') + profit;
+        const div = document.createElement('div');
+        div.className = 'point-log-item';
+        div.innerHTML = `
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span style="font-size:0.8rem; color:#ff9800; font-family:monospace; border:1px solid #ff9800; padding:2px 4px; border-radius:4px;">UID: ${currentUid}</span>
+            <div class="point-log-desc"><span style="color:#ff9800;font-weight:bold;">路灯蜡烛 累计收入 ${cs.totalPay} 积分，累计支出 ${cs.totalBet} 积分，净盈亏 ${profitTxt} 积分（共 ${cs.rounds} 次）</span></div>
+          </div>
+          <div class="point-log-time">累计汇总</div>
+        `;
+        container.appendChild(div);
+      }
+
+      if (result.data.length === 0) {
+        if (!result.candleStats) {
+          container.innerHTML = '<div style="text-align:center; padding: 1rem; color: var(--text-muted);">暂无明细</div>';
+        }
+        return;
+      }
+      result.data.forEach(log => {
+        const date = new Date(log.createdAt).toLocaleString();
+        let descText = escapeHTML(log.desc);
+        descText = descText.replace(/扣除/g, '-');
+        descText = descText.replace(/奖励 (?=[\d.]+ 元)/g, '+');
+        descText = descText.replace(/奖励余额 (?=[\d.]+ 元)/g, '奖励余额 +');
+
+        let finalHtml = descText;
+        if (descText.includes('理由：')) {
+          const parts = descText.split('理由：');
+          const mainText = parts[0];
+          const reasonText = parts[1];
+          let mainColor = '#ff9800';
+          if (mainText.includes('元') || mainText.includes('余额') || mainText.includes('提现')) mainColor = '#00c853';
+          finalHtml = `<span style="color:${mainColor};font-weight:bold;">${mainText}</span><br><span style="color:#888;font-size:0.8rem;font-weight:normal;">理由：${reasonText}</span>`;
+        } else if (descText.includes('兑换积分（')) {
+          finalHtml = descText.replace(/(-?\d+\.\d+元)/g, '<span style="color:#00c853;font-weight:bold;">$1</span>')
+                              .replace(/([+-]\d+积分)/g, '<span style="color:#ff9800;font-weight:bold;">$1</span>');
+        } else if (descText.includes('兑换物品[')) {
+          finalHtml = descText.replace(/兑换物品\[(.*?)\]/, '兑换物品 <span style="color:#4a9eff;font-weight:bold;">[$1]</span>')
+                              .replace(/([+-]\d+ 积分)/g, '<span style="color:#ff9800;font-weight:bold;">$1</span>');
+        } else {
+          let color = '#ff9800';
+          if (descText.includes('元') || descText.includes('余额') || descText.includes('提现')) color = '#00c853';
+          finalHtml = `<span style="color:${color};font-weight:bold;">${descText}</span>`;
+        }
+
+        const div = document.createElement('div');
+        div.className = 'point-log-item';
+        div.innerHTML = `
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span style="font-size:0.8rem; color:#ff9800; font-family:monospace; border:1px solid #ff9800; padding:2px 4px; border-radius:4px;">UID: ${currentUid}</span>
+            <div class="point-log-desc">${finalHtml}</div>
+          </div>
+          <div class="point-log-time">${date}</div>
+        `;
+        container.appendChild(div);
+      });
+    } else {
+      container.innerHTML = `<div style="text-align:center; padding: 1rem; color: #ff4a4a;">获取失败</div>`;
+    }
+  } catch (err) {
+    container.innerHTML = `<div style="text-align:center; padding: 1rem; color: #ff4a4a;">网络错误</div>`;
+  }
+}
+
+// ==================== 资料修改：头像 ====================
+// 头像统一 1:1：前端按「居中裁切 + 256×256 输出」处理，后端再做一次格式/尺寸兜底校验
+const AVATAR_OUTPUT_SIZE = 256;   // 输出分辨率（正方形）
+const AVATAR_MAX_INPUT_SIDE = 4096; // 原始图最长边上限，防止超大图卡死浏览器
+
+function applyAvatarToHeader() {
+  const img = document.getElementById('avatarImg');
+  const ch = document.getElementById('avatarChar');
+  const tag = document.getElementById('avatarPendingTag');
+  if (!img || !ch) return;
+  if (avatarState.avatar) {
+    img.src = avatarState.avatar;
+    img.style.display = 'block';
+    ch.style.display = 'none';
+  } else {
+    img.style.display = 'none';
+    ch.style.display = 'block';
+  }
+  if (tag) tag.style.display = avatarState.avatarStatus === 'pending' ? 'block' : 'none';
+}
+
+function renderAvatarPanel() {
+  const preview = document.getElementById('avatarEditPreview');
+  const ph = document.getElementById('avatarEditPlaceholder');
+  const statusLine = document.getElementById('avatarStatusLine');
+  const unlockBtn = document.getElementById('avatarUnlockBtn');
+  const uploadBtn = document.getElementById('avatarUploadBtn');
+  if (!statusLine) return;
+
+  const maxText = document.getElementById('avatarMaxSizeText');
+  if (maxText) maxText.textContent = Math.round((avatarConfig.maxSizeKB || 1024) / 1024 * 10) / 10;
+  const costText = document.getElementById('avatarCostText');
+  if (costText) costText.textContent = avatarConfig.unlockPoints;
+
+  // 预览：待审核优先展示待审核图，否则展示已生效头像
+  const showImg = avatarState.avatarStatus === 'pending' && avatarState.avatarPending
+    ? avatarState.avatarPending
+    : avatarState.avatar;
+  if (showImg) {
+    preview.src = showImg;
+    preview.style.display = 'block';
+    ph.style.display = 'none';
+  } else {
+    preview.style.display = 'none';
+    ph.style.display = 'block';
+    ph.textContent = (userData && userData.username ? userData.username.charAt(0) : '?').toUpperCase();
+  }
+
+  // 状态文案
+  let statusHtml = '';
+  if (avatarState.avatarStatus === 'pending') {
+    statusHtml = '<span style="color:#ff9d00;">头像审核中，请耐心等待管理员审核</span>';
+  } else if (avatarState.avatarStatus === 'rejected') {
+    statusHtml = `<span style="color:#ff4a4a;">上次提交被拒绝${avatarState.avatarReviewReason ? '：' + escapeHTML(avatarState.avatarReviewReason) : ''}</span>`;
+  } else if (avatarState.avatar) {
+    statusHtml = '<span style="color:#00c853;">已使用自定义头像</span>';
+  } else if (avatarState.avatarUnlocked) {
+    statusHtml = '<span style="color:#4a9eff;">已解锁，快去上传一张头像吧</span>';
+  } else {
+    statusHtml = '<span style="color:var(--text-muted);">尚未解锁自定义头像</span>';
+  }
+  statusLine.innerHTML = statusHtml;
+
+  const unlocked = avatarState.avatarUnlocked === true;
+  if (unlockBtn) unlockBtn.style.display = unlocked ? 'none' : 'inline-block';
+  if (uploadBtn) {
+    uploadBtn.style.display = unlocked ? 'inline-block' : 'none';
+    const pending = avatarState.avatarStatus === 'pending';
+    uploadBtn.disabled = pending;
+    uploadBtn.textContent = pending ? '审核中，暂不可上传' : '选择图片';
+  }
+}
+
+async function unlockAvatar() {
+  const cost = avatarConfig.unlockPoints;
+  showCustomAlert('解锁自定义头像', `将花费 <b>${cost} 积分</b> 解锁自定义头像功能。<br>解锁后可随时更换头像（每次更换需管理员审核）。<br><br>确定要解锁吗？`, async () => {
+    try {
+      const res = await fetch('/api/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'unlock_avatar', email: userEmail, userToken: userToken })
+      });
+      const result = await res.json();
+      if (result.success) {
+        avatarState.avatarUnlocked = true;
+        if (typeof result.points === 'number') {
+          userData.points = result.points;
+          document.getElementById('pointsDisplay').textContent = result.points;
+          document.getElementById('shopPointsDisplay').textContent = result.points;
+        }
+        renderAvatarPanel();
+        showCustomAlert('解锁成功', result.alreadyUnlocked ? '你已解锁过自定义头像。' : `已扣除 ${cost} 积分，现在可以上传头像了。`);
+      } else {
+        showCustomAlert('解锁失败', escapeHTML(result.error || '未知错误'));
+      }
+    } catch (err) {
+      showCustomAlert('网络错误', escapeHTML(err.message));
+    }
+  });
+}
+
+function triggerAvatarPick() {
+  if (avatarState.avatarStatus === 'pending') return showCustomAlert('提示', '上一张头像还在审核中，请等待审核结果。');
+  const input = document.getElementById('avatarFileInput');
+  input.value = '';
+  input.click();
+}
+
+// 读文件 -> 居中裁切成正方形 -> 缩放到 256x256 -> 输出 JPEG dataURL
+function handleAvatarPick(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) {
+    return showCustomAlert('格式不支持', '仅支持 png / jpg / webp 格式的图片，不支持 GIF 动图。');
+  }
+  const maxBytes = (avatarConfig.maxSizeKB || 1024) * 1024;
+  if (file.size > maxBytes) {
+    return showCustomAlert('图片过大', `请选择小于 ${Math.round(maxBytes / 1024)}KB 的图片。`);
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      if (!img.width || !img.height) return showCustomAlert('图片无效', '无法读取图片尺寸，请换一张试试。');
+      if (Math.max(img.width, img.height) > AVATAR_MAX_INPUT_SIDE) {
+        return showCustomAlert('图片过大', `图片分辨率不能超过 ${AVATAR_MAX_INPUT_SIDE}×${AVATAR_MAX_INPUT_SIDE}。`);
+      }
+      // 居中裁切为正方形（短边为边长）
+      const side = Math.min(img.width, img.height);
+      const sx = (img.width - side) / 2;
+      const sy = (img.height - side) / 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = AVATAR_OUTPUT_SIZE;
+      canvas.height = AVATAR_OUTPUT_SIZE;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, AVATAR_OUTPUT_SIZE, AVATAR_OUTPUT_SIZE);
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, AVATAR_OUTPUT_SIZE, AVATAR_OUTPUT_SIZE);
+
+      let dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+      // 体积兜底：仍然超限就降质量再压一次
+      if (dataUrl.length > 400000) dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      submitAvatar(dataUrl);
+    };
+    img.onerror = () => showCustomAlert('图片无效', '图片解码失败，请换一张试试。');
+    img.src = reader.result;
+  };
+  reader.onerror = () => showCustomAlert('读取失败', '无法读取该文件，请重试。');
+  reader.readAsDataURL(file);
+}
+
+async function submitAvatar(dataUrl) {
+  const uploadBtn = document.getElementById('avatarUploadBtn');
+  if (uploadBtn) { uploadBtn.disabled = true; uploadBtn.textContent = '提交中...'; }
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'submit_avatar', email: userEmail, userToken: userToken, avatar: dataUrl })
+    });
+    const result = await res.json();
+    if (result.success) {
+      if (result.status === 'pending') {
+        avatarState.avatarPending = dataUrl;
+        avatarState.avatarStatus = 'pending';
+        showCustomAlert('提交成功', '头像已提交，等待管理员在后台审核，审核结果会以消息通知你。');
+      } else {
+        avatarState.avatar = dataUrl;
+        avatarState.avatarPending = '';
+        avatarState.avatarStatus = 'approved';
+        showCustomAlert('更新成功', '头像已更新。');
+      }
+      applyAvatarToHeader();
+      renderAvatarPanel();
+    } else {
+      showCustomAlert('提交失败', escapeHTML(result.error || '未知错误'));
+      renderAvatarPanel();
+    }
+  } catch (err) {
+    showCustomAlert('网络错误', escapeHTML(err.message));
+    renderAvatarPanel();
+  }
+}
+
+// ==================== 消息通知 ====================
+let notifyPollingTimer = null;
+
+async function refreshUnreadDot() {
+  if (!userEmail) return;
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'get_unread_count', userEmail, userToken })
+    });
+    const result = await res.json();
+    const dot = document.getElementById('navNotifyDot');
+    if (dot && result.success) dot.classList.toggle('show', (result.unread || 0) > 0);
+  } catch (e) { /* 轮询失败静默处理 */ }
+}
+
+// ===== 通知分类 =====
+// 把 11 种通知类型归为 4 类，前端本地过滤。
+let notifyFilter = 'all';
+let notifyRawData = [];   // 缓存原始数据，切换分类时不用重新请求
+
+function classifyNotify(type) {
+  const t = String(type || '');
+  if (['like', 'like_comment', 'favorite', 'follow'].includes(t)) return 'interact';
+  if (['comment', 'reply', 'mention'].includes(t)) return 'comment';
+  if (['review_approve', 'review_reject', 'avatar_approve', 'avatar_reject'].includes(t)) return 'review';
+  return 'system';
+}
+
+function setNotifyFilter(filter, btn) {
+  notifyFilter = filter;
+  document.querySelectorAll('#notifyFilterBar .log-filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderNotifications();
+}
+
+function renderNotifications() {
+  const container = document.getElementById('notifyList');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const list = notifyFilter === 'all'
+    ? notifyRawData
+    : notifyRawData.filter(n => classifyNotify(n.type) === notifyFilter);
+
+  if (!list.length) {
+    container.innerHTML = '<div class="empty-tip">该分类下暂无消息</div>';
+    return;
+  }
+
+  list.forEach(n => {
+    const div = document.createElement('div');
+    div.className = 'notify-item' + (n.isRead ? '' : ' unread');
+    const time = n.createdAt ? new Date(n.createdAt).toLocaleString() : '';
+    div.innerHTML = `
+      <div class="notify-item-head">
+        <span class="notify-sender">${escapeHTML(n.senderName || '系统通知')}</span>
+        <span class="notify-time">${escapeHTML(time)}</span>
+      </div>
+      <div class="notify-content">${escapeHTML(n.content || '')}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+async function loadNotifications(manual) {
+  const container = document.getElementById('notifyList');
+  if (!container) return;
+  if (manual) container.innerHTML = '<div class="empty-tip">加载中...</div>';
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'get_notifications', userEmail, userToken })
+    });
+    const result = await res.json();
+    if (!result.success) {
+      container.innerHTML = `<div class="empty-tip" style="color:#ff4a4a;">${escapeHTML(result.error || '获取失败')}</div>`;
+      return;
+    }
+    // 缓存原始数据，切换分类时本地过滤，不重复请求
+    notifyRawData = result.data || [];
+    renderNotifications();
+    // 打开即标记已读，红点同步消失
+    await fetch('/api/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'read_notifications', userEmail, userToken })
+    });
+    const dot = document.getElementById('navNotifyDot');
+    if (dot) dot.classList.remove('show');
+  } catch (err) {
+    container.innerHTML = `<div class="empty-tip" style="color:#ff4a4a;">网络错误</div>`;
+  }
+}
+
+function startNotifyPolling() {
+  if (notifyPollingTimer) clearInterval(notifyPollingTimer);
+  refreshUnreadDot();
+  notifyPollingTimer = setInterval(refreshUnreadDot, 15000);
+}
+
+if (userEmail) {
+  loadProfile();
+  startNotifyPolling();
+}
+// MINIDELTA 与本站同源（都在 yrre-web.online），用相对路径即可，
+// 登录态（localStorage）自动共享，不需要再通过 hash 传 token。
+const MINIDELTA_BASE = '/tarkov.html';
+function openMinidelta() {
+  const em = localStorage.getItem('userEmail') || '';
+  const tk = localStorage.getItem('userToken') || '';
+  if (!em || !tk) {
+    showCustomAlert ? showCustomAlert('未登录', '请先登录后再进入 MINIDELTA') : alert('请先登录');
+    return;
+  }
+  const url = MINIDELTA_BASE + '#e=' + encodeURIComponent(em) + '&tk=' + encodeURIComponent(tk);
+  location.href = url;
+}
+</script>
+</body>
+</html>

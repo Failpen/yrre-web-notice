@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eef0f4">
+<title>个人主页</title>
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+<link rel="dns-prefetch" href="https://fonts.loli.net">
+<link href="https://fonts.loli.net/css2?family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-bg: #eef0f4;
+  --c-bg-soft: #f4f5f7;
+  --c-card: #ffffff;
+  --c-border: #e3e5e7;
+  --c-border-soft: #f1f2f3;
+  --c-text: #18191c;
+  --c-text-sub: #61666d;
+  --c-text-muted: #9499a0;
+  --c-avatar-bg: #18191c;
+  --c-avatar-fg: #ffffff;
+  --c-avatar-2: #d0d3d8;
+  --c-btn-bg: #18191c;
+  --c-btn-fg: #ffffff;
+  --c-scroll: #c0c4cc;
+  --c-nav-bg: rgba(255, 255, 255, 0.95);
+}
+[data-theme="dark"] {
+  --c-bg: #141414;
+  --c-bg-soft: #1c1c1c;
+  --c-card: #212121;
+  --c-border: #333333;
+  --c-border-soft: #2a2a2a;
+  --c-text: #e8e8e8;
+  --c-text-sub: #a0a0a0;
+  --c-text-muted: #808080;
+  --c-avatar-bg: #3a3a3a;
+  --c-avatar-fg: #e8e8e8;
+  --c-avatar-2: #3a3a3a;
+  --c-btn-bg: #4a4a4a;
+  --c-btn-fg: #ffffff;
+  --c-scroll: #4a4a4a;
+  --c-nav-bg: rgba(20, 20, 20, 0.92);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overflow-x: hidden; width: 100%; background-color: var(--c-bg) !important; }
+body { color: var(--c-text); font-family: "Microsoft YaHei", sans-serif; padding: 0 0 2rem 0; line-height: 1.6; min-height: 100vh; }
+a, a:hover, a:visited, a:active { text-decoration: none !important; color: inherit; }
+.top-nav { width: 100%; background: var(--c-nav-bg); border-bottom: 1px solid var(--c-border); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; height: 60px; }
+.nav-left { display: flex; align-items: center; gap: 20px; }
+.nav-logo { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--c-text); display: flex; align-items: center; gap: 10px; font-style: italic; white-space: nowrap; text-decoration: none; }
+.nav-logo img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3)); }
+.nav-links { display: flex; gap: 10px; }
+.nav-links a { font-size: 0.95rem; color: var(--c-text-sub); padding: 0.4rem 1rem; border-radius: 4px; white-space: nowrap; text-decoration: none; }
+.nav-links a.active { color: var(--c-text); font-weight: bold; background: var(--c-border); }
+.main-container { max-width: 1000px; margin: 20px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+.profile-card { background: var(--c-card); border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; position: relative; }
+.profile-info-wrap { display: flex; flex-direction: column; gap: 16px; flex: 1; min-width: 200px; }
+.profile-info { display: flex; align-items: center; gap: 16px; }
+.profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--c-avatar-bg); color: var(--c-avatar-fg); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; flex-shrink: 0; }
+.profile-detail { display: flex; flex-direction: column; gap: 4px; }
+.profile-name { font-size: 1.4rem; font-weight: bold; color: var(--c-text); word-break: break-all; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.profile-uid { font-size: 0.9rem; color: var(--c-text-muted); }
+.profile-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+.stat-item { display: flex; align-items: baseline; gap: 6px; cursor: pointer; }
+.stat-item:hover .stat-num { color: #ff6699; }
+.stat-num { font-size: 1.2rem; font-weight: bold; color: var(--c-text); }
+.stat-num.highlight { color: #ff9800; }
+.stat-num.reward { color: #00c853; }
+.stat-label { font-size: 0.85rem; color: var(--c-text-muted); display: flex; align-items: center; gap: 4px; }
+.stat-label a { font-size: 0.75rem; color: #4a9eff; text-decoration: none; border: 1px solid #4a9eff; padding: 1px 4px; border-radius: 4px; }
+.stat-label a:hover { background: #4a9eff; color: var(--c-card); }
+.profile-actions { display: flex; gap: 10px; }
+.btn-follow { padding: 6px 20px; border-radius: 20px; font-weight: bold; border: none; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
+.btn-follow.followed { background: var(--c-bg-soft); color: var(--c-text-sub); border: 1px solid var(--c-border); }
+.btn-follow.mutual { background: var(--c-border); color: var(--c-text); border: 1px solid var(--c-avatar-2); }
+.btn-follow:not(.followed):not(.mutual) { background: #ff6699; color: var(--c-card); }
+/* 返回社区：独立样式，不继承 btn-follow 的粉红填充（含长按/悬停/激活态） */
+.btn-back-community,
+.btn-back-community:hover,
+.btn-back-community:active,
+.btn-back-community:focus,
+.btn-back-community:focus-visible {
+  background: #18191c !important;
+  color: #fff !important;
+  border: 1px solid var(--c-border) !important;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  box-shadow: none;
+}
+.btn-back-community:active { opacity: 0.75; }
+.btn-block { padding: 6px 12px; border-radius: 20px; border: 1px solid #ff4a4a; color: #ff4a4a; background: transparent; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
+.btn-manage { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--c-text); color: var(--c-text); background: transparent; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
+.my-posts-tabs { display: flex; background: var(--c-card); border-radius: 8px; overflow-x: auto; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-top: 10px; scrollbar-width: auto; padding-bottom: 6px; }
+.my-posts-tabs::-webkit-scrollbar { height: 6px; }
+.my-posts-tabs::-webkit-scrollbar-track { background: var(--c-bg-soft); border-radius: 4px; }
+.my-posts-tabs::-webkit-scrollbar-thumb { background: var(--c-scroll); border-radius: 4px; }
+.my-post-tab { position: relative; flex: 1; text-align: center; padding: 14px 16px; cursor: pointer; color: var(--c-text-sub); border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.2s; }
+.my-post-tab.active { color: var(--c-text); font-weight: bold; border-bottom-color: var(--c-text); }
+.tab-red-dot { position: absolute; top: 12px; right: 12px; width: 8px; height: 8px; background-color: #ff4a4a; border-radius: 50%; display: none; }
+.my-post-item { background: var(--c-card); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: relative; }
+.my-post-title { font-size: 1.1rem; font-weight: bold; color: var(--c-text); word-break: break-all; }
+.my-post-meta { font-size: 0.85rem; color: var(--c-text-muted); }
+.my-post-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; border-top: 1px solid var(--c-border-soft); padding-top: 10px; }
+.btn-sm { padding: 6px 12px; border-radius: 4px; font-size: 0.85rem; cursor: pointer; border: none; font-weight: bold; }
+.btn-sm-edit { background: var(--c-btn-bg); color: var(--c-btn-fg); }
+.btn-sm-del { background: var(--c-bg-soft); color: #ff4a4a; }
+.notify-item { background: var(--c-card); padding: 16px; border-radius: 8px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.notify-time { font-size: 0.8rem; color: var(--c-text-muted); }
+/* 通知条目：与 profile.html 保持一致 */
+.notify-item-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.notify-sender { font-weight: bold; color: var(--c-text); font-size: 0.9rem; }
+.notify-content { color: var(--c-text-body); font-size: 0.9rem; line-height: 1.5; word-break: break-word; }
+/* 未读：左侧橙色竖条 + 淡橙底 */
+.notify-item.unread { border-left: 3px solid #ff9800; background: rgba(255, 152, 0, 0.06); }
+
+/* 分类筛选按钮组 */
+.log-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.log-filter-btn {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  border-radius: 16px;
+  border: 1px solid var(--c-border);
+  background: var(--c-card);
+  color: var(--c-text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.log-filter-btn:hover { border-color: #ff9800; color: #ff9800; }
+.log-filter-btn.active { background: #ff9800; border-color: #ff9800; color: #fff; font-weight: bold; }
+.blocked-notice { text-align: center; padding: 4rem 1rem; background: var(--c-card); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: none; flex-direction: column; align-items: center; gap: 15px; }
+.blocked-notice svg { width: 64px; height: 64px; color: #ff4a4a; }
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 20000; opacity: 0; visibility: hidden; transition: 0.3s; padding: 1rem; }
+.modal-overlay.show { opacity: 1; visibility: visible; }
+.modal-box { background: var(--c-card); border-radius: 8px; width: 100%; max-width: 360px; display: flex; flex-direction: column; max-height: 80vh; transform: translateY(20px); transition: 0.3s; }
+.modal-overlay.show .modal-box { transform: translateY(0); }
+.modal-header { padding: 16px; border-bottom: 1px solid var(--c-border-soft); font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+.modal-close { cursor: pointer; color: var(--c-text-muted); font-size: 1.2rem; }
+.modal-body { padding: 0; overflow-y: auto; }
+.list-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--c-border-soft); }
+.list-item:last-child { border-bottom: none; }
+.list-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--c-avatar-bg); color: var(--c-avatar-fg); display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+.list-info { flex: 1; display: flex; flex-direction: column; }
+.list-name { font-weight: bold; font-size: 0.95rem; word-break: break-all; }
+.list-email { font-size: 0.8rem; color: var(--c-text-muted); }
+.empty-tip { text-align: center; color: var(--c-text-muted); padding: 3rem 0; }
+.custom-alert-overlay, .custom-confirm-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 30000; opacity: 0; visibility: hidden; transition: 0.3s; padding: 1rem; }
+.custom-alert-overlay.show, .custom-confirm-overlay.show { opacity: 1; visibility: visible; }
+.custom-alert-box, .custom-confirm-box { background: var(--c-card); border-radius: 8px; padding: 20px; width: 100%; max-width: 320px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transform: translateY(20px); transition: 0.3s; }
+.custom-alert-overlay.show .custom-alert-box, .custom-confirm-overlay.show .custom-confirm-box { transform: translateY(0); }
+.custom-alert-title, .custom-confirm-title { font-size: 1.1rem; font-weight: bold; color: var(--c-text); margin-bottom: 10px; }
+.custom-alert-msg, .custom-confirm-msg { color: var(--c-text-sub); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.5; }
+.custom-alert-btn { background: var(--c-btn-bg); color: var(--c-btn-fg); border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; width: 100%; }
+.custom-confirm-actions { display: flex; gap: 10px; }
+.btn-cc-cancel { flex: 1; background: var(--c-bg-soft); border: none; color: var(--c-text-sub); padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.btn-cc-confirm { flex: 1; background: #ff4a4a; color: var(--c-card); border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.badge-cert-blue { display: inline-block; background: #00a1d6; color: var(--c-card); font-size: 0.7rem; padding: 0 4px; border-radius: 4px; margin-left: 5px; vertical-align: middle; font-weight: normal; }
+.badge-cert-yellow { display: inline-block; background: #ffb800; color: var(--c-card); font-size: 0.7rem; padding: 0 4px; border-radius: 4px; margin-left: 5px; vertical-align: middle; font-weight: normal; }
+@media (max-width: 600px) {
+  .top-nav { padding: 0 12px; }
+  .nav-logo { font-size: 1.1rem; }
+  .nav-logo img { width: 26px; height: 26px; }
+  .nav-links a { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+  .profile-card { padding: 16px; flex-direction: column; align-items: stretch; gap: 12px; }
+  .profile-info-wrap { gap: 12px; }
+  .profile-avatar { width: 56px; height: 56px; font-size: 1.5rem; }
+  .profile-name { font-size: 1.2rem; }
+  .profile-actions { justify-content: flex-end; margin-top: 8px; }
+  .my-post-item { padding: 16px; }
+  .my-post-title { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+
+<script>
+// ===== 主题切换（与 profile.html / community.html 共用 localStorage.theme）=====
+const sunIconSvg = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"/>';
+const moonIconSvg = '<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>';
+
+function updateThemeIcon(theme) {
+  const icon = document.getElementById('themeIcon');
+  if (icon) icon.innerHTML = theme === 'dark' ? sunIconSvg : moonIconSvg;
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+  updateThemeIcon(next);
+}
+
+updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'light');
+// 脚本位于按钮之前，此时 #themeIcon 尚未解析，需在 DOM 就绪后再同步一次图标
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () {
+    updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'light');
+  });
+} else {
+  updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'light');
+}
+</script>
+
+<div class="top-nav">
+  <div class="nav-left">
+    <a href="./index.html" class="nav-logo">
+      <img src="./logo.png" alt="Logo">
+      <span>Bohemia Project</span>
+    </a>
+    <div class="nav-links">
+      <a href="./community.html">社区</a>
+      <a href="./my-posts.html" class="active">主页</a>
+    </div>
+  </div>
+  <div class="nav-right" style="display:flex;align-items:center;gap:10px;">
+    <button id="themeToggleBtn" onclick="toggleTheme()" title="切换夜间模式"
+      style="width:36px;height:32px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--c-border);border-radius:6px;color:var(--c-text);cursor:pointer;">
+      <svg id="themeIcon" viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="main-container">
+  <div id="normalContent" style="display: none; flex-direction: column; gap: 16px;">
+    <div class="profile-card">
+      <div class="profile-info-wrap">
+        <div class="profile-info">
+          <div class="profile-avatar" id="profileAvatar">?</div>
+          <div class="profile-detail">
+            <div class="profile-name" id="profileName">加载中...</div>
+            <div class="profile-uid" id="profileUid">UID: -</div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="stat-item" onclick="openListModal('following')">
+            <div class="stat-num" id="statFollowing">-</div>
+            <div class="stat-label">关注</div>
+          </div>
+          <div class="stat-item" onclick="openListModal('followers')">
+            <div class="stat-num" id="statFollowers">-</div>
+            <div class="stat-label">粉丝</div>
+          </div>
+          <div class="stat-item" id="statFavoritesItem" onclick="switchMyPostTab('favorites')">
+            <div class="stat-num" id="statFavorites">-</div>
+            <div class="stat-label">收藏</div>
+          </div>
+          <div class="stat-item" id="statPointsItem" style="display: none;">
+            <div class="stat-num highlight" id="statPoints">-</div>
+            <div class="stat-label">积分 <a href="./profile.html">去使用</a></div>
+          </div>
+          <div class="stat-item" id="statBalanceItem" style="display: none;">
+            <div class="stat-num reward" id="statBalance">-</div>
+            <div class="stat-label">余额 <a href="./profile.html">去使用</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="profile-actions" id="profileActions"></div>
+    </div>
+
+    <div class="my-posts-tabs" id="myTabs"></div>
+
+    <div id="myPostsListContainer" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="empty-tip">正在加载...</div>
+    </div>
+  </div>
+
+  <div id="blockedNotice" class="blocked-notice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+    <h2 style="color: #18191c;">无法查看此主页</h2>
+    <p style="color: #61666d;">由于对方的隐私设置，您暂时不能查看 TA 的主页。</p>
+    <button class="btn-back-community" style="margin-top:20px;" onclick="window.location.href='./community.html'">返回社区</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="listModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span id="listModalTitle">列表</span>
+      <span class="modal-close" onclick="document.getElementById('listModal').classList.remove('show')">&times;</span>
+    </div>
+    <div class="modal-body" id="listModalBody"></div>
+  </div>
+</div>
+
+<div class="custom-alert-overlay" id="customAlertModal">
+  <div class="custom-alert-box">
+    <div class="custom-alert-title" id="caTitle">提示</div>
+    <div class="custom-alert-msg" id="caMsg">消息内容</div>
+    <button class="custom-alert-btn" onclick="document.getElementById('customAlertModal').classList.remove('show')">确定</button>
+  </div>
+</div>
+
+<div class="custom-confirm-overlay" id="customConfirmModal">
+  <div class="custom-confirm-box">
+    <div class="custom-confirm-title" id="ccTitle">提示</div>
+    <div class="custom-confirm-msg" id="ccMsg">消息内容</div>
+    <div class="custom-confirm-actions">
+      <button class="btn-cc-cancel" onclick="document.getElementById('customConfirmModal').classList.remove('show')">取消</button>
+      <button class="btn-cc-confirm" id="ccConfirmBtn">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const targetEmail = urlParams.get('email');
+
+const myEmail = localStorage.getItem('userEmail');
+const myToken = localStorage.getItem('userToken') || localStorage.getItem('sessionToken');
+
+const userEmail = targetEmail || myEmail;
+const isSelf = (userEmail === myEmail);
+
+let allMyPosts = [];
+let myFavorites = [];
+let currentMyTab = 'all';
+let globalAuthorStats = null;
+let allNotifications = [];
+
+function escapeHTML(str) {
+  // 只有 null / undefined 才算空。原来写 if (!str) 会把数字 0 也当成空，
+  // 导致「积分 0」「点赞 0」这类字段显示成空白。
+  if (str === undefined || str === null) return '';
+  return String(str).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
+}
+
+// 头像渲染：有已审核头像则显示图片，否则回退昵称首字母
+function renderAvatar(name, avatar, cls) {
+  const initial = escapeHTML(name || '?').charAt(0).toUpperCase();
+  if (avatar) {
+    return `<div class="${cls}" style="padding:0; overflow:hidden;"><img src="${escapeHTML(avatar)}" alt="" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;"></div>`;
+  }
+  return `<div class="${cls}">${initial}</div>`;
+}
+
+function renderCert(cert) {
+  if (!cert || !cert.title || !cert.type) return '';
+  const cls = cert.type === 'blue' ? 'badge-cert-blue' : 'badge-cert-yellow';
+  return `<span class="${cls}">${escapeHTML(cert.title)}</span>`;
+}
+
+function showAlert(title, msg, cb) {
+  document.getElementById('caTitle').textContent = title;
+  document.getElementById('caMsg').innerHTML = msg;
+  document.getElementById('customAlertModal').classList.add('show');
+  const btn = document.querySelector('.custom-alert-btn');
+  const newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  newBtn.addEventListener('click', () => {
+    document.getElementById('customAlertModal').classList.remove('show');
+    if(cb) cb();
+  });
+}
+
+function showConfirm(title, msg, cb) {
+  document.getElementById('ccTitle').textContent = title;
+  document.getElementById('ccMsg').textContent = msg;
+  document.getElementById('customConfirmModal').classList.add('show');
+  const btn = document.getElementById('ccConfirmBtn');
+  const newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+  newBtn.addEventListener('click', () => {
+    document.getElementById('customConfirmModal').classList.remove('show');
+    if(cb) cb();
+  });
+}
+
+async function loadProfile() {
+  if (!userEmail) {
+    document.getElementById('myPostsListContainer').innerHTML = '<div class="empty-tip">请先登录</div>';
+    document.getElementById('normalContent').style.display = 'flex';
+    return;
+  }
+  
+  try {
+    let payload = { action: 'get_user_posts', userEmail: myEmail || '', targetEmail: userEmail };
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify(payload) });
+    const result = await res.json();
+    
+    if (result.success) {
+      if (result.isBlockedByTarget) {
+        document.getElementById('blockedNotice').style.display = 'flex';
+        document.getElementById('normalContent').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('blockedNotice').style.display = 'none';
+      document.getElementById('normalContent').style.display = 'flex';
+
+      allMyPosts = result.data || [];
+      globalAuthorStats = result.authorStats || {};
+      
+      const pAv = document.getElementById('profileAvatar');
+      if (globalAuthorStats.avatar) {
+        pAv.innerHTML = `<img src="${escapeHTML(globalAuthorStats.avatar)}" alt="" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;">`;
+        pAv.style.padding = '0';
+        pAv.style.overflow = 'hidden';
+      } else {
+        pAv.innerText = (globalAuthorStats.username || '?').charAt(0).toUpperCase();
+      }
+      document.getElementById('profileName').innerHTML = escapeHTML(globalAuthorStats.username || '未知用户') + renderCert(globalAuthorStats.cert);
+      document.getElementById('profileUid').innerText = `UID: ${globalAuthorStats.uid || '未分配'}`;
+      document.getElementById('statFollowers').innerText = globalAuthorStats.followersCount || 0;
+      document.getElementById('statFollowing').innerText = globalAuthorStats.followingCount || 0;
+      
+      if (isSelf) {
+        document.getElementById('statFavoritesItem').style.display = 'flex';
+        document.getElementById('statPointsItem').style.display = 'flex';
+        document.getElementById('statBalanceItem').style.display = 'flex';
+        
+        document.getElementById('statPoints').innerText = globalAuthorStats.points || 0;
+        document.getElementById('statBalance').innerText = Number(globalAuthorStats.balance || 0).toFixed(2);
+        
+        const statRes = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_my_stats', userEmail: myEmail, userToken: myToken }) });
+        const statData = await statRes.json();
+        if (statData.success) {
+          document.getElementById('statFollowing').innerText = statData.followingCount || 0;
+        }
+        
+        const favRes = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_favorited_posts', userEmail: myEmail, userToken: myToken }) });
+        const favData = await favRes.json();
+        if (favData.success) {
+          myFavorites = favData.data || [];
+          document.getElementById('statFavorites').innerText = myFavorites.length;
+        }
+
+        document.getElementById('profileActions').innerHTML = `<button class="btn-manage" onclick="openBlockListModal()">黑名单管理</button>`;
+        
+        document.getElementById('myTabs').innerHTML = `
+          <div class="my-post-tab active" data-tab="all" onclick="switchMyPostTab('all')">全部</div>
+          <div class="my-post-tab" data-tab="approved" onclick="switchMyPostTab('approved')">已通过</div>
+          <div class="my-post-tab" data-tab="pending" onclick="switchMyPostTab('pending')">待审核</div>
+          <div class="my-post-tab" data-tab="draft" onclick="switchMyPostTab('draft')">草稿箱</div>
+          <div class="my-post-tab" data-tab="favorites" onclick="switchMyPostTab('favorites')">收藏夹</div>
+          <div class="my-post-tab" data-tab="notifications" onclick="switchMyPostTab('notifications')">消息通知<span id="notifyRedDot" class="tab-red-dot"></span></div>
+        `;
+
+        checkUnreadNotifications();
+      } else {
+        document.getElementById('statFavoritesItem').style.display = 'none';
+        document.getElementById('statPointsItem').style.display = 'none';
+        document.getElementById('statBalanceItem').style.display = 'none';
+        
+        let btnClass = globalAuthorStats.isFollowing ? 'followed' : '';
+        let btnText = globalAuthorStats.isFollowing ? '已关注' : '关注';
+        if (globalAuthorStats.isFollowing && globalAuthorStats.isFollower) {
+          btnClass = 'mutual';
+          btnText = '互相关注';
+        }
+        
+        document.getElementById('profileActions').innerHTML = `
+          <button class="btn-follow ${btnClass}" onclick="toggleFollow()">${btnText}</button>
+          <button class="btn-block" onclick="blockUser()">拉黑</button>
+        `;
+        
+        document.getElementById('myTabs').innerHTML = '<div class="my-post-tab active">全部动态</div>';
+      }
+      
+      renderMyPosts();
+    }
+  } catch (e) {
+    document.getElementById('myPostsListContainer').innerHTML = '<div class="empty-tip">加载失败</div>';
+    document.getElementById('normalContent').style.display = 'flex';
+  }
+}
+
+async function checkUnreadNotifications() {
+  if (!isSelf) return;
+  try {
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail: myEmail, userToken: myToken }) });
+    const result = await res.json();
+    if (result.success && result.data) {
+      const unreadCount = result.data.filter(n => !n.isRead).length;
+      const dot = document.getElementById('notifyRedDot');
+      if (dot) dot.style.display = unreadCount > 0 ? 'block' : 'none';
+    }
+  } catch (e) {}
+}
+
+function switchMyPostTab(tab) {
+  if (!isSelf && tab === 'favorites') return;
+  currentMyTab = tab;
+  document.querySelectorAll('.my-post-tab').forEach(el => {
+    if(el.dataset.tab) el.classList.toggle('active', el.dataset.tab === tab);
+  });
+  
+  if (tab === 'notifications') {
+    const dot = document.getElementById('notifyRedDot');
+    if (dot) dot.style.display = 'none';
+    // 每次进入通知页重置为「全部」，避免上次的分类残留
+    notifyFilter = 'all';
+    loadNotifications();
+  } else {
+    renderMyPosts();
+  }
+}
+
+async function toggleFollow() {
+  if (!myEmail) return showAlert('提示', '请先登录');
+  const type = globalAuthorStats && globalAuthorStats.isFollowing ? 'unfollow' : 'follow';
+  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'follow_user', userEmail: myEmail, userToken: myToken, targetEmail: userEmail, type }) });
+  if ((await res.json()).success) loadProfile();
+}
+
+async function blockUser() {
+  if (!myEmail) return showAlert('提示', '请先登录');
+  showConfirm('确认拉黑', '确定拉黑该用户吗？拉黑后你将看不到 TA 的动态。', async () => {
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'block_user', userEmail: myEmail, userToken: myToken, targetEmail: userEmail }) });
+    if ((await res.json()).success) {
+      showAlert('操作成功', '已拉黑该用户', () => {
+        window.location.href = './community.html';
+      });
+    }
+  });
+}
+
+// ===== 消息通知（与 profile.html 保持一致）=====
+// 分类：全部 / 互动 / 评论 / 审核 / 系统
+let notifyFilter = 'all';
+let notifyRawData = [];
+
+function classifyNotify(type) {
+  const t = String(type || '');
+  if (['like', 'like_comment', 'favorite', 'follow'].includes(t)) return 'interact';
+  if (['comment', 'reply', 'mention'].includes(t)) return 'comment';
+  if (['review_approve', 'review_reject', 'avatar_approve', 'avatar_reject'].includes(t)) return 'review';
+  return 'system';
+}
+
+function setNotifyFilter(filter, btn) {
+  notifyFilter = filter;
+  document.querySelectorAll('#notifyFilterBar .log-filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderNotifications();
+}
+
+function renderNotifications() {
+  const container = document.getElementById('notifyListInner') || document.getElementById('myPostsListContainer');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const list = notifyFilter === 'all'
+    ? notifyRawData
+    : notifyRawData.filter(n => classifyNotify(n.type) === notifyFilter);
+
+  if (!list.length) {
+    container.innerHTML = '<div class="empty-tip">该分类下暂无消息</div>';
+    return;
+  }
+
+  list.forEach(n => {
+    const div = document.createElement('div');
+    div.className = 'notify-item' + (n.isRead ? '' : ' unread');
+    const time = n.createdAt ? new Date(n.createdAt).toLocaleString() : '';
+    div.innerHTML = `
+      <div class="notify-item-head">
+        <span class="notify-sender">${escapeHTML(n.senderName || '系统通知')}</span>
+        <span class="notify-time">${escapeHTML(time)}</span>
+      </div>
+      <div class="notify-content">${escapeHTML(n.content || '')}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+async function loadNotifications() {
+  const container = document.getElementById('myPostsListContainer');
+  container.innerHTML = '<div class="empty-tip">加载中...</div>';
+  try {
+    const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_notifications', userEmail: myEmail, userToken: myToken }) });
+    const result = await res.json();
+    if (result.success) {
+      notifyRawData = result.data || [];
+      renderNotifyWithFilter();
+      fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'read_notifications', userEmail: myEmail, userToken: myToken }) });
+    }
+  } catch (e) {}
+}
+
+// 渲染筛选栏 + 列表
+function renderNotifyWithFilter() {
+  const container = document.getElementById('myPostsListContainer');
+  if (!container) return;
+  container.innerHTML = `
+    <div class="log-filter-bar" id="notifyFilterBar">
+      <button class="log-filter-btn active" data-filter="all" onclick="setNotifyFilter('all', this)">全部</button>
+      <button class="log-filter-btn" data-filter="interact" onclick="setNotifyFilter('interact', this)">互动</button>
+      <button class="log-filter-btn" data-filter="comment" onclick="setNotifyFilter('comment', this)">评论</button>
+      <button class="log-filter-btn" data-filter="review" onclick="setNotifyFilter('review', this)">审核</button>
+      <button class="log-filter-btn" data-filter="system" onclick="setNotifyFilter('system', this)">系统</button>
+    </div>
+    <div id="notifyListInner"></div>
+  `;
+  renderNotifications();
+}
+
+function renderMyPosts() {
+  const container = document.getElementById('myPostsListContainer');
+  container.innerHTML = '';
+  
+  let displayData = [];
+  if (currentMyTab === 'favorites') {
+    displayData = myFavorites;
+  } else {
+    displayData = allMyPosts;
+    if (isSelf && currentMyTab !== 'all' && currentMyTab !== 'notifications') {
+      displayData = allMyPosts.filter(p => p.status === currentMyTab);
+    }
+  }
+  
+  if (displayData.length === 0) {
+    container.innerHTML = '<div class="empty-tip">这里空空如也~</div>';
+    return;
+  }
+
+  displayData.forEach(post => {
+    const date = new Date(post.createdAt).toLocaleString();
+    let statusClass = '', statusText = '';
+    if (post.status === 'pending') { statusClass = '#ff9d00'; statusText = '待审核'; }
+    else if (post.status === 'approved') { statusClass = '#00b34a'; statusText = '已通过'; }
+    else if (post.status === 'rejected') { statusClass = '#ff4a4a'; statusText = '未通过'; }
+    else { statusClass = '#61666d'; statusText = '草稿'; }
+
+    let actionBtns = '';
+    if (isSelf && currentMyTab !== 'favorites') {
+      if (post.status === 'draft' || post.status === 'rejected') {
+        actionBtns = `
+          <button class="btn-sm btn-sm-edit" onclick="editMyPost('${post._id}')">编辑</button>
+          <button class="btn-sm btn-sm-del" onclick="deleteMyPost('${post._id}')">删除</button>
+        `;
+      } else {
+        actionBtns = `<button class="btn-sm btn-sm-del" onclick="deleteMyPost('${post._id}')">删除</button>`;
+      }
+    }
+
+    let rejectReasonHtml = '';
+    if (post.status === 'rejected' && post.rejectReason && currentMyTab !== 'favorites') {
+      rejectReasonHtml = `<div style="background:#fff0f0; border-left:3px solid #ff4a4a; padding:8px; font-size:0.85rem; color:#d32f2f;">拒绝理由: ${escapeHTML(post.rejectReason)}</div>`;
+    }
+
+    const div = document.createElement('div');
+    div.className = 'my-post-item';
+    div.style.cursor = 'pointer';
+    
+    div.onclick = (e) => {
+      if (e.target.tagName !== 'BUTTON') {
+        window.location.href = `./community.html?postId=${post._id}`;
+      }
+    };
+    
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; gap:10px;">
+        <div class="my-post-title">${escapeHTML(post.title || '无标题')}</div>
+        ${isSelf && currentMyTab !== 'favorites' ? `<div style="color:${statusClass}; font-weight:bold; font-size:0.85rem; white-space:nowrap;">${statusText}</div>` : ''}
+      </div>
+      <div class="my-post-meta">发布于: ${date}</div>
+      ${rejectReasonHtml}
+      ${(isSelf && currentMyTab !== 'favorites') ? `<div class="my-post-actions">${actionBtns}</div>` : ''}
+    `;
+    container.appendChild(div);
+  });
+}
+
+function editMyPost(postId) {
+  const post = allMyPosts.find(p => p._id === postId);
+  if (!post) return;
+  localStorage.setItem('edit_post_data', JSON.stringify(post));
+  window.location.href = './community.html';
+}
+
+function deleteMyPost(postId) {
+  showConfirm('删除帖子', '确定要删除这篇帖子吗？不可恢复。', () => {
+    fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'delete_my_post', userEmail: myEmail, userToken: myToken, postId }) })
+      .then(res => res.json()).then(res => {
+        if (res.success) loadProfile();
+      });
+  });
+}
+
+function openListModal(type) {
+  if (!userEmail) return;
+  const titleEl = document.getElementById('listModalTitle');
+  const bodyEl = document.getElementById('listModalBody');
+  titleEl.textContent = type === 'following' ? '关注列表' : '粉丝列表';
+  bodyEl.innerHTML = '<div class="empty-tip">加载中...</div>';
+  document.getElementById('listModal').classList.add('show');
+
+  fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_follow_list', userEmail, type }) })
+    .then(res => res.json()).then(res => {
+      if (res.success && res.data) {
+        if (res.data.length === 0) bodyEl.innerHTML = '<div class="empty-tip" style="padding:2rem;">暂无数据</div>';
+        else {
+          bodyEl.innerHTML = res.data.map(u => `
+            <div class="list-item" onclick="window.location.href='./my-posts.html?email=${encodeURIComponent(u.email)}'">
+              ${renderAvatar(u.username, u.avatar, 'list-avatar')}
+              <div class="list-info">
+                <div class="list-name">${escapeHTML(u.username)}</div>
+                <div class="list-email">UID: ${escapeHTML(u.uid)}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    });
+}
+
+function openBlockListModal() {
+  document.getElementById('listModalTitle').textContent = '黑名单管理';
+  const bodyEl = document.getElementById('listModalBody');
+  bodyEl.innerHTML = '<div class="empty-tip">加载中...</div>';
+  document.getElementById('listModal').classList.add('show');
+
+  fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'get_block_list', userEmail: myEmail, userToken: myToken }) })
+    .then(res => res.json()).then(res => {
+      if (res.success && res.data) {
+        if (res.data.length === 0) bodyEl.innerHTML = '<div class="empty-tip" style="padding:2rem;">暂无黑名单用户</div>';
+        else {
+          bodyEl.innerHTML = res.data.map(u => `
+            <div class="list-item">
+              ${renderAvatar(u.username, u.avatar, 'list-avatar')}
+              <div class="list-info">
+                <div class="list-name">${escapeHTML(u.username)}</div>
+                <div class="list-email">UID: ${escapeHTML(u.uid)}</div>
+              </div>
+              <button class="btn-sm btn-sm-del" onclick="unblockUser('${u.email}')">解除</button>
+            </div>
+          `).join('');
+        }
+      }
+    });
+}
+
+async function unblockUser(targetEmail) {
+  const res = await fetch('/api/submit', { method: 'POST', body: JSON.stringify({ action: 'unblock_user', userEmail: myEmail, userToken: myToken, targetEmail }) });
+  if ((await res.json()).success) {
+    openBlockListModal();
+  }
+}
+
+loadProfile();
+</script>
+</body>
+</html>

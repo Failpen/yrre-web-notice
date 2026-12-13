@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>CMS 密钥自检</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0d1117; color: #e6edf3;
+    font-size: 15px; line-height: 1.6;
+  }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  .sub { color: #8b949e; font-size: 13px; margin-bottom: 18px; }
+  .card {
+    background: #161b22; border: 1px solid #30363d;
+    border-radius: 10px; padding: 14px; margin-bottom: 12px;
+  }
+  .card h2 { font-size: 14px; margin: 0 0 10px; color: #58a6ff; font-weight: 600; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #21262d; }
+  .row:last-child { border-bottom: none; }
+  .k { color: #8b949e; font-size: 13px; }
+  .v { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; text-align: right; word-break: break-all; max-width: 62%; }
+  .ok { color: #3fb950; }
+  .bad { color: #f85149; }
+  .warn { color: #d29922; }
+  button {
+    width: 100%; padding: 13px; font-size: 15px; font-weight: 600;
+    border: none; border-radius: 8px; background: #238636; color: #fff;
+    margin-bottom: 10px; cursor: pointer;
+  }
+  button:active { background: #2ea043; }
+  button:disabled { background: #21262d; color: #484f58; }
+  button.sec { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
+  button.sec:active { background: #30363d; }
+  input, textarea {
+    width: 100%; padding: 10px; font-size: 15px;
+    background: #0d1117; border: 1px solid #30363d; border-radius: 6px;
+    color: #e6edf3; font-family: inherit; margin-bottom: 8px;
+  }
+  input:focus, textarea:focus { outline: none; border-color: #58a6ff; }
+  .log {
+    background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+    padding: 10px; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 1.7; max-height: 340px; overflow-y: auto;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .log .l-ok { color: #3fb950; }
+  .log .l-bad { color: #f85149; }
+  .log .l-info { color: #58a6ff; }
+  .log .l-dim { color: #6e7681; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; margin-left: 6px;
+  }
+  .badge.ok { background: #1a7f37; color: #fff; }
+  .badge.bad { background: #da3633; color: #fff; }
+  .badge.warn { background: #9e6a03; color: #fff; }
+  .tip { font-size: 12px; color: #6e7681; margin-top: 8px; line-height: 1.6; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>CMS 密钥自检</h1>
+<div class="sub">在手机上验证腾讯云内容安全密钥是否可用</div>
+
+<div class="card">
+  <h2>当前状态</h2>
+  <div class="row"><span class="k">运行环境</span><span class="v" id="env">检测中…</span></div>
+  <div class="row"><span class="k">密钥来源</span><span class="v" id="src">—</span></div>
+  <div class="row"><span class="k">SecretId</span><span class="v" id="sid">—</span></div>
+  <div class="row"><span class="k">SecretKey</span><span class="v" id="skey">—</span></div>
+</div>
+
+<div class="card" id="inputCard">
+  <h2>手动输入密钥</h2>
+  <input id="inSid" placeholder="SecretId（AKID 开头，36位）" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <input id="inSkey" placeholder="SecretKey（32位）" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="sec" onclick="saveLocal()">保存到本机（仅本地）</button>
+  <div class="tip">密钥只存在你手机浏览器本地，不会上传到任何服务器。测试时直接从手机请求腾讯云。</div>
+</div>
+
+<div class="card">
+  <h2>测试</h2>
+  <button id="btnRun" onclick="runAll()">开始测试</button>
+  <button class="sec" onclick="clearLog()">清空日志</button>
+</div>
+
+<div class="card">
+  <h2>结果</h2>
+  <div class="log" id="log"><span class="l-dim">等待测试…</span></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let SID = '', SKEY = '';
+
+function log(msg, cls) {
+  const el = $('log');
+  if (el.querySelector('.l-dim') && el.children.length === 1) el.innerHTML = '';
+  const line = document.createElement('div');
+  if (cls) line.className = 'l-' + cls;
+  line.textContent = msg;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+function clearLog() { $('log').innerHTML = '<span class="l-dim">已清空</span>'; }
+
+function mask(s) {
+  if (!s) return '—';
+  if (s.length <= 8) return '****';
+  return s.slice(0, 6) + '****' + s.slice(-4);
+}
+
+// ===== 本地存储 =====
+function saveLocal() {
+  const sid = $('inSid').value.trim();
+  const skey = $('inSkey').value.trim();
+  if (!sid || !skey) return alert('请填写完整');
+  localStorage.setItem('cms_sid', sid);
+  localStorage.setItem('cms_skey', skey);
+  SID = sid; SKEY = skey;
+  render();
+  alert('已保存到本机');
+}
+
+function loadLocal() {
+  SID = localStorage.getItem('cms_sid') || '';
+  SKEY = localStorage.getItem('cms_skey') || '';
+}
+
+function render() {
+  $('sid').textContent = SID ? mask(SID) + ' (' + SID.length + '位)' : '未配置';
+  $('sid').className = 'v ' + (SID ? 'ok' : 'bad');
+  $('skey').textContent = SKEY ? mask(SKEY) + ' (' + SKEY.length + '位)' : '未配置';
+  $('skey').className = 'v ' + (SKEY ? 'ok' : 'bad');
+  $('src').textContent = SID ? '本机存储' : '无';
+}
+
+// ===== 环境检测 =====
+async function detectEnv() {
+  // 如果页面从云函数域名加载，可以尝试走后端
+  const isCloud = location.hostname.includes('tcloudbase');
+  $('env').textContent = isCloud ? '云托管页面' : '本地/静态页';
+  $('env').className = 'v ' + (isCloud ? 'ok' : 'warn');
+}
+
+// ===== TC3 签名（浏览器版，用 WebCrypto）=====
+async function sha256Hex(str) {
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function hmac(key, str) {
+  const k = typeof key === 'string' ? new TextEncoder().encode(key) : key;
+  const ck = await crypto.subtle.importKey('raw', k, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', ck, new TextEncoder().encode(str));
+  return new Uint8Array(sig);
+}
+
+async function cmsTextModeration(text) {
+  const host = 'cms.tencentcloudapi.com';
+  const service = 'cms';
+  const version = '2019-03-21';
+  const region = 'ap-guangzhou';
+
+  const payload = JSON.stringify({
+    Content: btoa(unescape(encodeURIComponent(String(text).slice(0, 5000)))),
+    BizType: '',
+    DataId: String(Date.now())
+  });
+
+  const ts = Math.floor(Date.now() / 1000);
+  const date = new Date(ts * 1000).toISOString().split('T')[0];
+
+  const canonicalHeaders = 'content-type:application/json; charset=utf-8\nhost:' + host + '\n';
+  const signedHeaders = 'content-type;host';
+  const canonicalRequest = 'POST\n/\n\n' + canonicalHeaders + '\n' + signedHeaders + '\n' + await sha256Hex(payload);
+
+  const scope = date + '/' + service + '/tc3_request';
+  const stringToSign = 'TC3-HMAC-SHA256\n' + ts + '\n' + scope + '\n' + await sha256Hex(canonicalRequest);
+
+  const kDate = await hmac('TC3' + SKEY, date);
+  const kService = await hmac(kDate, service);
+  const kSigning = await hmac(kService, 'tc3_request');
+  const sigBuf = await hmac(kSigning, stringToSign);
+  const signature = [...sigBuf].map(b => b.toString(16).padStart(2, '0')).join('');
+
+  const auth = 'TC3-HMAC-SHA256 Credential=' + SID + '/' + scope +
+               ', SignedHeaders=' + signedHeaders + ', Signature=' + signature;
+
+  const res = await fetch('https://' + host + '/', {
+    method: 'POST',
+    headers: {
+      'Authorization': auth,
+      'Content-Type': 'application/json; charset=utf-8',
+      'X-TC-Action': 'TextModeration',
+      'X-TC-Version': version,
+      'X-TC-Timestamp': String(ts),
+      'X-TC-Region': region
+    },
+    body: payload
+  });
+
+  const data = await res.json();
+  if (data.Response && data.Response.Error) {
+    throw new Error(data.Response.Error.Code + ': ' + data.Response.Error.Message);
+  }
+  return data.Response;
+}
+
+// ===== 测试流程 =====
+async function runAll() {
+  if (!SID || !SKEY) {
+    log('❌ 请先填写密钥', 'bad');
+    $('inputCard').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  $('btnRun').disabled = true;
+  $('btnRun').textContent = '测试中…';
+  clearLog();
+
+  log('开始测试…', 'info');
+  log('SecretId: ' + mask(SID) + ' (' + SID.length + '位)', 'dim');
+  log('SecretKey: ' + mask(SKEY) + ' (' + SKEY.length + '位)', 'dim');
+  log('', 'dim');
+
+  // 格式预检
+  let preOk = true;
+  if (!SID.startsWith('AKID')) { log('⚠️ SecretId 通常以 AKID 开头，请确认', 'warn'); preOk = false; }
+  if (SID.length !== 36) { log('⚠️ SecretId 通常 36 位，当前 ' + SID.length + ' 位', 'warn'); preOk = false; }
+  if (SKEY.length !== 32) { log('⚠️ SecretKey 通常 32 位，当前 ' + SKEY.length + ' 位', 'warn'); preOk = false; }
+  if (preOk) log('✅ 格式检查通过', 'ok');
+  log('', 'dim');
+
+  const cases = [
+    ['今天天气真好，出去走走', '正常内容'],
+    ['这个设计挺好看的，学习了', '正常内容'],
+    ['出售冰毒联系我', '明显违规']
+  ];
+
+  let ok = 0, err = 0;
+
+  for (let i = 0; i < cases.length; i++) {
+    const [text, desc] = cases[i];
+    log('[' + (i + 1) + '/' + cases.length + '] ' + desc + '：' + text, 'info');
+    try {
+      const r = await cmsTextModeration(text);
+      log('    Suggestion: ' + (r.Suggestion || '空') + '  Label: ' + (r.Label || '空'), 'ok');
+      if (r.Keywords && r.Keywords.length) log('    命中词: ' + r.Keywords.join(', '), 'dim');
+      ok++;
+    } catch (e) {
+      err++;
+      log('    ❌ ' + e.message, 'bad');
+      if (/AuthFailure|Signature|InvalidCredential|SecretIdNotFound/i.test(e.message)) {
+        log('    → 密钥错误或权限不足', 'bad');
+      }
+      if (/CORS|Failed to fetch|NetworkError/i.test(e.message)) {
+        log('    → 可能是跨域限制，需要加安全域名', 'warn');
+      }
+    }
+    log('', 'dim');
+  }
+
+  log('─────────────────', 'dim');
+  if (err === 0) {
+    log('✅ 全部通过（' + ok + '/' + cases.length + '）', 'ok');
+    log('密钥可用，可以放心部署了', 'ok');
+  } else if (ok > 0) {
+    log('⚠️ ' + ok + ' 成功 / ' + err + ' 失败', 'warn');
+    log('部分成功说明密钥有效，失败可能是内容判定差异', 'warn');
+  } else {
+    log('❌ 全部失败', 'bad');
+    log('', 'dim');
+    log('排查顺序：', 'info');
+    log('1. 密钥是否复制完整（注意首尾空格）', 'dim');
+    log('2. 子账号是否授权 QcloudCMSFullAccess', 'dim');
+    log('3. 内容安全服务是否已开通', 'dim');
+    log('4. 手机时间是否准确（签名依赖时间戳）', 'dim');
+    log('', 'dim');
+    log('如果是跨域问题，需要把本页域名加到安全域名白名单', 'warn');
+  }
+
+  $('btnRun').disabled = false;
+  $('btnRun').textContent = '重新测试';
+}
+
+// ===== 初始化 =====
+detectEnv();
+loadLocal();
+render();
+</script>
+</body>
+</html>

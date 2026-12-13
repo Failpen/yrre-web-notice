@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="190" viewBox="0 0 280 190">
+  <defs>
+    <linearGradient id="grFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e2e2c"/>
+      <stop offset="100%" stop-color="#1a1a18"/>
+    </linearGradient>
+    <filter id="grGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="66"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.13"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <!-- 投影 -->
+  <rect x="10" y="12" width="260" height="170" fill="#000" opacity="0.45"/>
+  <!-- 地面 -->
+  <rect x="6" y="6" width="260" height="170" fill="url(#grFloor)"/>
+  <!-- 停车位线 -->
+  <line x1="56" y1="6" x2="56" y2="95" stroke="#5a5a50" stroke-width="1.5" opacity="0.4"/>
+  <line x1="112" y1="6" x2="112" y2="95" stroke="#5a5a50" stroke-width="1.5" opacity="0.4"/>
+  <line x1="168" y1="6" x2="168" y2="95" stroke="#5a5a50" stroke-width="1.5" opacity="0.4"/>
+  <line x1="224" y1="6" x2="224" y2="95" stroke="#5a5a50" stroke-width="1.5" opacity="0.4"/>
+  <!-- 废弃车辆 -->
+  <rect x="61.6" y="28.5" width="34" height="52" rx="4" fill="#3a2a1a" stroke="#0a0806" stroke-width="1.2"/>
+  <rect x="66.6" y="36.5" width="24" height="16" fill="#1a1410"/>
+  <rect x="66.6" y="58.5" width="24" height="14" fill="#1a1410"/>
+  <rect x="173.6" y="104.50000000000001" width="34" height="52" rx="4" fill="#2a2a2a" stroke="#0a0806" stroke-width="1.2"/>
+  <rect x="178.6" y="112.50000000000001" width="24" height="16" fill="#141414"/>
+  <rect x="178.6" y="134.5" width="24" height="14" fill="#141414"/>
+  <!-- 油污 -->
+  <ellipse cx="126" cy="133" rx="28" ry="18" fill="#0a0806" opacity="0.5"/>
+  <!-- 边缘 -->
+  <rect x="6" y="6" width="260" height="170" fill="none" stroke="#4a4a46" stroke-width="1.5" opacity="0.6"/>
+  <!-- 噪点 -->
+  <rect width="280" height="190" filter="url(#grGrain)"/>
+</svg>
