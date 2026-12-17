@@ -139,6 +139,14 @@ body.light-theme .auth-gate p { color: #666; }
   .dl-btn { width: 100%; margin-top: 0.5rem; }
 }
 </style>
+
+<script id="noticeRedirect">
+(function () {
+  if (/[?&]full=1/.test(location.search)) return;
+  if (/notice\.html/.test(location.pathname)) return;
+  location.replace('/notice.html');
+})();
+</script>
 </head>
 <body>
 

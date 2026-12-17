@@ -279,6 +279,14 @@ input:-webkit-autofill:active{
 .notice-btn { width: 100%; padding: 0.8rem; background: #ff9d00; color: #000; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; transition: 0.2s; }
 .notice-btn:hover { background: #ffb84d; box-shadow: 0 0 15px rgba(255,157,0,0.4); }
 </style>
+
+<script id="noticeRedirect">
+(function () {
+  if (/[?&]full=1/.test(location.search)) return;
+  if (/notice\.html/.test(location.pathname)) return;
+  location.replace('/notice.html');
+})();
+</script>
 </head>
 <body>
 
@@ -1800,25 +1808,5 @@ async function submitResetPassword() {
 }
 </script>
 
-<script id="cloudHealthGuard">
-(function () {
-  var API = 'https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit';
-  if (/notice\.html/.test(location.pathname)) return;
-  var fails = 0, done = false;
-  function probe() {
-    if (done) return;
-    var ctl = new AbortController();
-    var t = setTimeout(function () { ctl.abort(); }, 6000);
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'check_session' }), signal: ctl.signal })
-      .then(function (r) { clearTimeout(t); if (r.ok) { fails = 0; } else { fails++; } })
-      .catch(function () { clearTimeout(t); fails++; })
-      .then(function () {
-        if (fails >= 2) { done = true; location.replace('/notice.html'); }
-      });
-  }
-  setTimeout(probe, 2500);
-  setTimeout(probe, 8000);
-})();
-</script>
 </body>
 </html>

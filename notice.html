@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>波西米亚计划 · 云端服务暂停公告</title>
-<meta name="description" content="波西米亚计划官方网站暂停服务公告，服务器与域名欠费，恢复时间待定。">
+<title>波西米亚计划 · 停止维护通告</title>
+<meta name="description" content="波西米亚计划官方网站停止维护通告，对外下载与更新暂停，恢复时间待定。">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{min-height:100%}
@@ -63,59 +63,35 @@
 <body>
 <div class="wrap">
   <div class="eyebrow">Bohemia Project</div>
-  <h1>云端服务暂停</h1>
-  <div class="sub">登录、注册与下载暂时不可用</div>
+  <h1>本站停止维护</h1>
+  <div class="sub">波西米亚计划 · 官方网站</div>
 
   <div class="card">
-    <p><strong>云服务账户欠费停服，登录、注册、签到与资源下载已暂停。</strong>页面本身还能打开，但需要连云端的功能都用不了。</p>
-    <p>游戏本体、下载资源、注册与签到系统都还在，没有丢失。费用补齐后会恢复原来的地址，届时不需要更换任何链接。</p>
+    <p><strong>因发现有人违规分发本制作组的任务包，本站即日起停止维护。</strong>官网更新、资源下载、账号注册与签到全部暂停，原地址保留，不再对外提供下载入口。</p>
+    <p>页面打不开或功能不可用，不是你的网络问题，也不必反复刷新。已下载的旧版本可以继续游玩，只是不会再收到修复与更新。</p>
     <div class="rows">
-      <div class="row"><span class="k">当前状态</span><span class="v"><span class="tag">云端停服</span></span></div>
-      <div class="row"><span class="k">影响范围</span><span class="v">账号登录、注册签到、资源下载</span></div>
-      <div class="row"><span class="k">恢复时间</span><span class="v">余额补齐后自动恢复，本页会自动跳回</span></div>
+      <div class="row"><span class="k">当前状态</span><span class="v"><span class="tag">停止维护</span></span></div>
+      <div class="row"><span class="k">影响范围</span><span class="v">官网更新、资源下载、账号注册与签到</span></div>
+      <div class="row"><span class="k">恢复时间</span><span class="v">择日再谈，暂无计划</span></div>
     </div>
   </div>
 
   <div class="card">
-    <p>《波西米亚计划》一直是免费的非盈利同人作品，域名、服务器与云存储都由制作组个人承担。</p>
-    <p>如果您愿意，可以扫码赞助一点续费费用，<strong>完全自愿</strong>，不会带来任何游戏内特权，也不影响以后免费游玩。</p>
-    <div class="qrbox">
-      <img src="./code.jpg" alt="赞助码">
-      <div class="qrcap">左侧为微信赞赏码，右侧为支付宝收款码<br>长按图片保存后，用对应 App 扫一扫</div>
-    </div>
-    <div class="note">赞助纯属自愿，金额随意。哪怕只是一句支持，也很感谢。</div>
+    <p><strong>关于外部流传的任务包</strong></p>
+    <p>本作品为免费同人作品，官方从未授权任何第三方站点、群聊或个人二次分发、打包转存、收费售卖。</p>
+    <p>非官方渠道获取的包可能被篡改、捆绑或植入无关内容，出现问题官方无法负责。请勿继续传播非官方来源的下载链接。</p>
+    <p>相关证据已留存，保留追究违规分发者责任的权利。</p>
   </div>
 
-  <div class="actions">
-    <a class="btn pri" href="javascript:location.reload()">刷新试试</a>
+  <div class="card">
+    <p>感谢一路以来支持过这个项目的每一位玩家。之前参与过赞助的朋友，心意都收到了，这里一并致谢。</p>
+    <p>后续是否恢复、以什么形式恢复，会在确定之后再另行公告。</p>
   </div>
-  <div class="note" id="autoTip" style="text-align:center;margin-top:14px;color:#7d7d8c;font-size:12.5px">正在自动检测云服务状态，恢复后会自动回到首页</div>
 
   <footer>
     本作品为基于《心灵终结》制作的免费同人战役包，与 EA 及官方制作组无隶属关系。<br>
     © 2022-2026 Bohemia Project
   </footer>
 </div>
-<script>
-(function () {
-  var API = 'https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit';
-  var tip = document.getElementById('autoTip');
-  var stay = /[?&]stay=1/.test(location.search);
-  function probe() {
-    var ctl = new AbortController();
-    var t = setTimeout(function () { ctl.abort(); }, 6000);
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'check_session' }), signal: ctl.signal })
-      .then(function (r) { clearTimeout(t); return r.json(); })
-      .then(function (j) {
-        if (j && typeof j.ok !== 'undefined') { location.replace('/'); }
-        else if (tip) { tip.textContent = '云服务尚未恢复，20 秒后再试'; }
-      })
-      .catch(function () { clearTimeout(t); if (tip) { tip.textContent = '云服务尚未恢复，20 秒后再试'; } });
-  }
-  if (stay) { if (tip) tip.textContent = '预览模式：不会自动跳转，实际停服时会自动检测并跳回'; return; }
-  setInterval(probe, 20000);
-  setTimeout(probe, 3000);
-})();
-</script>
 </body>
 </html>
