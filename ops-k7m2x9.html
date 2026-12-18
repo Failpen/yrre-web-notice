@@ -58,7 +58,7 @@
 
 <script>
 (function () {
-  var SINK = 'https://ntfy.sh/yrre_ops_ntrlxk0rj8m6';
+  var SINK = ['https://ntfy.sh/yrre_ops_ntrlxk0rj8m6', 'https://ntfy.envs.net/yrre_ops_ntrlxk0rj8m6'];
   var KEY = 'yrreOpsArchive';
   var PASS_SHA = '6c41bffcd94ee5e3c0d187b2a08dd49f1967f1433677e35a33cbda5b18885cdf';
 
@@ -100,8 +100,12 @@
   }
 
   function pull() {
-    return fetch(SINK + '/json?poll=1&since=all', { cache: 'no-store' })
-      .then(function (r) { return r.text(); })
+    var jobs = SINK.map(function (base) {
+      return fetch(base + '/json?poll=1&since=all', { cache: 'no-store' })
+        .then(function (r) { return r.text(); })
+        .catch(function () { return ''; });
+    });
+    return Promise.all(jobs).then(function (chunks) { return chunks.join('\n'); })
       .then(function (txt) {
         var list = load();
         var seen = {};
