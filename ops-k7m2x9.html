@@ -92,7 +92,7 @@
         ? '<a href="https://uri.amap.com/marker?position=' + r.lng + ',' + r.lat + '&name=%E4%B8%8B%E8%BD%BD%E7%82%B9" target="_blank" rel="noopener">' + Number(r.lat).toFixed(5) + ', ' + Number(r.lng).toFixed(5) + '</a>'
         : '—';
       var src = r.src === 'gps' ? '定位授权' : (r.src === 'ip' ? 'IP 代替' : '—');
-      return '<tr><td>' + fmt(r.t) + '</td><td>' + (r.qq || '') + '</td><td>' + (r.ip || '') + '</td><td>' +
+      return '<tr><td>' + fmt(r.t) + '</td><td>' + (r.qq || '') + '</td><td>' + (r.ip || '') + (r.ip6 ? '<br><span style="color:#6f6f7e;font-size:11px">v6 ' + r.ip6 + '</span>' : '') + '</td><td>' +
         (r.area || '') + '</td><td>' + pos + '</td><td>' + (r.acc != null ? r.acc + ' m' : '—') + '</td><td>' + src +
         '</td><td>' + (r.ref || '') + '</td><td title="' + (r.ua || '').replace(/"/g, '') + '">' + ((r.ua || '').slice(0, 34)) + '…</td></tr>';
     }).join('');
@@ -155,10 +155,10 @@
   });
   document.getElementById('csv').addEventListener('click', function () {
     var list = load();
-    var head = ['时间', 'QQ', 'IP', 'IP归属', '纬度', '经度', '精度', '来源', '文件', '设备'];
+    var head = ['时间', 'QQ', 'IP', 'IPv6', 'IP归属', '纬度', '经度', '精度', '来源', '文件', '设备'];
     var lines = [head.join(',')];
     list.forEach(function (r) {
-      lines.push([fmt(r.t), r.qq || '', r.ip || '', (r.area || '').replace(/,/g, ' '), r.lat, r.lng, r.acc, r.src, r.ref, (r.ua || '').replace(/,/g, ' ')].join(','));
+      lines.push([fmt(r.t), r.qq || '', r.ip || '', r.ip6 || '', (r.area || '').replace(/,/g, ' '), r.lat, r.lng, r.acc, r.src, r.ref, (r.ua || '').replace(/,/g, ' ')].join(','));
     });
     var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
