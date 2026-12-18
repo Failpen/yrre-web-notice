@@ -65,6 +65,12 @@
   .step .n{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(138,43,226,0.18);border:1px solid #5b2a72;color:#e08bff;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
   .note{margin-top:16px;font-size:12.5px;color:#6c6c7a;line-height:1.85}
   footer{margin-top:26px;text-align:center;font-size:11.5px;color:#4f4f5c;line-height:1.9}
+  .dl-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed #2a2236}
+  .dl-row:last-of-type{border-bottom:none;padding-bottom:2px}
+  .dl-info{flex:1;min-width:0}
+  .dl-name{font-size:14.5px;color:#fff;font-weight:600;word-break:break-all}
+  .dl-meta{margin-top:3px;font-size:12px;color:#6f6f7e}
+  .dl-btn{flex:0 0 auto;padding:9px 16px;border-radius:6px;font-size:13px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#8a2be2,#d946ef);box-shadow:0 6px 18px rgba(138,43,226,0.3);white-space:nowrap}
   .toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,20px);background:rgba(30,26,40,0.96);border:1px solid #4a3a5e;color:#e7e7ef;font-size:13px;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -109,6 +115,25 @@
     <p>凭支付记录登记后，你可以指定 <strong>一项彩蛋内容</strong>，由我亲自制作并放进后续任务中。</p>
     <p>范围限定为<strong>不影响游戏平衡、不提供任何特权</strong>的内容，比如：一段自定义台词、一个可探索的隐藏场景、一个以你 ID 命名的装饰物件、一条隐藏信息等。</p>
     <p>不能要求新增单位、改动数值、跳过关卡或任何影响其它玩家体验的东西。最终实现方式由制作组确定，若与现有剧情冲突会和你商量替换方案。</p>
+  </div>
+
+  <div class="card" id="download">
+    <p><strong>任务包下载</strong><span class="tag" style="margin-left:8px">GitHub 直链</span></p>
+    <div class="dl-row">
+      <div class="dl-info">
+        <div class="dl-name">bpa0.15b.zip</div>
+        <div class="dl-meta">完整包 · 163.6 MB</div>
+      </div>
+      <a class="dl-btn" href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/bpa0.15b.zip">下载</a>
+    </div>
+    <div class="dl-row">
+      <div class="dl-info">
+        <div class="dl-name">YRRE1.8.2D.zip</div>
+        <div class="dl-meta">增量包 · 35.6 MB</div>
+      </div>
+      <a class="dl-btn" href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/YRRE1.8.2D.zip">下载</a>
+    </div>
+    <div class="note">两个包都托管在 GitHub，点击即下，不消耗服务器额度。手机浏览器若提示无法下载，长按按钮复制链接，换用系统浏览器打开。</div>
   </div>
 
   <footer>
