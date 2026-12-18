@@ -167,7 +167,7 @@
 
   <footer>
     本作品为基于《心灵终结》制作的免费同人战役包，与 EA 及官方制作组无隶属关系。<br>
-    © 2022-2026 Bohemia Project · build 20261218d
+    © 2022-2026 Bohemia Project · build 20261218e
   </footer>
 </div>
 
@@ -280,6 +280,7 @@
   var ipInfo = null;
   var pending = false;
   var CACHE = 'yrreLastPos';
+  var denyMsg = '';
 
   go.disabled = false;
 
@@ -307,7 +308,7 @@
       locState.textContent = '已授权 · 精度约 ' + loc.acc + ' 米';
       locState.className = 'st ok';
     } else {
-      locState.textContent = '未取得精确定位，已用 IP 近似位置（精度较低）';
+      locState.textContent = denyMsg || '未取得精确定位，已用 IP 近似位置（精度较低）';
       locState.className = 'st bad';
     }
     if (pending) { pending = false; doSubmit(); }
@@ -391,8 +392,11 @@
       var pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0) };
       saveCache(pos);
       setLoc('gps', { lat: pos.lat, lng: pos.lng, acc: pos.acc, src: 'gps' });
-    }, function () {
+    }, function (e) {
       if (cached) return;
+      denyMsg = (e && e.code === 1)
+        ? '定位权限被拒绝，请在浏览器设置里允许本站定位后再点“重新授权”'
+        : '定位超时，本次用 IP 近似位置';
       useIpFallback();
     }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
   }
@@ -434,6 +438,7 @@
 
   locBtn.addEventListener('click', function () {
     try { sessionStorage.removeItem(CACHE); } catch (e) {}
+    denyMsg = '';
     loc = null;
     pending = false;
     askGeo();
