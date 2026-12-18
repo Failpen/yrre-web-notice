@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>波西米亚计划 · 停止维护通告</title>
-<meta name="description" content="波西米亚计划官方网站停止维护通告，对外下载与更新暂停，恢复时间待定。">
+<title>波西米亚计划 · 服务器续费赞助</title>
+<meta name="description" content="波西米亚计划官方网站因服务器欠费停服，正在筹集续费费用，目标 198 元，已筹 69.5 元。">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{min-height:100%}
@@ -36,13 +36,16 @@
   .card p{font-size:14.5px;color:#c2c2cf;margin-bottom:12px}
   .card p:last-child{margin-bottom:0}
   .card strong{color:#fff}
-  .rows{margin-top:16px;border-top:1px solid #241d30;padding-top:14px}
-  .row{display:flex;gap:12px;padding:7px 0;font-size:13.5px}
-  .row .k{color:#6f6f80;flex:0 0 72px}
-  .row .v{color:#d2d2de;flex:1}
-  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid #5b2a72;color:#e08bff;background:rgba(217,70,239,0.10);letter-spacing:1px}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid #5b2a72;color:#e08bff;background:rgba(217,70,239,0.12)}
+  .money{display:flex;align-items:flex-end;gap:6px;margin-top:4px}
+  .money .now{font-size:34px;font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.1}
+  .money .goal{font-size:13px;color:#7d7d8c;padding-bottom:6px}
+  .bar{margin-top:16px;height:10px;border-radius:999px;background:#1b1724;border:1px solid #2c2338;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8a2be2,#d946ef);transition:width 1.1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(217,70,239,0.5)}
+  .bar-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:#7d7d8c}
+  .bar-foot b{color:#e08bff;font-weight:600}
   .qrbox{
-    margin-top:22px;
+    margin-top:6px;
     background:#fff;
     border-radius:8px;
     padding:14px;
@@ -50,42 +53,62 @@
   }
   .qrbox img{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:4px}
   .qrcap{margin-top:10px;font-size:12px;color:#5a5a66;line-height:1.7}
-  .note{margin-top:18px;font-size:12.5px;color:#6c6c7a;line-height:1.85;text-align:center}
-  .actions{display:flex;gap:10px;margin-top:20px}
   .btn{
-    flex:1;display:block;text-align:center;padding:12px 0;border-radius:6px;
-    font-size:14px;text-decoration:none;border:1px solid #2f2f3c;color:#a9a9b8;background:transparent;
+    display:block;text-align:center;padding:13px 0;border-radius:6px;
+    font-size:15px;text-decoration:none;border:1px solid #2f2f3c;color:#a9a9b8;background:transparent;cursor:pointer;
+    font-family:inherit;width:100%;
   }
-  .btn.pri{background:linear-gradient(135deg,#8a2be2,#d946ef);border:none;color:#fff;font-weight:600}
+  .btn.pri{background:linear-gradient(135deg,#8a2be2,#d946ef);border:none;color:#fff;font-weight:600;box-shadow:0 8px 26px rgba(138,43,226,0.35)}
+  .btn.qq{margin-top:14px;background:linear-gradient(135deg,#12b7f5,#0a84ff);border:none;color:#fff;font-weight:600}
+  .btn-sub{margin-top:10px;font-size:12px;color:#63636f;text-align:center}
+  .step{display:flex;gap:10px;margin-bottom:10px;font-size:14px;color:#c2c2cf}
+  .step .n{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(138,43,226,0.18);border:1px solid #5b2a72;color:#e08bff;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .note{margin-top:16px;font-size:12.5px;color:#6c6c7a;line-height:1.85}
   footer{margin-top:26px;text-align:center;font-size:11.5px;color:#4f4f5c;line-height:1.9}
+  .toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,20px);background:rgba(30,26,40,0.96);border:1px solid #4a3a5e;color:#e7e7ef;font-size:13px;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="eyebrow">Bohemia Project</div>
-  <h1>本站停止维护</h1>
+  <h1>服务器续费赞助</h1>
   <div class="sub">波西米亚计划 · 官方网站</div>
 
   <div class="card">
-    <p><strong>因发现有人违规分发本制作组的任务包，本站即日起停止维护。</strong>官网更新、资源下载、账号注册与签到全部暂停，原地址保留，不再对外提供下载入口。</p>
-    <p>页面打不开或功能不可用，不是你的网络问题，也不必反复刷新。已下载的旧版本可以继续游玩，只是不会再收到修复与更新。</p>
-    <div class="rows">
-      <div class="row"><span class="k">当前状态</span><span class="v"><span class="tag">停止维护</span></span></div>
-      <div class="row"><span class="k">影响范围</span><span class="v">官网更新、资源下载、账号注册与签到</span></div>
-      <div class="row"><span class="k">恢复时间</span><span class="v">暂无通知</span></div>
+    <p><strong>网站服务器已欠费停服，登录、注册与下载暂时都用不了。</strong>页面本身还能打开，是因为挂在免费托管上；真正要用的是云服务，一年费用 <strong>198 元</strong>。</p>
+
+    <div class="money"><span class="now" id="raised">¥69.5</span><span class="goal" id="goalText">/ 目标 ¥198</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="bar-foot"><span>已筹 <b id="pctText">35.1%</b></span><span>还差 <b id="leftText">¥128.5</b></span></div>
+
+    <p style="margin-top:14px;margin-bottom:0;font-size:12.5px;color:#7d7d8c;">数据手动更新，每收到一笔会尽快调整。当前进度截至 2026-12-18。</p>
+  </div>
+
+  <div class="card">
+    <p><strong>扫码赞助</strong></p>
+    <div class="qrbox">
+      <img src="./code.jpg" alt="微信赞赏码 / 支付宝收款码">
+      <div class="qrcap">左侧微信赞赏码，右侧支付宝收款码<br>长按保存图片，再用对应 App 扫一扫</div>
     </div>
+    <div class="note">金额随意，纯属自愿。凑够 198 元服务器就续上，官网和下载立刻恢复。</div>
   </div>
 
   <div class="card">
-    <p><strong>关于外部流传的任务包</strong></p>
-    <p>本作品为免费同人作品，官方从未授权任何第三方站点、群聊或个人二次分发、打包转存、收费售卖。</p>
-    <p>非官方渠道获取的包可能被篡改、捆绑或植入无关内容，出现问题官方无法负责。请勿继续传播非官方来源的下载链接。</p>
-    <p>相关证据已留存，保留追究违规分发者责任的权利。</p>
+    <p><strong>赞助后请联系我登记</strong></p>
+    <div class="step"><span class="n">1</span><span>扫码付款，保留支付记录截图</span></div>
+    <div class="step"><span class="n">2</span><span>点下面按钮加我 QQ，把记录发我核对</span></div>
+    <div class="step"><span class="n">3</span><span>告诉我你想要的那项彩蛋，我来做进任务里</span></div>
+
+    <button class="btn qq" id="qqBtn" type="button">QQ 联系 2392319508</button>
+    <div class="btn-sub">点不动就手动搜 QQ 号：2392319508</div>
   </div>
 
   <div class="card">
-    <p>感谢一路以来支持过这个项目的每一位玩家。之前参与过赞助的朋友，心意都收到了，这里一并致谢。</p>
-    <p>后续是否恢复、以什么形式恢复，会在确定之后再另行公告。</p>
+    <p><strong>赞助回馈：专属彩蛋</strong></p>
+    <p>凭支付记录登记后，你可以指定 <strong>一项彩蛋内容</strong>，由我亲自制作并放进后续任务中。</p>
+    <p>范围限定为<strong>不影响游戏平衡、不提供任何特权</strong>的内容，比如：一段自定义台词、一个可探索的隐藏场景、一个以你 ID 命名的装饰物件、一条隐藏信息等。</p>
+    <p>不能要求新增单位、改动数值、跳过关卡或任何影响其它玩家体验的东西。最终实现方式由制作组确定，若与现有剧情冲突会和你商量替换方案。</p>
   </div>
 
   <footer>
@@ -93,5 +116,69 @@
     © 2022-2026 Bohemia Project
   </footer>
 </div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var GOAL = 198;
+  var RAISED = 69.5;
+  var QQ = '2392319508';
+
+  function money(n) {
+    return '¥' + (Math.round(n * 10) / 10).toFixed(n % 1 === 0 ? 0 : 1);
+  }
+
+  var raisedEl = document.getElementById('raised');
+  var pctEl = document.getElementById('pctText');
+  var leftEl = document.getElementById('leftText');
+  var fill = document.getElementById('barFill');
+  var goalEl = document.getElementById('goalText');
+
+  var pct = Math.max(0, Math.min(100, RAISED / GOAL * 100));
+  raisedEl.textContent = money(RAISED);
+  goalEl.textContent = '/ 目标 ' + money(GOAL);
+  pctEl.textContent = pct.toFixed(1) + '%';
+  leftEl.textContent = money(Math.max(0, GOAL - RAISED));
+  setTimeout(function () { fill.style.width = pct.toFixed(1) + '%'; }, 120);
+
+  var toast = document.getElementById('toast');
+  var tTimer;
+  function toastMsg(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        toastMsg('已复制 QQ 号 ' + text + '，去 QQ 搜一下就能加我');
+      }).catch(function () { fallback(text); });
+    } else { fallback(text); }
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toastMsg('已复制 QQ 号 ' + text + '，去 QQ 搜一下就能加我'); }
+    catch (e) { toastMsg('请手动搜索 QQ：' + text); }
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('qqBtn').addEventListener('click', function () {
+    var ua = navigator.userAgent || '';
+    var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    copyText(QQ);
+    if (isMobile) {
+      setTimeout(function () { location.href = 'mqqwpa://im/chat?chat_type=wpa&uin=' + QQ + '&version=1&src_type=web'; }, 400);
+    }
+  });
+})();
+</script>
 </body>
 </html>
