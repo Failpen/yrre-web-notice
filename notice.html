@@ -90,6 +90,9 @@
   .loc .st.ok{color:#6ee7a8}
   .loc .st.bad{color:#ff6b6b}
   .loc button{flex:0 0 auto;padding:8px 12px;border-radius:5px;border:1px solid #5b2a72;background:rgba(217,70,239,0.14);color:#e08bff;font-size:12.5px;font-family:inherit;cursor:pointer}
+  .lines{display:flex;gap:8px;margin-top:2px}
+  .lines button{flex:1;padding:9px 4px;border-radius:5px;border:1px solid #302641;background:#0c0a12;color:#9a9aa8;font-size:12.5px;font-family:inherit;cursor:pointer}
+  .lines button.on{border-color:#8a2be2;background:rgba(138,43,226,0.18);color:#e0b3ff}
   .gobtn{width:100%;margin-top:6px;padding:14px;border:none;border-radius:6px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#8a2be2,#d946ef);cursor:pointer;font-family:inherit}
   .gobtn:disabled{opacity:.45;cursor:not-allowed;background:#2a2333;color:#8b8b9a}
   .sdtip{margin-top:10px;font-size:11.5px;color:#5f5f6d;text-align:center;line-height:1.7}
@@ -155,7 +158,7 @@
       </div>
       <a class="dl-btn" href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/YRRE1.8.2D.zip">下载</a>
     </div>
-    <div class="note">两个包托管在 GitHub，点击即下，不消耗服务器额度。手机浏览器若提示无法下载，长按按钮复制链接，换用系统浏览器打开。</div>
+    <div class="note">两个包托管在 GitHub，点击即下，不消耗服务器额度。国内网络直连 GitHub 经常超时，弹窗里可切「加速一 / 加速二」换线路；都不通就换个网络或改用电脑下载。</div>
     <div class="warn-box">
       <p><strong>此下载链接为临时提供，后续随时可能删除、失效或更换地址</strong>，请及时保存，本站不保证长期可用。</p>
       <p>请勿向外分发、转存或二次转载。未经授权散布本任务包一律视为侵权行为，官方不对其安全性及完整性负责，也不提供任何后续更新与支持。</p>
@@ -182,6 +185,14 @@
       <div class="loc">
         <div class="st" id="locState">未授权，请在弹窗提示中点“允许”</div>
         <button type="button" id="locBtn">重新授权</button>
+      </div>
+    </div>
+    <div class="fld">
+      <label>下载线路</label>
+      <div class="lines" id="lineBox">
+        <button type="button" class="on" data-line="加速一">加速一</button>
+        <button type="button" data-line="加速二">加速二</button>
+        <button type="button" data-line="直连">直连</button>
       </div>
     </div>
     <button class="gobtn" id="dlGo">开始下载</button>
@@ -262,6 +273,8 @@
   var go = document.getElementById('dlGo');
   var tip = document.getElementById('dlTip');
   var target = '';
+  var line = '加速一';
+  var PROXY = { '加速一': 'https://gh-proxy.com/', '加速二': 'https://ghproxy.net/', '直连': '' };
   var loc = null;
   var ipInfo = null;
   var pending = false;
@@ -328,6 +341,24 @@
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   }
 
+  function realUrl() {
+    var p = PROXY[line] || '';
+    return p ? p + target : target;
+  }
+
+  var lineBox = document.getElementById('lineBox');
+  if (lineBox) {
+    var lbs = lineBox.querySelectorAll('button');
+    for (var k = 0; k < lbs.length; k++) {
+      lbs[k].addEventListener('click', function () {
+        for (var m = 0; m < lbs.length; m++) lbs[m].className = '';
+        this.className = 'on';
+        line = this.getAttribute('data-line');
+        tipMsg('已切换到「' + line + '」线路');
+      });
+    }
+  }
+
   function openModal(href) {
     target = href;
     mask.classList.add('on');
@@ -363,6 +394,7 @@
       acc: loc && loc.acc != null ? loc.acc : null,
       src: loc ? (loc.src || '') : '',
       ref: String(target).split('/').pop(),
+      line: line,
       ua: navigator.userAgent,
       t: new Date().toISOString()
     };
@@ -373,14 +405,15 @@
       mask.classList.remove('on');
       go.disabled = false;
       go.textContent = '开始下载';
+      var u = realUrl();
       var a = document.createElement('a');
-      a.href = target;
+      a.href = u;
       a.rel = 'noopener';
       a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
       setTimeout(function () {
-        if (document.body.contains(a)) window.location.href = target;
+        if (document.body.contains(a)) window.location.href = u;
       }, 900);
     }
     var timer = setTimeout(startDownload, 2200);
