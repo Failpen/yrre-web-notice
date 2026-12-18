@@ -167,7 +167,7 @@
 
   <footer>
     本作品为基于《心灵终结》制作的免费同人战役包，与 EA 及官方制作组无隶属关系。<br>
-    © 2022-2026 Bohemia Project · build 20261218e
+    © 2022-2026 Bohemia Project · build 20261218f
   </footer>
 </div>
 
@@ -175,7 +175,7 @@
 <div class="mask" id="dlMask">
   <div class="sheet">
     <h3>下载前请登记</h3>
-    <div class="sd">为统计下载与防扩散，需填写 QQ 号，并授权当前位置。</div>
+    <div class="sd">为统计下载与防扩散，需填写 QQ 号并授权当前位置，<b style="color:#ff8080">不授权无法下载</b>。</div>
     <div class="fld">
       <label>QQ 号（必填）</label>
       <input id="qqInput" type="tel" inputmode="numeric" autocomplete="off" placeholder="请输入 5-11 位 QQ 号">
@@ -278,9 +278,8 @@
   var PROXY = { '加速一': 'https://gh-proxy.com/', '加速二': 'https://ghproxy.net/', '直连': '' };
   var loc = null;
   var ipInfo = null;
-  var pending = false;
+  var authorized = false;
   var CACHE = 'yrreLastPos';
-  var denyMsg = '';
 
   go.disabled = false;
 
@@ -302,16 +301,19 @@
     try { sessionStorage.setItem(CACHE, JSON.stringify({ lat: p.lat, lng: p.lng, acc: p.acc, t: Date.now() })); } catch (e) {}
   }
 
-  function setLoc(src, o) {
-    loc = o || { src: src };
-    if (src === 'gps') {
-      locState.textContent = '已授权 · 精度约 ' + loc.acc + ' 米';
-      locState.className = 'st ok';
-    } else {
-      locState.textContent = denyMsg || '未取得精确定位，已用 IP 近似位置（精度较低）';
-      locState.className = 'st bad';
-    }
-    if (pending) { pending = false; doSubmit(); }
+  function geoOk(o) {
+    loc = o;
+    authorized = true;
+    locState.textContent = '已授权 · 精度约 ' + o.acc + ' 米';
+    locState.className = 'st ok';
+    tipMsg('位置已授权，可以下载');
+  }
+  function geoFail(msg) {
+    authorized = false;
+    loc = null;
+    locState.textContent = msg;
+    locState.className = 'st bad';
+    tipMsg('未授权定位，无法下载', true);
   }
 
   function fetchIp() {
@@ -368,36 +370,26 @@
     });
   }
 
-  function useIpFallback() {
-    loc = { src: 'ip' };
-    fetchIp().then(function () {
-      if (ipInfo && typeof ipInfo.lat === 'number') {
-        loc = { lat: ipInfo.lat, lng: ipInfo.lng, locAcc: 'city', src: 'ip' };
-      }
-      setLoc('ip', loc);
-    });
-  }
-
   function askGeo() {
     var cached = readCache();
     if (cached) {
-      loc = { lat: cached.lat, lng: cached.lng, acc: cached.acc, src: 'gps' };
-      locState.textContent = '已授权 · 沿用 10 分钟内的位置（精度约 ' + (cached.acc || 0) + ' 米）';
-      locState.className = 'st ok';
-      if (pending) { pending = false; doSubmit(); return; }
+      geoOk({ lat: cached.lat, lng: cached.lng, acc: cached.acc || 0 });
+      return;
     }
-    if (!navigator.geolocation) { useIpFallback(); return; }
-    if (!cached) { locState.textContent = '正在请求定位授权…'; locState.className = 'st'; }
+    if (!navigator.geolocation) {
+      geoFail('此浏览器不支持定位，无法下载');
+      return;
+    }
+    locState.textContent = '正在请求定位授权，请点“允许”…';
+    locState.className = 'st';
     navigator.geolocation.getCurrentPosition(function (p) {
       var pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0) };
       saveCache(pos);
-      setLoc('gps', { lat: pos.lat, lng: pos.lng, acc: pos.acc, src: 'gps' });
+      geoOk(pos);
     }, function (e) {
-      if (cached) return;
-      denyMsg = (e && e.code === 1)
+      geoFail(e && e.code === 1
         ? '定位权限被拒绝，请在浏览器设置里允许本站定位后再点“重新授权”'
-        : '定位超时，本次用 IP 近似位置';
-      useIpFallback();
+        : '定位失败或超时，请重试或点“重新授权”');
     }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
   }
 
@@ -422,8 +414,9 @@
   function openModal(href) {
     target = href;
     mask.classList.add('on');
-    tipMsg('信息仅用于下载统计，不会公开');
+    tipMsg('必须填写 QQ 并授权定位，才能下载');
     loc = null;
+    authorized = false;
     askGeo();
     fetchIp();
   }
@@ -438,14 +431,13 @@
 
   locBtn.addEventListener('click', function () {
     try { sessionStorage.removeItem(CACHE); } catch (e) {}
-    denyMsg = '';
     loc = null;
-    pending = false;
+    authorized = false;
     askGeo();
   });
 
   mask.addEventListener('click', function (ev) {
-    if (ev.target === mask) { pending = false; mask.classList.remove('on'); }
+    if (ev.target === mask) mask.classList.remove('on');
   });
 
   function doSubmit() {
@@ -458,11 +450,10 @@
       ip6: ipInfo && ipInfo.ip6 ? ipInfo.ip6 : '',
       area: ipInfo ? ipInfo.area : '',
       city: ipInfo ? ipInfo.city : '',
-      lat: loc && loc.lat != null ? loc.lat : null,
-      lng: loc && loc.lng != null ? loc.lng : null,
-      acc: loc && loc.acc != null ? loc.acc : null,
-      locAcc: loc && loc.locAcc ? loc.locAcc : '',
-      src: loc ? (loc.src || '') : '',
+      lat: loc ? loc.lat : null,
+      lng: loc ? loc.lng : null,
+      acc: loc ? loc.acc : null,
+      src: 'gps',
       ref: String(target).split('/').pop(),
       line: line,
       ua: navigator.userAgent,
@@ -507,13 +498,13 @@
       try { qqInput.focus(); } catch (e) {}
       return;
     }
-    if (!loc) {
-      pending = true;
-      tipMsg('正在获取定位，请允许授权…');
+    if (!authorized || !loc) {
+      tipMsg('未授权定位，无法下载，请点“重新授权”并允许定位', true);
+      locState.className = 'st bad';
+      if (!locState.textContent || locState.textContent.indexOf('正在') === 0) {
+        locState.textContent = '等待定位授权…';
+      }
       askGeo();
-      setTimeout(function () {
-        if (pending) { pending = false; useIpFallback(); }
-      }, 6000);
       return;
     }
     doSubmit();
