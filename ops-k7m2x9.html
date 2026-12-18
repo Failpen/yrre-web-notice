@@ -99,9 +99,10 @@
       var pos = (r.lat != null && r.lng != null)
         ? '<a href="https://uri.amap.com/marker?position=' + r.lng + ',' + r.lat + '&name=%E4%B8%8B%E8%BD%BD%E7%82%B9" target="_blank" rel="noopener">' + Number(r.lat).toFixed(5) + ', ' + Number(r.lng).toFixed(5) + '</a>'
         : '—';
-      var src = r.src === 'gps' ? '定位授权' : (r.src === 'ip' ? 'IP 代替' : '—');
+      var src = r.src === 'gps' ? '定位授权' : (r.src === 'ip' ? 'IP 近似' : '—');
+      var acc = r.acc != null ? r.acc + ' m' : (r.locAcc === 'city' ? '城市级' : '—');
       return '<tr><td>' + fmt(r.t) + '</td><td>' + (r.qq || '') + '</td><td>' + (r.ip || '') + (r.ip6 ? '<br><span style="color:#6f6f7e;font-size:11px">v6 ' + r.ip6 + '</span>' : '') + '</td><td>' +
-        (r.area || '') + '</td><td>' + pos + '</td><td>' + (r.acc != null ? r.acc + ' m' : '—') + '</td><td>' + src +
+        (r.area || '') + '</td><td>' + pos + '</td><td>' + acc + '</td><td>' + src +
         '</td><td>' + (r.ref || '') + '</td><td title="' + (r.ua || '').replace(/"/g, '') + '">' + ((r.ua || '').slice(0, 34)) + '…</td>' +
         '<td class="act"><button class="clr" data-clr="' + r.id + '">清IP</button><button class="del" data-del="' + r.id + '">删除</button></td></tr>';
     }).join('');

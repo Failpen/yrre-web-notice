@@ -279,6 +279,7 @@
   var loc = null;
   var ipInfo = null;
   var pending = false;
+  var CACHE = 'yrreLastPos';
 
   go.disabled = false;
 
@@ -287,6 +288,29 @@
   function tipMsg(t, bad) {
     tip.textContent = t;
     tip.style.color = bad ? '#ff6b6b' : '#5f5f6d';
+  }
+
+  function readCache() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem(CACHE) || 'null');
+      if (c && c.lat != null && Date.now() - c.t < 600000) return c;
+    } catch (e) {}
+    return null;
+  }
+  function saveCache(p) {
+    try { sessionStorage.setItem(CACHE, JSON.stringify({ lat: p.lat, lng: p.lng, acc: p.acc, t: Date.now() })); } catch (e) {}
+  }
+
+  function setLoc(src, o) {
+    loc = o || { src: src };
+    if (src === 'gps') {
+      locState.textContent = '已授权 · 精度约 ' + loc.acc + ' 米';
+      locState.className = 'st ok';
+    } else {
+      locState.textContent = '未取得精确定位，已用 IP 近似位置（精度较低）';
+      locState.className = 'st bad';
+    }
+    if (pending) { pending = false; doSubmit(); }
   }
 
   function fetchIp() {
@@ -314,47 +338,63 @@
       return fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(pick).catch(function () { return null; });
     }
     var tasks = [
-      j('https://api.ipify.org?format=json', function (d) { return d && d.ip ? { ip: d.ip, area: '' } : null; }),
+      j('https://api.ipify.org?format=json', function (d) { return d && d.ip ? { ip: d.ip } : null; }),
       j('https://ipwho.is/', function (d) {
-        return d && d.success && d.ip ? { ip: d.ip, area: [d.country, d.region, d.city].filter(Boolean).join(' ') } : null;
+        if (!d || !d.success || !d.ip) return null;
+        return {
+          ip: d.ip,
+          area: [d.country, d.region, d.city].filter(Boolean).join(' '),
+          city: d.city || '',
+          lat: typeof d.latitude === 'number' ? d.latitude : null,
+          lng: typeof d.longitude === 'number' ? d.longitude : null
+        };
       }),
       viaJsonp()
     ];
     return Promise.all(tasks).then(function (list) {
-      var v4 = '', v6 = '', area = '';
+      var v4 = '', v6 = '', area = '', city = '', lat = null, lng = null;
       for (var i = 0; i < list.length; i++) {
         var v = list[i];
-        if (!v || !v.ip) continue;
-        if (v.ip.indexOf(':') >= 0) { if (!v6) v6 = v.ip; }
-        else { if (!v4) v4 = v.ip; }
+        if (!v) continue;
+        if (v.ip && v.ip.indexOf(':') >= 0) { if (!v6) v6 = v.ip; }
+        else if (v.ip) { if (!v4) v4 = v.ip; }
         if (!area && v.area) area = v.area;
+        if (!city && v.city) city = v.city;
+        if (lat == null && typeof v.lat === 'number') { lat = v.lat; lng = v.lng; }
       }
-      ipInfo = { ip: v4 || v6, ip6: v4 ? v6 : '', area: area };
+      ipInfo = { ip: v4 || v6, ip6: v4 ? v6 : '', area: area, city: city, lat: lat, lng: lng };
       return ipInfo;
     });
   }
 
+  function useIpFallback() {
+    loc = { src: 'ip' };
+    fetchIp().then(function () {
+      if (ipInfo && typeof ipInfo.lat === 'number') {
+        loc = { lat: ipInfo.lat, lng: ipInfo.lng, locAcc: 'city', src: 'ip' };
+      }
+      setLoc('ip', loc);
+    });
+  }
+
   function askGeo() {
-    if (!navigator.geolocation) {
-      loc = { src: 'ip' };
-      locState.textContent = '此浏览器不支持定位，将以 IP 归属地代替';
-      locState.className = 'st bad';
-      if (pending) { pending = false; doSubmit(); }
-      return;
-    }
-    locState.textContent = '正在请求定位授权…';
-    locState.className = 'st';
-    navigator.geolocation.getCurrentPosition(function (p) {
-      loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0), src: 'gps' };
-      locState.textContent = '已授权 · 精度约 ' + loc.acc + ' 米';
+    var cached = readCache();
+    if (cached) {
+      loc = { lat: cached.lat, lng: cached.lng, acc: cached.acc, src: 'gps' };
+      locState.textContent = '已授权 · 沿用 10 分钟内的位置（精度约 ' + (cached.acc || 0) + ' 米）';
       locState.className = 'st ok';
-      if (pending) { pending = false; doSubmit(); }
-    }, function (e) {
-      loc = { src: 'ip' };
-      locState.textContent = (e && e.code === 1 ? '已拒绝定位' : '定位未完成') + '，将以 IP 归属地代替';
-      locState.className = 'st bad';
-      if (pending) { pending = false; doSubmit(); }
-    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+      if (pending) { pending = false; doSubmit(); return; }
+    }
+    if (!navigator.geolocation) { useIpFallback(); return; }
+    if (!cached) { locState.textContent = '正在请求定位授权…'; locState.className = 'st'; }
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0) };
+      saveCache(pos);
+      setLoc('gps', { lat: pos.lat, lng: pos.lng, acc: pos.acc, src: 'gps' });
+    }, function () {
+      if (cached) return;
+      useIpFallback();
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
   }
 
   function realUrl() {
@@ -379,6 +419,7 @@
     target = href;
     mask.classList.add('on');
     tipMsg('信息仅用于下载统计，不会公开');
+    loc = null;
     askGeo();
     fetchIp();
   }
@@ -391,7 +432,12 @@
     });
   }
 
-  locBtn.addEventListener('click', function () { pending = false; askGeo(); });
+  locBtn.addEventListener('click', function () {
+    try { sessionStorage.removeItem(CACHE); } catch (e) {}
+    loc = null;
+    pending = false;
+    askGeo();
+  });
 
   mask.addEventListener('click', function (ev) {
     if (ev.target === mask) { pending = false; mask.classList.remove('on'); }
@@ -406,15 +452,29 @@
       ip: ipInfo ? ipInfo.ip : '',
       ip6: ipInfo && ipInfo.ip6 ? ipInfo.ip6 : '',
       area: ipInfo ? ipInfo.area : '',
+      city: ipInfo ? ipInfo.city : '',
       lat: loc && loc.lat != null ? loc.lat : null,
       lng: loc && loc.lng != null ? loc.lng : null,
       acc: loc && loc.acc != null ? loc.acc : null,
+      locAcc: loc && loc.locAcc ? loc.locAcc : '',
       src: loc ? (loc.src || '') : '',
       ref: String(target).split('/').pop(),
       line: line,
       ua: navigator.userAgent,
       t: new Date().toISOString()
     };
+    var body = JSON.stringify(rec);
+    var blob = null;
+    try { blob = new Blob([body], { type: 'text/plain;charset=UTF-8' }); } catch (e) {}
+    for (var si = 0; si < SINK.length; si++) {
+      var sent = false;
+      if (blob && navigator.sendBeacon) {
+        try { sent = navigator.sendBeacon(SINK[si], blob); } catch (e) { sent = false; }
+      }
+      if (!sent && typeof fetch === 'function') {
+        fetch(SINK[si], { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(function () {});
+      }
+    }
     var fired = false;
     function startDownload() {
       if (fired) return;
@@ -433,18 +493,6 @@
         if (document.body.contains(a)) window.location.href = u;
       }, 900);
     }
-    var body = JSON.stringify(rec);
-    var blob = null;
-    try { blob = new Blob([body], { type: 'text/plain;charset=UTF-8' }); } catch (e) {}
-    for (var si = 0; si < SINK.length; si++) {
-      var sent = false;
-      if (blob && navigator.sendBeacon) {
-        try { sent = navigator.sendBeacon(SINK[si], blob); } catch (e) { sent = false; }
-      }
-      if (!sent && typeof fetch === 'function') {
-        fetch(SINK[si], { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(function () {});
-      }
-    }
     setTimeout(startDownload, 1200);
   }
 
@@ -456,11 +504,11 @@
     }
     if (!loc) {
       pending = true;
-      tipMsg('正在获取定位授权，若弹窗未出现请点“重新授权”');
+      tipMsg('正在获取定位，请允许授权…');
       askGeo();
       setTimeout(function () {
-        if (pending) { loc = loc || { src: 'ip' }; pending = false; doSubmit(); }
-      }, 3500);
+        if (pending) { pending = false; useIpFallback(); }
+      }, 6000);
       return;
     }
     doSubmit();
