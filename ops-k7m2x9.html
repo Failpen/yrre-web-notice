@@ -26,6 +26,10 @@
   tr:hover td{background:#141020}
   a{color:#c07bff;text-decoration:none}
   .empty{padding:40px;text-align:center;color:#5f5f6d}
+  .act{white-space:nowrap}
+  .act button{padding:3px 8px;margin-right:4px;border-radius:4px;border:1px solid #3a2f4c;background:#191325;color:#b6b6c4;font-size:11.5px;font-family:inherit;cursor:pointer}
+  .act button.del{color:#ff8080;border-color:#5a2530}
+  .act button.clr{color:#ffc46b;border-color:#5a4425}
 </style>
 </head>
 <body>
@@ -49,8 +53,8 @@
     </div>
     <div class="tblbox">
       <table>
-        <thead><tr><th>时间</th><th>QQ</th><th>IP</th><th>IP 归属</th><th>定位坐标</th><th>精度</th><th>定位来源</th><th>文件</th><th>设备</th></tr></thead>
-        <tbody id="tb"><tr><td colspan="9" class="empty">暂无记录</td></tr></tbody>
+        <thead><tr><th>时间</th><th>QQ</th><th>IP</th><th>IP 归属</th><th>定位坐标</th><th>精度</th><th>定位来源</th><th>文件</th><th>设备</th><th>操作</th></tr></thead>
+        <tbody id="tb"><tr><td colspan="10" class="empty">暂无记录</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -71,6 +75,10 @@
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
   }
+  function loadDel() {
+    try { return JSON.parse(localStorage.getItem(KEY + '_del') || '[]'); } catch (e) { return []; }
+  }
+  function saveDel(a) { localStorage.setItem(KEY + '_del', JSON.stringify(a)); }
   function save(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
 
   function fmt(t) {
@@ -84,7 +92,7 @@
     var tb = document.getElementById('tb');
     document.getElementById('cnt').textContent = '共 ' + list.length + ' 条';
     if (!list.length) {
-      tb.innerHTML = '<tr><td colspan="9" class="empty">暂无记录</td></tr>';
+      tb.innerHTML = '<tr><td colspan="10" class="empty">暂无记录</td></tr>';
       return;
     }
     var rows = list.slice().reverse().map(function (r) {
@@ -94,7 +102,8 @@
       var src = r.src === 'gps' ? '定位授权' : (r.src === 'ip' ? 'IP 代替' : '—');
       return '<tr><td>' + fmt(r.t) + '</td><td>' + (r.qq || '') + '</td><td>' + (r.ip || '') + (r.ip6 ? '<br><span style="color:#6f6f7e;font-size:11px">v6 ' + r.ip6 + '</span>' : '') + '</td><td>' +
         (r.area || '') + '</td><td>' + pos + '</td><td>' + (r.acc != null ? r.acc + ' m' : '—') + '</td><td>' + src +
-        '</td><td>' + (r.ref || '') + '</td><td title="' + (r.ua || '').replace(/"/g, '') + '">' + ((r.ua || '').slice(0, 34)) + '…</td></tr>';
+        '</td><td>' + (r.ref || '') + '</td><td title="' + (r.ua || '').replace(/"/g, '') + '">' + ((r.ua || '').slice(0, 34)) + '…</td>' +
+        '<td class="act"><button class="clr" data-clr="' + r.id + '">清IP</button><button class="del" data-del="' + r.id + '">删除</button></td></tr>';
     }).join('');
     tb.innerHTML = rows;
   }
@@ -110,6 +119,8 @@
         var list = load();
         var seen = {};
         list.forEach(function (r) { seen[r.id] = 1; });
+        var dels = loadDel();
+        dels.forEach(function (id) { seen[id] = 1; });
         txt.split('\n').forEach(function (line) {
           line = line.trim();
           if (!line) return;
@@ -146,10 +157,34 @@
   document.getElementById('pw').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') document.getElementById('pwBtn').click();
   });
+  document.getElementById('tb').addEventListener('click', function (ev) {
+    var t = ev.target;
+    var id = t.getAttribute('data-del');
+    if (id) {
+      var list = load().filter(function (r) { return r.id !== id; });
+      save(list);
+      var dels = loadDel();
+      if (dels.indexOf(id) < 0) dels.push(id);
+      saveDel(dels);
+      render(list);
+      return;
+    }
+    var cid = t.getAttribute('data-clr');
+    if (cid) {
+      var list2 = load();
+      list2.forEach(function (r) {
+        if (r.id === cid) { r.ip = ''; r.ip6 = ''; r.area = ''; r.ipCleared = 1; }
+      });
+      save(list2);
+      render(list2);
+    }
+  });
+
   document.getElementById('reload').addEventListener('click', pull);
   document.getElementById('clear').addEventListener('click', function () {
     if (confirm('确定清空本机存档？清空后只能重新从服务端拉 12 小时内的记录。')) {
       save([]);
+      saveDel([]);
       render([]);
     }
   });
