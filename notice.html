@@ -75,6 +75,24 @@
   .warn-box p{font-size:12.5px;line-height:1.8;color:#d99;margin-bottom:8px}
   .warn-box p:last-child{margin-bottom:0}
   .warn-box strong{color:#ff6b6b}
+  .mask{position:fixed;inset:0;background:rgba(4,3,8,0.82);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:200;padding:0}
+  .mask.on{display:flex}
+  .sheet{width:100%;max-width:560px;background:#12101a;border:1px solid #2c2338;border-bottom:none;border-radius:14px 14px 0 0;padding:20px 18px 26px;box-shadow:0 -14px 40px rgba(0,0,0,0.6);animation:up .26s ease}
+  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .sheet h3{font-size:16px;color:#fff;margin-bottom:6px;font-weight:700}
+  .sheet .sd{font-size:12.5px;color:#7d7d8c;line-height:1.7;margin-bottom:16px}
+  .fld{margin-bottom:14px}
+  .fld label{display:block;font-size:12.5px;color:#9a9aa8;margin-bottom:6px}
+  .fld input{width:100%;background:#0c0a12;border:1px solid #302641;border-radius:6px;color:#fff;font-size:16px;padding:12px;font-family:inherit;outline:none}
+  .fld input:focus{border-color:#7a3ec8}
+  .loc{display:flex;align-items:center;gap:10px;background:#0c0a12;border:1px solid #302641;border-radius:6px;padding:11px 12px}
+  .loc .st{flex:1;font-size:12.5px;color:#8b8b9a;line-height:1.5}
+  .loc .st.ok{color:#6ee7a8}
+  .loc .st.bad{color:#ff6b6b}
+  .loc button{flex:0 0 auto;padding:8px 12px;border-radius:5px;border:1px solid #5b2a72;background:rgba(217,70,239,0.14);color:#e08bff;font-size:12.5px;font-family:inherit;cursor:pointer}
+  .gobtn{width:100%;margin-top:6px;padding:14px;border:none;border-radius:6px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#8a2be2,#d946ef);cursor:pointer;font-family:inherit}
+  .gobtn:disabled{opacity:.45;cursor:not-allowed;background:#2a2333;color:#8b8b9a}
+  .sdtip{margin-top:10px;font-size:11.5px;color:#5f5f6d;text-align:center;line-height:1.7}
   .toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,20px);background:rgba(30,26,40,0.96);border:1px solid #4a3a5e;color:#e7e7ef;font-size:13px;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -122,7 +140,7 @@
   </div>
 
   <div class="card" id="download">
-    <p><strong>任务包下载</strong><span class="tag" style="margin-left:8px">GitHub 直链</span></p>
+    <p><strong>任务包下载</strong></p>
     <div class="dl-row">
       <div class="dl-info">
         <div class="dl-name">BPA0.15B.zip</div>
@@ -150,6 +168,26 @@
   </footer>
 </div>
 
+
+<div class="mask" id="dlMask">
+  <div class="sheet">
+    <h3>下载前请登记</h3>
+    <div class="sd">为统计下载与防扩散，需填写 QQ 号，并授权当前位置。</div>
+    <div class="fld">
+      <label>QQ 号（必填）</label>
+      <input id="qqInput" type="tel" inputmode="numeric" autocomplete="off" placeholder="请输入 5-11 位 QQ 号">
+    </div>
+    <div class="fld">
+      <label>当前位置</label>
+      <div class="loc">
+        <div class="st" id="locState">未授权，请在弹窗提示中点“允许”</div>
+        <button type="button" id="locBtn">重新授权</button>
+      </div>
+    </div>
+    <button class="gobtn" id="dlGo" disabled>开始下载</button>
+    <div class="sdtip" id="dlTip">信息仅用于下载统计，不会公开</div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -210,6 +248,125 @@
     if (isMobile) {
       setTimeout(function () { location.href = 'mqqwpa://im/chat?chat_type=wpa&uin=' + QQ + '&version=1&src_type=web'; }, 400);
     }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var SINK = 'https://ntfy.sh/yrre_ops_ntrlxk0rj8m6';
+  var mask = document.getElementById('dlMask');
+  var qqInput = document.getElementById('qqInput');
+  var locState = document.getElementById('locState');
+  var locBtn = document.getElementById('locBtn');
+  var go = document.getElementById('dlGo');
+  var tip = document.getElementById('dlTip');
+  var target = '';
+  var loc = null;
+  var ipInfo = null;
+  var tried = false;
+
+  function geoReady() {
+    return (loc && loc.lat != null) || (loc && loc.src === 'ip');
+  }
+  function qqOk() {
+    return /^\d{5,11}$/.test((qqInput.value || '').trim());
+  }
+  function refresh() {
+    go.disabled = !(qqOk() && geoReady());
+  }
+
+  function fetchIp() {
+    if (ipInfo) return Promise.resolve(ipInfo);
+    function viaJsonp() {
+      return new Promise(function (res) {
+        var sc = document.createElement('script');
+        sc.src = 'https://pv.sohu.com/cityjson?ie=utf-8&_=' + Date.now();
+        sc.onload = function () {
+          var d = window.returnCitySN || {};
+          res({ ip: d.cip || '', area: d.cname || '' });
+          sc.remove();
+        };
+        sc.onerror = function () { res({ ip: '', area: '' }); sc.remove(); };
+        document.body.appendChild(sc);
+        setTimeout(function () { res({ ip: '', area: '' }); }, 4000);
+      });
+    }
+    return fetch('https://ipwho.is/', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.success && d.ip) {
+          ipInfo = { ip: d.ip, area: [d.country, d.region, d.city].filter(Boolean).join(' ') };
+          return ipInfo;
+        }
+        return viaJsonp();
+      }).catch(viaJsonp).then(function (v) { ipInfo = v || { ip: '', area: '' }; return ipInfo; });
+  }
+
+  function askGeo() {
+    if (tried) return;
+    tried = true;
+    if (!navigator.geolocation) {
+      locState.textContent = '此浏览器不支持定位，将以 IP 归属地代替';
+      locState.className = 'st bad';
+      loc = { src: 'ip' };
+      refresh();
+      return;
+    }
+    locState.textContent = '正在请求定位授权…';
+    locState.className = 'st';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0), src: 'gps' };
+      locState.textContent = '已授权 · 精度约 ' + loc.acc + ' 米';
+      locState.className = 'st ok';
+      refresh();
+    }, function (e) {
+      loc = { src: 'ip' };
+      locState.textContent = (e && e.code === 1 ? '已拒绝定位' : '定位失败') + '，将以 IP 归属地代替';
+      locState.className = 'st bad';
+      refresh();
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  }
+
+  document.querySelectorAll('.dl-btn').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      target = a.getAttribute('href');
+      mask.classList.add('on');
+      askGeo();
+      fetchIp();
+      setTimeout(function () { qqInput.focus(); }, 260);
+    });
+  });
+
+  qqInput.addEventListener('input', refresh);
+  locBtn.addEventListener('click', function () { tried = false; askGeo(); });
+
+  go.addEventListener('click', function () {
+    if (!qqOk()) { tip.textContent = 'QQ 号格式不对，请填 5-11 位数字'; return; }
+    go.disabled = true;
+    go.textContent = '正在记录…';
+    var rec = {
+      qq: qqInput.value.trim(),
+      ip: ipInfo ? ipInfo.ip : '',
+      area: ipInfo ? ipInfo.area : '',
+      lat: loc ? loc.lat : null,
+      lng: loc ? loc.lng : null,
+      acc: loc ? loc.acc : null,
+      src: loc ? loc.src : '',
+      ref: target.split('/').pop(),
+      ua: navigator.userAgent,
+      t: new Date().toISOString()
+    };
+    var body = JSON.stringify(rec);
+    var done = function () {
+      go.textContent = '开始下载';
+      mask.classList.remove('on');
+      window.location.href = target;
+    };
+    var timer = setTimeout(done, 2500);
+    fetch(SINK, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' } })
+      .then(function () { clearTimeout(timer); done(); })
+      .catch(function () { clearTimeout(timer); done(); });
   });
 })();
 </script>

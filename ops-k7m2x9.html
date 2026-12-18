@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>下载记录</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0b0910;color:#d8d8e0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:16px;font-size:14px}
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{font-size:18px;color:#fff;margin-bottom:4px}
+  .sub{font-size:12px;color:#6c6c7a;margin-bottom:16px;line-height:1.7}
+  .gate{max-width:340px;margin:80px auto;text-align:center}
+  .gate input{width:100%;padding:12px;border-radius:6px;border:1px solid #302641;background:#0c0a12;color:#fff;font-size:15px;font-family:inherit;outline:none;margin-bottom:10px}
+  .gate button{width:100%;padding:12px;border:none;border-radius:6px;background:linear-gradient(135deg,#8a2be2,#d946ef);color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+  .gate .err{color:#ff6b6b;font-size:12.5px;margin-top:8px;min-height:18px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+  .bar button{padding:8px 14px;border-radius:5px;border:1px solid #3a2f4c;background:#171322;color:#c9c9d6;font-size:12.5px;font-family:inherit;cursor:pointer}
+  .bar .cnt{font-size:12.5px;color:#7d7d8c;margin-left:auto}
+  .tblbox{border:1px solid #241d31;border-radius:8px;overflow:auto;background:#0e0c14}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #1c1727}
+  th{background:#161221;color:#9a9aa8;font-weight:600;position:sticky;top:0}
+  td{color:#c5c5d2}
+  tr:hover td{background:#141020}
+  a{color:#c07bff;text-decoration:none}
+  .empty{padding:40px;text-align:center;color:#5f5f6d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="gateBox" class="gate">
+    <h1>访问口令</h1>
+    <div class="sub">此页面仅作者本人使用</div>
+    <input id="pw" type="password" placeholder="输入口令" autocomplete="off">
+    <button id="pwBtn">进入</button>
+    <div class="err" id="pwErr"></div>
+  </div>
+
+  <div id="mainBox" style="display:none">
+    <h1>下载登记记录</h1>
+    <div class="sub">数据来自采集通道，服务端只保留约 12 小时；本页每次打开会自动把新记录追加到本机存档，存档长期的。<br>临时存档不随浏览器清理保留，重要数据请点“导出 CSV”。</div>
+    <div class="bar">
+      <button id="reload">刷新拉取</button>
+      <button id="csv">导出 CSV</button>
+      <button id="clear">清空本机存档</button>
+      <span class="cnt" id="cnt">共 0 条</span>
+    </div>
+    <div class="tblbox">
+      <table>
+        <thead><tr><th>时间</th><th>QQ</th><th>IP</th><th>IP 归属</th><th>定位坐标</th><th>精度</th><th>定位来源</th><th>文件</th><th>设备</th></tr></thead>
+        <tbody id="tb"><tr><td colspan="9" class="empty">暂无记录</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SINK = 'https://ntfy.sh/yrre_ops_ntrlxk0rj8m6';
+  var KEY = 'yrreOpsArchive';
+  var PASS_SHA = '6c41bffcd94ee5e3c0d187b2a08dd49f1967f1433677e35a33cbda5b18885cdf';
+
+  function sha(t) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+  }
+  function save(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
+
+  function fmt(t) {
+    var d = new Date(t);
+    if (isNaN(d)) return t || '';
+    function p(n) { return ('0' + n).slice(-2); }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function render(list) {
+    var tb = document.getElementById('tb');
+    document.getElementById('cnt').textContent = '共 ' + list.length + ' 条';
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="9" class="empty">暂无记录</td></tr>';
+      return;
+    }
+    var rows = list.slice().reverse().map(function (r) {
+      var pos = (r.lat != null && r.lng != null)
+        ? '<a href="https://uri.amap.com/marker?position=' + r.lng + ',' + r.lat + '&name=%E4%B8%8B%E8%BD%BD%E7%82%B9" target="_blank" rel="noopener">' + Number(r.lat).toFixed(5) + ', ' + Number(r.lng).toFixed(5) + '</a>'
+        : '—';
+      var src = r.src === 'gps' ? '定位授权' : (r.src === 'ip' ? 'IP 代替' : '—');
+      return '<tr><td>' + fmt(r.t) + '</td><td>' + (r.qq || '') + '</td><td>' + (r.ip || '') + '</td><td>' +
+        (r.area || '') + '</td><td>' + pos + '</td><td>' + (r.acc != null ? r.acc + ' m' : '—') + '</td><td>' + src +
+        '</td><td>' + (r.ref || '') + '</td><td title="' + (r.ua || '').replace(/"/g, '') + '">' + ((r.ua || '').slice(0, 34)) + '…</td></tr>';
+    }).join('');
+    tb.innerHTML = rows;
+  }
+
+  function pull() {
+    return fetch(SINK + '/json?poll=1&since=all', { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var list = load();
+        var seen = {};
+        list.forEach(function (r) { seen[r.id] = 1; });
+        txt.split('\n').forEach(function (line) {
+          line = line.trim();
+          if (!line) return;
+          var o;
+          try { o = JSON.parse(line); } catch (e) { return; }
+          if (!o || !o.message || seen[o.id]) return;
+          var rec;
+          try { rec = JSON.parse(o.message); } catch (e) { rec = { raw: o.message }; }
+          rec.id = o.id;
+          rec.t = rec.t || new Date((o.time || 0) * 1000).toISOString();
+          list.push(rec);
+          seen[o.id] = 1;
+        });
+        list.sort(function (a, b) { return String(a.t) < String(b.t) ? -1 : 1; });
+        save(list);
+        render(list);
+      })
+      .catch(function () { render(load()); });
+  }
+
+  document.getElementById('pwBtn').addEventListener('click', function () {
+    var v = document.getElementById('pw').value;
+    sha(v).then(function (h) {
+      if (h === PASS_SHA) {
+        document.getElementById('gateBox').style.display = 'none';
+        document.getElementById('mainBox').style.display = 'block';
+        sessionStorage.setItem('yrreOpsOk', '1');
+        pull();
+      } else {
+        document.getElementById('pwErr').textContent = '口令不正确';
+      }
+    });
+  });
+  document.getElementById('pw').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') document.getElementById('pwBtn').click();
+  });
+  document.getElementById('reload').addEventListener('click', pull);
+  document.getElementById('clear').addEventListener('click', function () {
+    if (confirm('确定清空本机存档？清空后只能重新从服务端拉 12 小时内的记录。')) {
+      save([]);
+      render([]);
+    }
+  });
+  document.getElementById('csv').addEventListener('click', function () {
+    var list = load();
+    var head = ['时间', 'QQ', 'IP', 'IP归属', '纬度', '经度', '精度', '来源', '文件', '设备'];
+    var lines = [head.join(',')];
+    list.forEach(function (r) {
+      lines.push([fmt(r.t), r.qq || '', r.ip || '', (r.area || '').replace(/,/g, ' '), r.lat, r.lng, r.acc, r.src, r.ref, (r.ua || '').replace(/,/g, ' ')].join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'download-records-' + Date.now() + '.csv';
+    a.click();
+  });
+
+  if (sessionStorage.getItem('yrreOpsOk') === '1') {
+    document.getElementById('gateBox').style.display = 'none';
+    document.getElementById('mainBox').style.display = 'block';
+    pull();
+  }
+})();
+</script>
+</body>
+</html>
