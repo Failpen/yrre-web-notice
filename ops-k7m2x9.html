@@ -114,6 +114,30 @@
     tb.innerHTML = rows;
   }
 
+  function fillMissing(list) {
+    var todo = list.filter(function (r) {
+      return r.lat == null && r.ip && r.ip.indexOf(':') < 0 && !r.geoTried;
+    }).slice(0, 25);
+    if (!todo.length) return Promise.resolve();
+    var chain = Promise.resolve();
+    todo.forEach(function (r) {
+      chain = chain.then(function () {
+        return fetch('https://ipwho.is/' + r.ip, { cache: 'no-store' })
+          .then(function (x) { return x.json(); })
+          .then(function (d) {
+            if (d && d.success) {
+              if (typeof d.latitude === 'number') { r.lat = d.latitude; r.lng = d.longitude; r.locAcc = 'city'; }
+              if (!r.city && d.city) r.city = d.city;
+              if (!r.area) r.area = [d.country, d.region, d.city].filter(Boolean).join(' ');
+            }
+          })
+          .catch(function () {})
+          .then(function () { r.geoTried = 1; });
+      });
+    });
+    return chain.then(function () { save(list); render(list); });
+  }
+
   function pull() {
     var jobs = SINK.map(function (base) {
       return fetch(base + '/json?poll=1&since=all', { cache: 'no-store' })
@@ -143,6 +167,7 @@
         list.sort(function (a, b) { return String(a.t) < String(b.t) ? -1 : 1; });
         save(list);
         render(list);
+        fillMissing(list);
       })
       .catch(function () { render(load()); });
   }
