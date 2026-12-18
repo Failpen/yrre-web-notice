@@ -49,6 +49,7 @@
       <button id="reload">刷新拉取</button>
       <button id="csv">导出 CSV</button>
       <button id="clear">清空本机存档</button>
+      <span id="ipMode" class="seg"><button data-m="all" class="on">IP 全部</button><button data-m="v4">仅 IPv4</button><button data-m="v6">仅 IPv6</button></span>
       <span class="cnt" id="cnt">共 0 条</span>
     </div>
     <div class="tblbox">
@@ -88,6 +89,25 @@
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
   }
 
+  var ipMode = localStorage.getItem('yrreIpMode') || 'all';
+
+  function isV6(x) { return !!x && x.indexOf(':') >= 0; }
+
+  function ipCell(r) {
+    var v4 = isV6(r.ip) ? '' : (r.ip || '');
+    var v6 = r.ip6 || (isV6(r.ip) ? r.ip : '');
+    if (ipMode === 'v4') {
+      return v4 ? v4 : '<span style="color:#5f5f6d">—</span>';
+    }
+    if (ipMode === 'v6') {
+      return v6 ? v6 : '<span style="color:#5f5f6d">—</span>';
+    }
+    if (v4 && v6) {
+      return v4 + '<br><span style="color:#6f6f7e;font-size:11px">v6 ' + v6 + '</span>';
+    }
+    return v4 || v6 || '<span style="color:#5f5f6d">—</span>';
+  }
+
   function render(list) {
     var tb = document.getElementById('tb');
     document.getElementById('cnt').textContent = '共 ' + list.length + ' 条';
@@ -106,7 +126,7 @@
       }
       var src = r.src === 'gps' ? '定位授权' : (r.src === 'ip' ? 'IP 近似' : '—');
       var acc = r.acc != null ? r.acc + ' m' : (r.locAcc === 'city' ? '城市级' : '—');
-      return '<tr><td>' + fmt(r.t) + '</td><td>' + (r.qq || '') + '</td><td>' + (r.ip || '') + (r.ip6 ? '<br><span style="color:#6f6f7e;font-size:11px">v6 ' + r.ip6 + '</span>' : '') + '</td><td>' +
+      return '<tr><td>' + fmt(r.t) + '</td><td>' + (r.qq || '') + '</td><td>' + ipCell(r) + '</td><td>' +
         (r.area || '') + '</td><td>' + pos + '</td><td>' + acc + '</td><td>' + src +
         '</td><td>' + (r.ref || '') + '</td><td title="' + (r.ua || '').replace(/"/g, '') + '">' + ((r.ua || '').slice(0, 34)) + '…</td>' +
         '<td class="act"><button class="clr" data-clr="' + r.id + '">清IP</button><button class="del" data-del="' + r.id + '">删除</button></td></tr>';
@@ -209,6 +229,21 @@
       save(list2);
       render(list2);
     }
+  });
+
+  var seg = document.getElementById('ipMode');
+  seg.querySelectorAll('button').forEach(function (b) {
+    if (b.getAttribute('data-m') === ipMode) {
+      seg.querySelectorAll('button').forEach(function (x) { x.className = ''; });
+      b.className = 'on';
+    }
+    b.addEventListener('click', function () {
+      ipMode = b.getAttribute('data-m');
+      localStorage.setItem('yrreIpMode', ipMode);
+      seg.querySelectorAll('button').forEach(function (x) { x.className = ''; });
+      b.className = 'on';
+      render(load());
+    });
   });
 
   document.getElementById('reload').addEventListener('click', pull);
