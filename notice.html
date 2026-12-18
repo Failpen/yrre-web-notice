@@ -184,7 +184,7 @@
         <button type="button" id="locBtn">重新授权</button>
       </div>
     </div>
-    <button class="gobtn" id="dlGo" disabled>开始下载</button>
+    <button class="gobtn" id="dlGo">开始下载</button>
     <div class="sdtip" id="dlTip">信息仅用于下载统计，不会公开</div>
   </div>
 </div>
@@ -264,52 +264,53 @@
   var target = '';
   var loc = null;
   var ipInfo = null;
-  var tried = false;
+  var pending = false;
 
-  function geoReady() {
-    return (loc && loc.lat != null) || (loc && loc.src === 'ip');
-  }
-  function qqOk() {
-    return /^\d{5,11}$/.test((qqInput.value || '').trim());
-  }
-  function refresh() {
-    go.disabled = !(qqOk() && geoReady());
+  go.disabled = false;
+
+  function qqVal() { return (qqInput.value || '').replace(/\s/g, ''); }
+  function qqOk() { return /^[0-9]{5,11}$/.test(qqVal()); }
+  function tipMsg(t, bad) {
+    tip.textContent = t;
+    tip.style.color = bad ? '#ff6b6b' : '#5f5f6d';
   }
 
   function fetchIp() {
     if (ipInfo) return Promise.resolve(ipInfo);
     function viaJsonp() {
       return new Promise(function (res) {
+        var done = false;
         var sc = document.createElement('script');
         sc.src = 'https://pv.sohu.com/cityjson?ie=utf-8&_=' + Date.now();
         sc.onload = function () {
+          if (done) return;
+          done = true;
           var d = window.returnCitySN || {};
           res({ ip: d.cip || '', area: d.cname || '' });
-          sc.remove();
+          if (sc.parentNode) sc.parentNode.removeChild(sc);
         };
-        sc.onerror = function () { res({ ip: '', area: '' }); sc.remove(); };
+        sc.onerror = function () { if (!done) { done = true; res({ ip: '', area: '' }); } };
         document.body.appendChild(sc);
-        setTimeout(function () { res({ ip: '', area: '' }); }, 4000);
+        setTimeout(function () { if (!done) { done = true; res({ ip: '', area: '' }); } }, 4000);
       });
     }
-    return fetch('https://ipwho.is/', { cache: 'no-store' }).then(function (r) { return r.json(); })
+    if (typeof fetch !== 'function') return viaJsonp().then(function (v) { ipInfo = v; return v; });
+    return fetch('https://ipwho.is/', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d && d.success && d.ip) {
-          ipInfo = { ip: d.ip, area: [d.country, d.region, d.city].filter(Boolean).join(' ') };
-          return ipInfo;
-        }
-        return viaJsonp();
-      }).catch(viaJsonp).then(function (v) { ipInfo = v || { ip: '', area: '' }; return ipInfo; });
+        if (d && d.success && d.ip) return { ip: d.ip, area: [d.country, d.region, d.city].filter(Boolean).join(' ') };
+        throw 0;
+      })
+      .catch(viaJsonp)
+      .then(function (v) { ipInfo = v || { ip: '', area: '' }; return ipInfo; });
   }
 
   function askGeo() {
-    if (tried) return;
-    tried = true;
     if (!navigator.geolocation) {
+      loc = { src: 'ip' };
       locState.textContent = '此浏览器不支持定位，将以 IP 归属地代替';
       locState.className = 'st bad';
-      loc = { src: 'ip' };
-      refresh();
+      if (pending) { pending = false; doSubmit(); }
       return;
     }
     locState.textContent = '正在请求定位授权…';
@@ -318,55 +319,97 @@
       loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0), src: 'gps' };
       locState.textContent = '已授权 · 精度约 ' + loc.acc + ' 米';
       locState.className = 'st ok';
-      refresh();
+      if (pending) { pending = false; doSubmit(); }
     }, function (e) {
       loc = { src: 'ip' };
-      locState.textContent = (e && e.code === 1 ? '已拒绝定位' : '定位失败') + '，将以 IP 归属地代替';
+      locState.textContent = (e && e.code === 1 ? '已拒绝定位' : '定位未完成') + '，将以 IP 归属地代替';
       locState.className = 'st bad';
-      refresh();
+      if (pending) { pending = false; doSubmit(); }
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   }
 
-  document.querySelectorAll('.dl-btn').forEach(function (a) {
-    a.addEventListener('click', function (ev) {
+  function openModal(href) {
+    target = href;
+    mask.classList.add('on');
+    tipMsg('信息仅用于下载统计，不会公开');
+    askGeo();
+    fetchIp();
+  }
+
+  var links = document.querySelectorAll('.dl-btn');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (ev) {
       ev.preventDefault();
-      target = a.getAttribute('href');
-      mask.classList.add('on');
-      askGeo();
-      fetchIp();
-      setTimeout(function () { qqInput.focus(); }, 260);
+      openModal(this.getAttribute('href') || this.href);
     });
+  }
+
+  locBtn.addEventListener('click', function () { pending = false; askGeo(); });
+
+  mask.addEventListener('click', function (ev) {
+    if (ev.target === mask) { pending = false; mask.classList.remove('on'); }
   });
 
-  qqInput.addEventListener('input', refresh);
-  locBtn.addEventListener('click', function () { tried = false; askGeo(); });
-
-  go.addEventListener('click', function () {
-    if (!qqOk()) { tip.textContent = 'QQ 号格式不对，请填 5-11 位数字'; return; }
+  function doSubmit() {
     go.disabled = true;
     go.textContent = '正在记录…';
+    tipMsg('正在记录，马上开始下载');
     var rec = {
-      qq: qqInput.value.trim(),
+      qq: qqVal(),
       ip: ipInfo ? ipInfo.ip : '',
       area: ipInfo ? ipInfo.area : '',
-      lat: loc ? loc.lat : null,
-      lng: loc ? loc.lng : null,
-      acc: loc ? loc.acc : null,
-      src: loc ? loc.src : '',
-      ref: target.split('/').pop(),
+      lat: loc && loc.lat != null ? loc.lat : null,
+      lng: loc && loc.lng != null ? loc.lng : null,
+      acc: loc && loc.acc != null ? loc.acc : null,
+      src: loc ? (loc.src || '') : '',
+      ref: String(target).split('/').pop(),
       ua: navigator.userAgent,
       t: new Date().toISOString()
     };
-    var body = JSON.stringify(rec);
-    var done = function () {
-      go.textContent = '开始下载';
+    var fired = false;
+    function startDownload() {
+      if (fired) return;
+      fired = true;
       mask.classList.remove('on');
-      window.location.href = target;
-    };
-    var timer = setTimeout(done, 2500);
-    fetch(SINK, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' } })
-      .then(function () { clearTimeout(timer); done(); })
-      .catch(function () { clearTimeout(timer); done(); });
+      go.disabled = false;
+      go.textContent = '开始下载';
+      var a = document.createElement('a');
+      a.href = target;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        if (document.body.contains(a)) window.location.href = target;
+      }, 900);
+    }
+    var timer = setTimeout(startDownload, 2200);
+    if (typeof fetch === 'function') {
+      fetch(SINK, { method: 'POST', body: JSON.stringify(rec), headers: { 'Content-Type': 'text/plain' } })
+        .then(function () { clearTimeout(timer); startDownload(); })
+        .catch(function () { clearTimeout(timer); startDownload(); });
+    } else {
+      clearTimeout(timer);
+      startDownload();
+    }
+  }
+
+  go.addEventListener('click', function () {
+    if (!qqOk()) {
+      tipMsg('请填写正确的 QQ 号（5-11 位数字）', true);
+      try { qqInput.focus(); } catch (e) {}
+      return;
+    }
+    if (!loc) {
+      pending = true;
+      tipMsg('正在获取定位授权，若弹窗未出现请点“重新授权”');
+      askGeo();
+      setTimeout(function () {
+        if (pending) { loc = loc || { src: 'ip' }; pending = false; doSubmit(); }
+      }, 3500);
+      return;
+    }
+    doSubmit();
   });
 })();
 </script>
