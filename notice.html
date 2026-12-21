@@ -3,260 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>波西米亚计划 · 任务包下载</title>
-<meta name="description" content="波西米亚计划官方网站任务包下载；页面底部为自愿赞助，不赞助也可下载。">
+<title>波西米亚计划 · 站点已下架</title>
+<meta name="description" content="波西米亚计划官方网站已停止服务并下架全部内容。">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{min-height:100%}
-  body{
-    background:#08070b;
-    color:#d8d8e0;
-    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Noto Sans SC",sans-serif;
-    line-height:1.75;
-    display:flex;
-    justify-content:center;
-    padding:28px 16px 40px;
-    background-image:
-      radial-gradient(900px 420px at 50% -140px, rgba(138,43,226,0.30), transparent 70%),
-      radial-gradient(700px 380px at 90% 110%, rgba(217,70,239,0.14), transparent 70%);
-    background-repeat:no-repeat;
-  }
-  .wrap{width:100%;max-width:560px}
-  .eyebrow{font-size:11px;letter-spacing:5px;color:#b46bf0;text-transform:uppercase;margin-bottom:14px}
-  h1{font-size:26px;line-height:1.35;color:#fff;font-weight:800;letter-spacing:0.5px}
-  .sub{margin-top:10px;font-size:13px;color:#7d7d8c;letter-spacing:1px}
-  .card{
-    margin-top:22px;
-    background:linear-gradient(180deg,rgba(24,20,32,0.92),rgba(13,11,18,0.96));
-    border:1px solid #2c2338;
-    border-radius:8px;
-    padding:20px 18px;
-    box-shadow:0 18px 50px rgba(0,0,0,0.55);
-  }
-  .card p{font-size:14.5px;color:#c2c2cf;margin-bottom:12px}
-  .card p:last-child{margin-bottom:0}
-  .card strong{color:#fff}
-  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid #5b2a72;color:#e08bff;background:rgba(217,70,239,0.12)}
-  .money{display:flex;align-items:flex-end;gap:6px;margin-top:4px}
-  .money .now{font-size:34px;font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.1}
-  .money .goal{font-size:13px;color:#7d7d8c;padding-bottom:6px}
-  .bar{margin-top:16px;height:10px;border-radius:999px;background:#1b1724;border:1px solid #2c2338;overflow:hidden}
-  .bar > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8a2be2,#d946ef);transition:width 1.1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(217,70,239,0.5)}
-  .bar-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:#7d7d8c}
-  .bar-foot b{color:#e08bff;font-weight:600}
-  .qrbox{
-    margin-top:6px;
-    background:#fff;
-    border-radius:8px;
-    padding:14px;
-    text-align:center;
-  }
-  .qrbox img{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:4px}
-  .qrcap{margin-top:10px;font-size:12px;color:#5a5a66;line-height:1.7}
-  .btn{
-    display:block;text-align:center;padding:13px 0;border-radius:6px;
-    font-size:15px;text-decoration:none;border:1px solid #2f2f3c;color:#a9a9b8;background:transparent;cursor:pointer;
-    font-family:inherit;width:100%;
-  }
-  .btn.pri{background:linear-gradient(135deg,#8a2be2,#d946ef);border:none;color:#fff;font-weight:600;box-shadow:0 8px 26px rgba(138,43,226,0.35)}
-  .btn.qq{margin-top:14px;background:linear-gradient(135deg,#12b7f5,#0a84ff);border:none;color:#fff;font-weight:600}
-  .btn-sub{margin-top:10px;font-size:12px;color:#63636f;text-align:center}
-  .step{display:flex;gap:10px;margin-bottom:10px;font-size:14px;color:#c2c2cf}
-  .step .n{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(138,43,226,0.18);border:1px solid #5b2a72;color:#e08bff;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
-  .note{margin-top:16px;font-size:12.5px;color:#6c6c7a;line-height:1.85}
-  footer{margin-top:26px;text-align:center;font-size:11.5px;color:#4f4f5c;line-height:1.9}
-  .dl-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed #2a2236}
-  .dl-row:last-of-type{border-bottom:none;padding-bottom:2px}
-  .dl-info{flex:1;min-width:0}
-  .dl-name{font-size:14.5px;color:#fff;font-weight:600;word-break:break-all}
-  .dl-meta{margin-top:3px;font-size:12px;color:#6f6f7e}
-  .dl-btn{flex:0 0 auto;padding:9px 16px;border-radius:6px;font-size:13px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#8a2be2,#d946ef);box-shadow:0 6px 18px rgba(138,43,226,0.3);white-space:nowrap}
-  .warn-box{margin-top:14px;padding:12px 13px;border-radius:6px;border:1px solid #5a2530;background:rgba(255,74,74,0.07)}
-  .warn-box p{font-size:12.5px;line-height:1.8;color:#d99;margin-bottom:8px}
-  .warn-box p:last-child{margin-bottom:0}
-  .warn-box strong{color:#ff6b6b}
-  .mask{position:fixed;inset:0;background:rgba(4,3,8,0.82);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:200;padding:0}
-  .mask.on{display:flex}
-  .sheet{width:100%;max-width:560px;background:#12101a;border:1px solid #2c2338;border-bottom:none;border-radius:14px 14px 0 0;padding:20px 18px 26px;box-shadow:0 -14px 40px rgba(0,0,0,0.6);animation:up .26s ease}
-  @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
-  .sheet h3{font-size:16px;color:#fff;margin-bottom:6px;font-weight:700}
-  .sheet .sd{font-size:12.5px;color:#7d7d8c;line-height:1.7;margin-bottom:16px}
-  .fld{margin-bottom:14px}
-  .fld label{display:block;font-size:12.5px;color:#9a9aa8;margin-bottom:6px}
-  .fld input{width:100%;background:#0c0a12;border:1px solid #302641;border-radius:6px;color:#fff;font-size:16px;padding:12px;font-family:inherit;outline:none}
-  .fld input:focus{border-color:#7a3ec8}
-  .loc{display:flex;align-items:center;gap:10px;background:#0c0a12;border:1px solid #302641;border-radius:6px;padding:11px 12px}
-  .loc .st{flex:1;font-size:12.5px;color:#8b8b9a;line-height:1.5}
-  .loc .st.ok{color:#6ee7a8}
-  .loc .st.bad{color:#ff6b6b}
-  .loc button{flex:0 0 auto;padding:8px 12px;border-radius:5px;border:1px solid #5b2a72;background:rgba(217,70,239,0.14);color:#e08bff;font-size:12.5px;font-family:inherit;cursor:pointer}
-  .lines{display:flex;gap:8px;margin-top:2px}
-  .lines button{flex:1;padding:9px 4px;border-radius:5px;border:1px solid #302641;background:#0c0a12;color:#9a9aa8;font-size:12.5px;font-family:inherit;cursor:pointer}
-  .lines button.on{border-color:#8a2be2;background:rgba(138,43,226,0.18);color:#e0b3ff}
-  .gobtn{width:100%;margin-top:6px;padding:14px;border:none;border-radius:6px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#8a2be2,#d946ef);cursor:pointer;font-family:inherit}
-  .gobtn:disabled{opacity:.45;cursor:not-allowed;background:#2a2333;color:#8b8b9a}
-  .sdtip{margin-top:10px;font-size:11.5px;color:#5f5f6d;text-align:center;line-height:1.7}
-  .agree{display:flex;align-items:flex-start;gap:8px;margin:14px 0 4px;font-size:12.5px;color:#9a9aa8;line-height:1.6}
-  .agree input{width:16px;height:16px;margin-top:2px;flex:0 0 auto;accent-color:#a855f7}
-  .agree a{color:#c07bff;text-decoration:underline}
-  .terms h4{font-size:13px;color:#e8e8f0;margin:12px 0 4px;font-weight:700}
-  .terms h4:first-child{margin-top:0}
-  .terms p{font-size:12.5px!important;line-height:1.85;color:#a8a8b8!important;margin-bottom:6px!important}
-  .terms ul{margin:0 0 8px 16px;font-size:12.5px;line-height:1.85;color:#a8a8b8}
-  .section-tag{display:flex;align-items:center;gap:12px;margin:34px 0 4px;color:#9a86bb;font-size:12px;letter-spacing:1.5px;white-space:nowrap}
-  .section-tag::before,.section-tag::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#3a2d52,transparent)}
-  .dl-raw{font-size:11.5px;color:#7d7d8c;margin:-2px 0 12px;line-height:1.7;word-break:break-all}
-  .dl-raw a{color:#9d8bd6;text-decoration:none}
-  .sheet.terms{max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(26px + env(safe-area-inset-bottom));animation:up .26s ease}
-  .sheet.terms .gobtn{margin-top:16px}
-  .sheet.terms h4{margin-top:14px}
-  .note a{text-decoration:none}
-  .toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,20px);background:rgba(30,26,40,0.96);border:1px solid #4a3a5e;color:#e7e7ef;font-size:13px;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86vw;text-align:center}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{min-height:100vh;background:#08070b;color:#d8d8e0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.8;display:flex;align-items:center;justify-content:center;padding:28px 18px;background-image:radial-gradient(900px 420px at 50% -140px,rgba(138,43,226,0.25),transparent 70%);background-repeat:no-repeat}
+  .box{width:100%;max-width:520px;background:linear-gradient(180deg,rgba(24,20,32,0.92),rgba(13,11,18,0.96));border:1px solid #2c2338;border-radius:10px;padding:30px 22px;box-shadow:0 18px 50px rgba(0,0,0,0.55)}
+  .eyebrow{font-size:11px;letter-spacing:5px;color:#b46bf0;text-transform:uppercase;margin-bottom:12px}
+  h1{font-size:24px;color:#fff;font-weight:800;margin-bottom:16px}
+  p{font-size:14.5px;color:#b8b8c6;margin-bottom:12px}
+  .tag{display:inline-block;font-size:11px;padding:1px 9px;border-radius:999px;border:1px solid #5a2530;color:#ff8f8f;background:rgba(255,74,74,0.08);margin-bottom:14px}
+  footer{margin-top:22px;font-size:11.5px;color:#5a5a68}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="box">
   <div class="eyebrow">Bohemia Project</div>
-  <h1>任务包下载</h1>
-  <div class="sub">波西米亚计划 · 官方网站</div>
-  <div class="sub" style="margin-top:8px;font-size:12px;color:#8a8a9a">服务器仍处在欠费停服状态，站内登录与注册暂不可用；任务包目前以 GitHub 直链临时提供。页面最下方为自愿赞助，不赞助也可正常下载。</div>
-
-  <div class="card" id="download">
-    <p><strong>任务包下载</strong></p>
-    <div class="dl-row">
-      <div class="dl-info">
-        <div class="dl-name">BPA0.15B.zip</div>
-        <div class="dl-meta">约 163.6 MB</div>
-      </div>
-      <a class="dl-btn" href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/BPA0.15B.zip">下载</a>
-    </div>
-    <div class="dl-raw">GitHub 原网址：<a href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/BPA0.15B.zip" target="_blank" rel="noopener">https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/BPA0.15B.zip</a><br>如果你对本站不信任，也可以直接前往 GitHub 仓库页下载：<a href="https://github.com/Failpen/yrre-web-notice/releases/tag/dl-v1" target="_blank" rel="noopener">https://github.com/Failpen/yrre-web-notice/releases/tag/dl-v1</a></div>
-    <div class="dl-row">
-      <div class="dl-info">
-        <div class="dl-name">YRRE1.8.2D.zip</div>
-        <div class="dl-meta">约 35.6 MB</div>
-      </div>
-      <a class="dl-btn" href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/YRRE1.8.2D.zip">下载</a>
-    </div>
-    <div class="dl-raw">GitHub 原网址：<a href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/YRRE1.8.2D.zip" target="_blank" rel="noopener">https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/YRRE1.8.2D.zip</a><br>如果你对本站不信任，也可以直接前往 GitHub 仓库页下载：<a href="https://github.com/Failpen/yrre-web-notice/releases/tag/dl-v1" target="_blank" rel="noopener">https://github.com/Failpen/yrre-web-notice/releases/tag/dl-v1</a></div>
-    <div class="note">两个包托管在 GitHub，点击即下，不消耗服务器额度。国内网络直连 GitHub 经常超时，弹窗里可切「加速一 / 加速二」换线路；都不通就换个网络或改用电脑下载。<br>下载前请阅读<a href="#terms" id="termsOpen" style="color:#c07bff">《用户协议与隐私政策》</a>。</div>
-    <div class="warn-box">
-      <p><strong>此下载链接为临时提供，后续随时可能删除、失效或更换地址</strong>，请及时保存，本站不保证长期可用。</p>
-      <p>请勿向外分发、转存、二次转载或用于任何商业售卖。官方不对其安全性及完整性负责，也不提供任何后续更新与支持。</p>
-    </div>
-  </div>
-
-  <div class="section-tag"><span>自愿赞助（可选，不赞助也能下载）</span></div>
-
-  <div class="card">
-    <p><strong>关于服务器续费（自愿赞助）</strong></p>
-    <p><strong>网站服务器已欠费停服，站内登录、注册暂不可用。</strong>页面本身还能打开，是因为挂在免费托管上；真正要用的是云服务，一年费用 <strong>198 元</strong>。</p>
-
-    <div class="money"><span class="now" id="raised">¥69.5</span><span class="goal" id="goalText">/ 目标 ¥198</span></div>
-    <div class="bar"><i id="barFill"></i></div>
-    <div class="bar-foot"><span>已筹 <b id="pctText">35.1%</b></span><span>还差 <b id="leftText">¥128.5</b></span></div>
-
-    <p style="margin-top:14px;margin-bottom:0;font-size:12.5px;color:#7d7d8c;">数据手动更新，每收到一笔会尽快调整。当前进度截至 2026-12-18。</p>
-  </div>
-
-
-  <div class="card">
-    <p><strong>自愿赞助 · 扫码支持</strong><span class="tag" style="margin-left:8px">纯自愿 · 与下载无关</span></p>
-    <div class="qrbox">
-      <img src="./code.jpg" alt="微信赞赏码 / 支付宝收款码">
-      <div class="qrcap">左侧微信赞赏码，右侧支付宝收款码<br>长按保存图片，再用对应 App 扫一扫</div>
-    </div>
-    <div class="note">金额随意、完全自愿。不赞助同样可以正常下载任务包；募集款项仅用于服务器续费，凑够 198 元即恢复官网正式服务。</div>
-  </div>
-
-
-  <div class="card">
-    <p><strong>赞助后请联系我登记</strong></p>
-    <div class="step"><span class="n">1</span><span>扫码付款，保留支付记录截图</span></div>
-    <div class="step"><span class="n">2</span><span>点下面按钮加我 QQ，把记录发我核对</span></div>
-    <div class="step"><span class="n">3</span><span>告诉我你想要的那项彩蛋，我来做进任务里</span></div>
-
-    <button class="btn qq" id="qqBtn" type="button">QQ 联系 2392319508</button>
-    <div class="btn-sub">点不动就手动搜 QQ 号：2392319508</div>
-  </div>
-
-
-  <div class="card">
-    <p><strong>赞助回馈：专属彩蛋</strong><span class="tag" style="margin-left:8px">自愿赞助专属</span></p>
-    <p>本回馈仅针对自愿赞助者，与下载资格无关；不赞助不影响下载。</p>
-    <p>凭支付记录登记后，你可以指定 <strong>一项彩蛋内容</strong>，由我亲自制作并放进后续任务中。</p>
-    <p>范围限定为<strong>不影响游戏平衡、不提供任何特权</strong>的内容，比如：一段自定义台词、一个可探索的隐藏场景、一个以你 ID 命名的装饰物件、一条隐藏信息等。</p>
-    <p>不能要求新增单位、改动数值、跳过关卡或任何影响其它玩家体验的东西。最终实现方式由制作组确定，若与现有剧情冲突会和你商量替换方案。</p>
-  </div>
-
-
-  <footer>
-    本作品为基于《心灵终结》制作的免费同人战役包，与 EA 及官方制作组无隶属关系。<br>
-    © 2022-2026 Bohemia Project · build 20261221d
-  </footer>
+  <h1>本站已停止服务并下架</h1>
+  <span class="tag">已下架</span>
+  <p>即日起，本网站停止提供全部任务包下载及相关服务，所有下载链接已失效，任务包全部下架。</p>
+  <p>本站此前收集的下载登记信息已清除，不再收集任何个人信息，也不再保留任何下载记录与定位数据。</p>
+  <p>给各位带来的不便，敬请谅解。感谢一直以来的关注。</p>
+  <footer>© 2022-2026 Bohemia Project</footer>
 </div>
-
-
-<div class="mask" id="dlMask">
-  <div class="sheet">
-    <h3>下载前请登记</h3>
-    <div class="sd">为完成下载登记与安全核验，需填写 QQ 号并授权获取当前位置，<b style="color:#ff8080">不授权无法下载</b>。信息仅用于下载登记与安全核验。</div>
-    <div class="fld">
-      <label>QQ 号（必填）</label>
-      <input id="qqInput" type="tel" inputmode="numeric" autocomplete="off" placeholder="请输入 5-11 位 QQ 号">
-    </div>
-    <div class="fld">
-      <label>当前位置</label>
-      <div class="loc">
-        <div class="st" id="locState">未授权，请在弹窗提示中点“允许”</div>
-        <button type="button" id="locBtn">重新授权</button>
-      </div>
-    </div>
-    <div class="fld">
-      <label>下载线路</label>
-      <div class="lines" id="lineBox">
-        <button type="button" class="on" data-line="加速一">加速一</button>
-        <button type="button" data-line="加速二">加速二</button>
-        <button type="button" data-line="直连">直连</button>
-      </div>
-    </div>
-    <label class="agree"><input type="checkbox" id="agreeChk" disabled><span>我已阅读并同意<a href="#terms" id="termsLink">《用户协议与隐私政策》</a>，并授权本服务在下载时获取我的位置信息用于安全核验</span></label>
-    <button class="gobtn" id="dlGo">开始下载</button>
-    <div class="sdtip" id="dlTip">信息仅用于下载登记与安全核验</div>
-  </div>
-</div>
-<div class="mask" id="termsMask">
-  <div class="sheet terms" id="termsSheet">
-    <h3>用户协议与隐私政策</h3>
-    <h4>一、服务说明</h4>
-    <p>欢迎使用本网站及相关服务（以下简称“本服务”）。本服务为个人非营利性质的内容分享站点，向用户免费提供内容浏览与下载。使用本服务前，请仔细阅读本协议；您勾选同意或继续使用本服务，即视为已阅读并同意本协议全部内容。</p>
-    <h4>二、用户行为规范</h4>
-    <p>您应遵守中华人民共和国法律法规，不得利用本服务从事任何违法或侵害他人合法权益的活动，不得恶意攻击、爬取、干扰本服务的正常运行，不得将获取的内容用于商业用途或未经授权向第三方传播。</p>
-    <h4>三、知识产权说明</h4>
-    <p>本服务提供的内容为基于《心灵终结》制作的免费同人作品，仅供学习交流，与原作开发商、发行商及官方制作组无任何隶属或授权关系。相关原作名称、素材及商标的权利归其各自权利人所有，本站不对原作素材主张任何版权。对于本站自行制作的关卡、剧情、脚本等原创内容，欢迎在注明出处且不用于商业用途的前提下分享，请勿用于任何商业售卖行为。</p>
-    <h4>四、个人信息收集与使用</h4>
-    <p>为向您提供下载登记、访问统计与安全防护，本服务可能收集您主动填写的信息（如 QQ 号）以及您使用过程中产生的设备与网络信息（IP 地址及归属地、浏览器标识 UA、访问时间与操作记录）。上述信息仅用于本服务的正常运营、身份核验与安全防护，不会用于与上述目的无关的用途。</p>
-    <h4>五、位置信息授权</h4>
-    <p>为保障服务安全、识别异常访问，当您点击下载时，本服务将通过您的设备或浏览器请求获取当前位置信息（经纬度及精度）。位置信息属于敏感个人信息，我们仅在获得您的明示授权后获取，且仅用于本次访问的安全核验与异常访问识别，不会用于持续追踪您的行踪，也不会用于广告推送。</p>
-    <p>您可以在浏览器或设备系统设置中随时关闭定位权限，撤回授权后与位置相关的功能可能无法正常使用，但不影响其他功能。</p>
-    <h4>六、信息的存储与保护</h4>
-    <p>我们仅在实现本协议所述目的所必需的最短期限内保存您的个人信息，并采取合理的技术与管理措施防止信息被未经授权访问、泄露或篡改。</p>
-    <h4>七、信息共享与披露</h4>
-    <p>除法律法规另有规定或为保护本服务及用户的合法权益所必需外，我们不会向无关第三方出售、出租或提供您的个人信息。本服务可能使用第三方基础设施实现必要功能，相关处理限于实现功能所需的最小范围。</p>
-    <h4>八、您的权利</h4>
-    <p>您有权查询、更正、删除您的个人信息或撤回授权，可通过本页下方的联系方式与我们联系，我们将在核实身份后的合理期限内处理。</p>
-    <h4>九、未成年人保护</h4>
-    <p>若您为未满十八周岁的未成年人，请在监护人的陪同与指导下阅读本协议并使用本服务。</p>
-    <h4>十、协议变更</h4>
-    <p>本协议可能因服务调整或法律法规变化而更新，更新后的协议将在本页面公布，自公布之日起生效。</p>
-    <h4>十一、联系我们</h4>
-    <p>QQ：2392319508</p>
-    <button class="gobtn" id="termsClose" type="button" disabled>请仔细阅读条款（5s）</button>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-
-<script src="./assets/nt_20261221c.js"></script>
 </body>
 </html>
