@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f0d12">
+<title>任务下载</title>
+<link rel="icon" href="./logo.png" type="image/png">
+<link href="https://fonts.loli.net/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+body { background-color: #050308; font-family: "Microsoft YaHei", "SimHei", sans-serif; color: #ccc; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; width: 100%; overflow-x: hidden; -webkit-font-smoothing: antialiased; transition: background-color 0.4s, color 0.4s; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #050308; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+body::before { content: ''; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: -1; background-image: linear-gradient(rgba(5, 3, 8, 0.6), rgba(5, 3, 8, 0.9)), url('bg.jpg'); background-size: cover; background-position: center top; background-repeat: no-repeat; pointer-events: none; transform: translateZ(0); transition: opacity 0.4s; }
+body::after { content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; box-shadow: inset 0 0 100px rgba(0,0,0,0.95); pointer-events: none; z-index: 10; transition: box-shadow 0.4s; }
+
+header { width: 100%; padding: 0.8rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(10, 8, 12, 0.4); border-bottom: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 1rem; transition: background 0.4s, border-color 0.4s; }
+.logo-container { display: flex; align-items: center; gap: 12px; white-space: nowrap; cursor: pointer; user-select: none; flex-shrink: 0; text-decoration: none; }
+.logo-img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2)); transition: filter 0.4s; }
+.logo-text { font-family: 'Rajdhani', "Microsoft YaHei", sans-serif; font-size: 1.5rem; font-weight: 700; font-style: italic; color: #ffffff; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255,255,255,0.2); transition: color 0.4s, text-shadow 0.4s; }
+
+.user-avatar-btn { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex-shrink: 0; border-radius: 50%; background: rgba(15, 12, 18, 0.8); border: 1px solid #555; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; color: #aaa; box-shadow: 0 0 10px rgba(0,0,0,0.5); z-index: 101; text-decoration: none; }
+.user-avatar-btn:hover { border-color: #8a2be2; box-shadow: 0 0 15px rgba(138,43,226,0.4); color: #fff; }
+.user-avatar-btn.logged-in { background: #8a2be2; border-color: #8a2be2; color: #fff; font-weight: bold; font-size: 1.2rem; font-family: 'Rajdhani', sans-serif; }
+
+.theme-toggle-btn { position: absolute; right: calc(5% + 60px); top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(15, 12, 18, 0.8); border: 1px solid #555; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; color: #aaa; box-shadow: 0 0 10px rgba(0,0,0,0.5); z-index: 101; }
+.theme-toggle-btn:hover { border-color: #8a2be2; box-shadow: 0 0 15px rgba(138,43,226,0.4); color: #fff; }
+.theme-toggle-btn svg { width: 20px; height: 20px; }
+
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-right: 120px; }
+.nav-links > a { color: #888; text-decoration: none; font-size: 0.95rem; transition: all 0.3s; padding: 0.5rem 1rem; border-radius: 4px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.nav-links > a:hover { color: #fff; background: rgba(138,43,226,0.1); border-color: #555; }
+.nav-links > a.active { color: #fff; text-shadow: 0 0 8px #8a2be2; border-color: #8a2be2; background: rgba(40, 20, 60, 0.6); box-shadow: 0 0 15px rgba(138,43,226,0.2) inset; }
+
+.main-container { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 3rem 1rem; position: relative; z-index: 20; display: flex; justify-content: center; align-items: flex-start; }
+.download-layout { width: 100%; max-width: 800px; }
+.hero { text-align: left; padding: 1rem 0; margin-bottom: 1rem; border-left: 4px solid #8a2be2; padding-left: 1.5rem; transition: border-color 0.4s; }
+.hero h1 { font-family: 'Rajdhani', sans-serif; font-size: 3rem; color: #fff; letter-spacing: 3px; margin-bottom: 0.5rem; text-shadow: 0 0 20px rgba(138, 43, 226, 0.8), 2px 2px 2px #000; transition: color 0.4s, text-shadow 0.4s; }
+.hero p { font-size: 1rem; color: #a895c4; letter-spacing: 1px; transition: color 0.4s; }
+
+.quota-panel { margin-bottom: 1.2rem; }
+.quota-row { display: flex; align-items: baseline; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px dashed #2a2a33; }
+.quota-row:last-of-type { border-bottom: none; }
+.quota-label { color: #9a9aa5; font-size: 0.88rem; }
+.quota-val { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 1.05rem; color: #8b5cf6; font-weight: bold; }
+.quota-val.warn { color: #ff4a4a; }
+.card-quota { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; margin-right: 0.8rem; min-width: 74px; }
+.card-quota-label { font-size: 0.68rem; color: #888; white-space: nowrap; }
+.card-quota-val { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.95rem; color: #8b5cf6; font-weight: bold; white-space: nowrap; }
+.card-quota-val.warn { color: #ff4a4a; }
+.quota-tip { margin-top: 0.6rem; font-size: 0.76rem; color: #666; line-height: 1.6; }
+.quota-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #00ff66; margin-right: 6px; vertical-align: middle; }
+.quota-dot.bad { background: #ff4a4a; }
+
+.warning-text { color: #ff4a4a; font-size: 0.9rem; font-weight: bold; margin-bottom: 1.5rem; padding-left: 1.5rem; line-height: 1.5; }
+
+.metal-panel { background: rgba(15, 12, 18, 0.85); border: 1px solid #333; border-top-color: #555; border-bottom-color: #000; box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 5px 15px rgba(0,0,0,0.6); border-radius: 4px; padding: 1.5rem; position: relative; overflow: hidden; display: flex; flex-direction: column; margin-bottom: 1.5rem; transition: all 0.4s; }
+.metal-panel::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #8a2be2, transparent); opacity: 0.5; z-index: 1; }
+.panel-title { font-size: 1.05rem; color: #e1efff; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #2a2a2a; letter-spacing: 1.5px; display: flex; justify-content: space-between; transition: all 0.4s; }
+
+.file-card { display: flex; flex-direction: column; background: #080808; border: 1px solid #2a2a2a; border-radius: 4px; margin-bottom: 1rem; transition: all 0.2s; overflow: hidden; }
+.file-card:last-child { margin-bottom: 0; }
+.file-card:hover { border-color: #8a2be2; box-shadow: inset 0 0 15px rgba(138,43,226,0.3); }
+
+.file-card-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; cursor: pointer; flex-wrap: wrap; gap: 1rem; }
+.file-info { flex: 1; min-width: 200px; }
+.file-name { font-size: 1.1rem; color: #fff; font-weight: bold; margin-bottom: 0.3rem; font-family: 'JetBrains Mono', Consolas, monospace; transition: color 0.4s; }
+.file-desc { font-size: 0.85rem; color: #aaa; transition: color 0.4s; }
+.file-stats { font-size: 0.8rem; color: #666; margin-top: 0.4rem; display: flex; gap: 1rem; }
+
+.dl-btn { background: rgba(138,43,226,0.2); border: 1px solid #8a2be2; color: #fff; padding: 0.8rem 2rem; border-radius: 4px; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; font-family: 'Microsoft YaHei', sans-serif; font-weight: bold; letter-spacing: 1px; white-space: nowrap; }
+.dl-btn:hover { background: #8a2be2; box-shadow: 0 0 15px rgba(138,43,226,0.6); }
+.dl-btn:disabled { background: #222; border-color: #444; color: #666; cursor: not-allowed; box-shadow: none; }
+
+.file-card-expand { display: none; padding: 0 1.5rem 1.5rem 1.5rem; border-top: 1px dashed #333; margin-top: 0.5rem; padding-top: 1rem; }
+.file-card.expanded .file-card-expand { display: block; animation: fadeIn 0.3s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+.detail-row { display: flex; margin-bottom: 0.6rem; font-size: 0.85rem; }
+.detail-label { color: #777; width: 80px; flex-shrink: 0; }
+.detail-value { color: #ccc; word-break: break-all; font-family: 'JetBrains Mono', Consolas, monospace; }
+.old-version-box { margin-top: 1rem; padding: 1rem; background: #111; border: 1px solid #222; border-radius: 4px; text-align: center; color: #666; font-size: 0.85rem; }
+
+.auth-gate { text-align: center; padding: 4rem 1rem; }
+.auth-gate h2 { font-size: 1.5rem; color: #fff; margin-bottom: 1rem; font-family: 'Rajdhani', sans-serif; letter-spacing: 2px; transition: color 0.4s; }
+.auth-gate p { color: #888; margin-bottom: 2rem; transition: color 0.4s; }
+.auth-btn { display: inline-block; background: rgba(138,43,226,0.2); border: 1px solid #8a2be2; color: #fff; text-decoration: none; padding: 0.8rem 2.5rem; border-radius: 4px; font-size: 1rem; transition: all 0.3s; }
+.auth-btn:hover { background: #8a2be2; box-shadow: 0 0 20px rgba(138,43,226,0.6); }
+
+.toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #050505; color: #fff; padding: 0.8rem 2rem; border: 1px solid #8a2be2; box-shadow: 0 0 20px rgba(138,43,226,0.6); font-size: 0.9rem; z-index: 10000; opacity: 0; visibility: hidden; transition: opacity 0.2s; border-radius: 4px; }
+.toast.show { opacity: 1; visibility: visible; }
+
+body.light-theme { background-color: #eef2f5; color: #333; }
+body.light-theme::before { opacity: 0; pointer-events: none; }
+body.light-theme::after { box-shadow: none; }
+body.light-theme header { background: rgba(255, 255, 255, 0.85); border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+body.light-theme .logo-img { filter: none; }
+body.light-theme .logo-text { color: #111; text-shadow: none; }
+body.light-theme .nav-links > a { color: #555; }
+body.light-theme .nav-links > a:hover { color: #111; background: rgba(138,43,226,0.05); border-color: #ccc; }
+body.light-theme .nav-links > a.active { color: #8a2be2; text-shadow: none; border-color: #8a2be2; background: rgba(138,43,226,0.1); box-shadow: none; }
+body.light-theme .metal-panel { background: rgba(255, 255, 255, 0.95); border-color: #ddd; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+body.light-theme .metal-panel::before { opacity: 0.3; }
+body.light-theme .panel-title { color: #222; border-bottom-color: #eee; }
+body.light-theme .file-card { background: #fafafa; border-color: #eee; }
+body.light-theme .file-card:hover { border-color: #8a2be2; box-shadow: 0 4px 15px rgba(138,43,226,0.1); }
+body.light-theme .file-name { color: #111; }
+body.light-theme .file-desc { color: #666; }
+body.light-theme .file-stats { color: #888; }
+body.light-theme .file-card-expand { border-top-color: #ddd; }
+body.light-theme .detail-label { color: #888; }
+body.light-theme .detail-value { color: #333; }
+body.light-theme .old-version-box { background: #f0f0f0; border-color: #ddd; color: #888; }
+body.light-theme .dl-btn { background: rgba(138,43,226,0.05); color: #8a2be2; }
+body.light-theme .dl-btn:hover { background: #8a2be2; color: #fff; box-shadow: 0 0 15px rgba(138,43,226,0.4); }
+body.light-theme .user-avatar-btn, body.light-theme .theme-toggle-btn { background: rgba(255,255,255,0.9); border-color: #ccc; color: #666; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
+body.light-theme .user-avatar-btn:hover, body.light-theme .theme-toggle-btn:hover { border-color: #8a2be2; color: #8a2be2; }
+body.light-theme .user-avatar-btn.logged-in { background: #8a2be2; border-color: #8a2be2; color: #fff; }
+body.light-theme .hero { border-left-color: #8a2be2; }
+body.light-theme .hero h1 { color: #111; text-shadow: none; }
+body.light-theme .hero p { color: #666; }
+body.light-theme .auth-gate h2 { color: #111; }
+body.light-theme .auth-gate p { color: #666; }
+
+@media (max-width: 768px) {
+  header { flex-direction: column; padding: 0.8rem 2%; background: rgba(10, 8, 12, 0.6); position: relative; }
+  body.light-theme header { background: rgba(255, 255, 255, 0.9); }
+  .user-avatar-btn { position: absolute; top: 0.8rem; right: 2%; transform: none; }
+  .theme-toggle-btn { position: absolute; top: 0.8rem; right: calc(2% + 55px); transform: none; }
+  .nav-links { width: 100%; justify-content: center; margin-top: 0.5rem; margin-right: 0; }
+  .logo-img { width: 40px; height: 40px; }
+  .logo-text { font-size: 1.2rem; }
+  .hero h1 { font-size: 2rem; }
+  .file-card-header { flex-direction: column; align-items: flex-start; }
+  .dl-btn { width: 100%; margin-top: 0.5rem; }
+}
+</style>
+
+<script id="noticeRedirect">
+(function () {
+  if (/[?&]full=1/.test(location.search)) return;
+  if (/notice\.html/.test(location.pathname)) return;
+  location.replace('/notice.html?v=20261221p');
+})();
+</script>
+</head>
+<body>
+
+<header>
+  <a class="logo-container" href="./index.html">
+    <img src="./logo.png" alt="Logo" class="logo-img">
+    <div class="logo-text">Bohemia Project</div>
+  </a>
+  
+  <div class="nav-links">
+    <a href="./index.html">YRRE复刻</a>
+    <a href="./index.html">波西米亚计划</a>
+    <a href="./index.html">攻略</a>
+    <a href="./community.html">社区</a>
+    <a href="./download.html" class="active">下载</a>
+    <a href="./index.html">更新日志与鸣谢</a>
+    <a href="./index.html">关于</a>
+  </div>
+
+  <div class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" title="切换深浅主题"></div>
+
+  <a class="user-avatar-btn" id="userAvatarBtn" href="./index.html">
+    <svg id="defaultAvatarIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    <span id="userAvatarText" style="display:none;"></span>
+  </a>
+</header>
+
+<div class="main-container">
+  <div class="download-layout">
+    
+    <div class="hero">
+      <h1>TASK DOWNLOAD</h1>
+      <p>任务文件下载</p>
+    </div>
+
+    <div class="warning-text">本任务包为心灵终结公开免费同人任务，严禁任何形式剽窃与倒卖。</div>
+
+    <div class="metal-panel quota-panel" id="quotaPanel">
+      <div class="panel-title">下载额度通知</div>
+      <div class="quota-row"><span class="quota-label">账户余额</span><span class="quota-val" id="quotaBalance">查询中…</span></div>
+      <div class="quota-row"><span class="quota-label">额度状态</span><span class="quota-val" id="quotaTimes">--</span></div>
+      <div class="quota-tip" id="quotaTip"><span class="quota-dot" id="quotaDot"></span>每 30 秒自动刷新，以账户实际余额换算（163MB 单次约 ¥0.09）</div>
+    </div>
+
+    <div id="gate" style="display:none" class="metal-panel auth-gate">
+      <h2>ACCESS DENIED</h2>
+      <p>任务文件下载需要注册并登录账号。<br>登录后即可查看全部可下载文件。</p>
+      <a class="auth-btn" href="./index.html">返回首页登录</a>
+    </div>
+
+    <div id="main" style="display:none">
+      <div class="metal-panel">
+        <div class="panel-title">可下载文件列表</div>
+        <div id="fileList"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var SESSION_KEY = 'userToken';
+var DOWNLOAD_FILES = [
+  {
+    name: 'BPA0.15B.zip',
+    desc: '波西米亚计划 0.15b 测试版',
+    size: '约 163.6 MB',
+    version: 'v0.15b',
+    assetId: '687721306',
+    bytes: 163582744,
+    sha256: 'f6babb5badc355afd031599d6ebc9a164f04d77c30c4af720b472fd6d82d1798'
+  },
+  {
+    name: 'YRRE1.8.2D.zip',
+    desc: 'YRRE复刻 1.8.2d 测试版',
+    size: '约 35.6 MB',
+    version: 'v1.8.2d',
+    assetId: '687521599',
+    bytes: 35620011,
+    sha256: '05dbd59d7e2561653bda590de676cd14658c31d2d1891ad42e0cf68dbd6b32e3'
+  }
+];
+
+var sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+var moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+function initTheme() {
+  var currentTheme = localStorage.getItem('theme') || 'dark';
+  var btn = document.getElementById('themeToggle');
+  if (currentTheme === 'light') {
+    document.body.classList.add('light-theme');
+    btn.innerHTML = moonIcon;
+    btn.title = '切换为深色模式';
+  } else {
+    document.body.classList.remove('light-theme');
+    btn.innerHTML = sunIcon;
+    btn.title = '切换为浅色模式';
+  }
+}
+
+function toggleTheme() {
+  var btn = document.getElementById('themeToggle');
+  if (document.body.classList.contains('light-theme')) {
+    document.body.classList.remove('light-theme');
+    localStorage.setItem('theme', 'dark');
+    btn.innerHTML = sunIcon;
+    btn.title = '切换为浅色模式';
+  } else {
+    document.body.classList.add('light-theme');
+    localStorage.setItem('theme', 'light');
+    btn.innerHTML = moonIcon;
+    btn.title = '切换为深色模式';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  refreshQuota();
+  if (quotaTimer) clearInterval(quotaTimer);
+  quotaTimer = setInterval(refreshQuota, 30000);
+
+  initTheme();
+  
+  const user = localStorage.getItem('username');
+  const avatarBtn = document.getElementById('userAvatarBtn');
+  const defaultIcon = document.getElementById('defaultAvatarIcon');
+  const avatarText = document.getElementById('userAvatarText');
+
+  if (user) {
+    avatarBtn.classList.add('logged-in');
+    defaultIcon.style.display = 'none';
+    avatarText.style.display = 'block';
+    avatarText.textContent = user.charAt(0).toUpperCase();
+    avatarBtn.title = `已登录: ${user}`;
+    avatarBtn.href = './profile.html';
+  }
+  checkLogin();
+});
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+
+var QUOTA_API = 'https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit';
+var quotaTimer = null;
+var quotaBalance = null;
+var quotaReserve = 0.5;
+var PRICE_PER_GB = 0.5;
+
+function perFileCost(file) {
+  var bytes = Number(file.bytes) || 0;
+  return bytes / 1000000000 * PRICE_PER_GB;
+}
+
+function updateCardQuotas() {
+  DOWNLOAD_FILES.forEach(function (file, idx) {
+    var el = document.getElementById('quota-' + idx);
+    if (!el) return;
+    if (quotaBalance === null) { el.textContent = '--'; el.classList.remove('warn'); return; }
+    var cost = perFileCost(file);
+    var usable = Math.max(0, quotaBalance - quotaReserve);
+    var n = cost > 0 ? Math.floor(usable / cost) : 0;
+    el.textContent = n + ' 次';
+    el.classList.toggle('warn', n <= 0);
+  });
+}
+
+function refreshQuota() {
+  var balEl = document.getElementById('quotaBalance');
+  var tEl = document.getElementById('quotaTimes');
+  var tipEl = document.getElementById('quotaTip');
+  var dot = document.getElementById('quotaDot');
+  if (!balEl) return;
+  fetch(QUOTA_API, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ action: 'dl_quota' })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.success) {
+      balEl.textContent = '查询失败';
+      balEl.classList.add('warn');
+      tEl.textContent = '--';
+      if (dot) dot.className = 'quota-dot bad';
+      return;
+    }
+    var bal = parseFloat(j.balance);
+    quotaBalance = isFinite(bal) ? bal : null;
+    var rs = parseFloat(j.reserve);
+    if (isFinite(rs)) quotaReserve = rs;
+    updateCardQuotas();
+    balEl.textContent = '¥' + j.balance;
+    balEl.classList.toggle('warn', bal <= 0);
+    var ok = bal - quotaReserve > 0;
+    tEl.textContent = ok ? '正常' : '已暂停';
+    tEl.classList.toggle('warn', !ok);
+    if (dot) dot.className = 'quota-dot' + (ok ? '' : ' bad');
+    if (tipEl) {
+      tipEl.innerHTML = '<span class="quota-dot' + (ok ? '' : ' bad') + '"></span>' +
+        (ok ? '每 30 秒刷新；余额低于 ¥' + quotaReserve.toFixed(2) + ' 时下载会自动暂停' : '余额已低于 ¥' + quotaReserve.toFixed(2) + '，下载已自动暂停，请先充值');
+    }
+  }).catch(function () {
+    balEl.textContent = '网络异常';
+    balEl.classList.add('warn');
+  });
+}
+
+function checkLogin() {
+  var token = localStorage.getItem(SESSION_KEY);
+  if (!token) { 
+    showGate(); 
+    return; 
+  }
+  
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action: 'check_session', sessionToken: token})
+  }).then(function(r){ 
+    if(!r.ok) throw new Error('Network response was not ok');
+    return r.json(); 
+  }).then(function(data){
+    if (data && data.ok && data.loggedIn) { 
+      showMain(); 
+    } else { 
+      showGate(); 
+      showToast('登录状态已过期，请重新登录');
+    }
+  }).catch(function(err){ 
+    showGate(); 
+    console.error('Login check failed:', err);
+  });
+}
+
+function showGate() {
+  document.getElementById('gate').style.display = 'block';
+  document.getElementById('main').style.display = 'none';
+}
+
+function showMain() {
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  renderFiles();
+  fetchAndRenderFiles();
+}
+
+function fetchAndRenderFiles() {
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action: 'get_download_stats'})
+  }).then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data && data.success && data.data) {
+        data.data.forEach(function(stat) {
+          var file = DOWNLOAD_FILES.find(function(f) { return f.assetId === stat.assetId; });
+          if (file) {
+            file.today = stat.today;
+            file.total = stat.total;
+          }
+        });
+      }
+      
+      renderFiles();
+      
+    }).catch(function(){
+      renderFiles();
+    });
+}
+
+function renderFiles() {
+  var list = document.getElementById('fileList');
+  list.innerHTML = '';
+  DOWNLOAD_FILES.forEach(function(file, idx){
+    var card = document.createElement('div');
+    card.className = 'file-card';
+    card.id = 'card-' + idx;
+    
+    var todayStr = file.today !== undefined ? file.today : 0;
+    var totalStr = file.total !== undefined ? file.total : 0;
+    
+    card.innerHTML = 
+      '<div class="file-card-header" onclick="toggleExpand(' + idx + ')">' +
+        '<div class="file-info">' +
+          '<div class="file-name">' + esc(file.name) + '</div>' +
+          '<div class="file-desc">' + esc(file.desc) + '</div>' +
+          '<div class="file-stats">' +
+            '<span>今日下载: ' + todayStr + '</span>' +
+            '<span>总计下载: ' + totalStr + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card-quota"><span class="card-quota-label">剩余可下载</span><span class="card-quota-val" id="quota-' + idx + '">--</span></div>' +
+        '<button class="dl-btn" onclick="event.stopPropagation(); startDownload(this, ' + idx + ')">立即下载</button>' +
+      '</div>' +
+      '<div class="file-card-expand">' +
+        '<div class="detail-row"><div class="detail-label">文件大小</div><div class="detail-value">' + esc(file.size) + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">当前版本</div><div class="detail-value">' + esc(file.version) + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">SHA256</div><div class="detail-value">' + esc(file.sha256 || '暂无') + '</div></div>' +
+        '<div class="old-version-box">历史版本同步更新中...</div>' +
+      '</div>';
+      
+    list.appendChild(card);
+  });
+  updateCardQuotas();
+}
+
+function toggleExpand(idx) {
+  var card = document.getElementById('card-' + idx);
+  card.classList.toggle('expanded');
+}
+
+function startDownload(btn, idx) {
+  var file = DOWNLOAD_FILES[idx];
+  btn.disabled = true;
+  btn.textContent = '正在连接...';
+  
+  var token = localStorage.getItem(SESSION_KEY);
+  if (!token) {
+    btn.disabled = false;
+    btn.textContent = '立即下载';
+    alert('请先登录');
+    return;
+  }
+
+  try {
+    fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        action: 'record_download',
+        assetId: file.assetId,
+        email: localStorage.getItem('userEmail') || '',
+        username: localStorage.getItem('userName') || ''
+      })
+    }).catch(function(){});
+  } catch (e) {}
+
+  fetch('https://yrre-web-d6gmu6omia4aef1b0-1316112015.ap-shanghai.app.tcloudbase.com/api/submit', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ action: 'download_link', sessionToken: token, assetId: file.assetId })
+  }).then(function(r){ return r.json(); }).then(function(j){
+    if (j && j.success && j.url) {
+      window.location.href = j.url;
+    } else {
+      btn.disabled = false;
+      btn.textContent = '立即下载';
+      alert((j && j.error) || '下载失败');
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = '立即下载';
+    alert('网络异常');
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
