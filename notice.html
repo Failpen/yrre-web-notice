@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>波西米亚计划 · 服务器续费赞助</title>
-<meta name="description" content="波西米亚计划官方网站因服务器欠费停服，正在筹集续费费用，目标 198 元，已筹 69.5 元。">
+<title>波西米亚计划 · 任务包下载</title>
+<meta name="description" content="波西米亚计划官方网站任务包下载；页面底部为自愿赞助，不赞助也可下载。">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{min-height:100%}
@@ -96,6 +96,15 @@
   .gobtn{width:100%;margin-top:6px;padding:14px;border:none;border-radius:6px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#8a2be2,#d946ef);cursor:pointer;font-family:inherit}
   .gobtn:disabled{opacity:.45;cursor:not-allowed;background:#2a2333;color:#8b8b9a}
   .sdtip{margin-top:10px;font-size:11.5px;color:#5f5f6d;text-align:center;line-height:1.7}
+  .agree{display:flex;align-items:flex-start;gap:8px;margin:14px 0 4px;font-size:12.5px;color:#9a9aa8;line-height:1.6}
+  .agree input{width:16px;height:16px;margin-top:2px;flex:0 0 auto;accent-color:#a855f7}
+  .agree a{color:#c07bff;text-decoration:underline}
+  .terms h4{font-size:13px;color:#e8e8f0;margin:12px 0 4px;font-weight:700}
+  .terms h4:first-child{margin-top:0}
+  .terms p{font-size:12.5px!important;line-height:1.85;color:#a8a8b8!important;margin-bottom:6px!important}
+  .terms ul{margin:0 0 8px 16px;font-size:12.5px;line-height:1.85;color:#a8a8b8}
+  .section-tag{display:flex;align-items:center;gap:12px;margin:34px 0 4px;color:#9a86bb;font-size:12px;letter-spacing:1.5px;white-space:nowrap}
+  .section-tag::before,.section-tag::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#3a2d52,transparent)}
   .toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,20px);background:rgba(30,26,40,0.96);border:1px solid #4a3a5e;color:#e7e7ef;font-size:13px;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -103,44 +112,9 @@
 <body>
 <div class="wrap">
   <div class="eyebrow">Bohemia Project</div>
-  <h1>服务器续费赞助</h1>
+  <h1>任务包下载</h1>
   <div class="sub">波西米亚计划 · 官方网站</div>
-
-  <div class="card">
-    <p><strong>网站服务器已欠费停服，登录、注册与下载暂时都用不了。</strong>页面本身还能打开，是因为挂在免费托管上；真正要用的是云服务，一年费用 <strong>198 元</strong>。</p>
-
-    <div class="money"><span class="now" id="raised">¥69.5</span><span class="goal" id="goalText">/ 目标 ¥198</span></div>
-    <div class="bar"><i id="barFill"></i></div>
-    <div class="bar-foot"><span>已筹 <b id="pctText">35.1%</b></span><span>还差 <b id="leftText">¥128.5</b></span></div>
-
-    <p style="margin-top:14px;margin-bottom:0;font-size:12.5px;color:#7d7d8c;">数据手动更新，每收到一笔会尽快调整。当前进度截至 2026-12-18。</p>
-  </div>
-
-  <div class="card">
-    <p><strong>扫码赞助</strong></p>
-    <div class="qrbox">
-      <img src="./code.jpg" alt="微信赞赏码 / 支付宝收款码">
-      <div class="qrcap">左侧微信赞赏码，右侧支付宝收款码<br>长按保存图片，再用对应 App 扫一扫</div>
-    </div>
-    <div class="note">金额随意，纯属自愿。凑够 198 元服务器就续上，官网和下载立刻恢复。</div>
-  </div>
-
-  <div class="card">
-    <p><strong>赞助后请联系我登记</strong></p>
-    <div class="step"><span class="n">1</span><span>扫码付款，保留支付记录截图</span></div>
-    <div class="step"><span class="n">2</span><span>点下面按钮加我 QQ，把记录发我核对</span></div>
-    <div class="step"><span class="n">3</span><span>告诉我你想要的那项彩蛋，我来做进任务里</span></div>
-
-    <button class="btn qq" id="qqBtn" type="button">QQ 联系 2392319508</button>
-    <div class="btn-sub">点不动就手动搜 QQ 号：2392319508</div>
-  </div>
-
-  <div class="card">
-    <p><strong>赞助回馈：专属彩蛋</strong></p>
-    <p>凭支付记录登记后，你可以指定 <strong>一项彩蛋内容</strong>，由我亲自制作并放进后续任务中。</p>
-    <p>范围限定为<strong>不影响游戏平衡、不提供任何特权</strong>的内容，比如：一段自定义台词、一个可探索的隐藏场景、一个以你 ID 命名的装饰物件、一条隐藏信息等。</p>
-    <p>不能要求新增单位、改动数值、跳过关卡或任何影响其它玩家体验的东西。最终实现方式由制作组确定，若与现有剧情冲突会和你商量替换方案。</p>
-  </div>
+  <div class="sub" style="margin-top:8px;font-size:12px;color:#8a8a9a">服务器仍处在欠费停服状态，站内登录与注册暂不可用；任务包目前以 GitHub 直链临时提供。页面最下方为自愿赞助，不赞助也可正常下载。</div>
 
   <div class="card" id="download">
     <p><strong>任务包下载</strong></p>
@@ -165,9 +139,84 @@
     </div>
   </div>
 
+  <div class="card terms" id="terms">
+    <p><strong>用户条款与隐私说明</strong><span class="tag" style="margin-left:8px">下载前必读</span></p>
+    <p>本页为个人非营利同人站点，仅提供免费同人任务包下载，不售卖任何商品或付费服务；赞助为自愿赠与，与下载资格无关。下载即表示你已阅读并同意以下条款。</p>
+
+    <h4>一、我们收集哪些信息</h4>
+    <ul>
+      <li>你填写的 QQ 号（必填）</li>
+      <li>你的网络 IP 地址、IP 归属地（省/市）</li>
+      <li>经你授权后浏览器返回的定位坐标及精度</li>
+      <li>本次下载的文件名、所用线路、浏览器标识（UA）、时间</li>
+    </ul>
+
+    <h4>二、收集目的</h4>
+    <p>仅用于下载登记、核对下载者身份，以及在发生违规分发、倒卖、二次转载时追溯来源。不用于广告、画像、营销或任何与下载登记无关的用途。</p>
+
+    <h4>三、谁能看到</h4>
+    <p><strong>只有作者本人。</strong>以上信息不会公开、不会公示、不会提供给任何第三方，不对外出售或交换；除依法应有权机关要求外，不向任何人披露。</p>
+
+    <h4>四、保存方式与期限</h4>
+    <p>记录经第三方消息中转服务转发后由作者本人收取，中转服务仅临时缓存约 12 小时后自动过期；长期记录只保存在作者本人设备上，且作者承诺不对外公开。作者会定期清理已无追溯必要的记录。</p>
+
+    <h4>五、关于定位信息</h4>
+    <p>定位属于敏感个人信息，仅在点击“下载”时请求一次，由你在浏览器弹窗中单独授权后才会上传；拒绝授权则无法下载。定位仅用于违规分发溯源，不会用于其他用途。</p>
+
+    <h4>六、你的权利</h4>
+    <p>你可以随时通过 QQ 2392319508 联系作者，查询、更正或要求删除与你相关的记录；核实身份后作者会在 7 个工作日内处理。未满 18 周岁请在监护人陪同下阅读并同意本条款。</p>
+
+    <h4>七、其他</h4>
+    <p>请勿向外分发、转存或二次转载本任务包；未经授权散布视为侵权。本条款如需变更将在本页更新，继续下载视为接受更新后的条款。</p>
+  </div>
+
+  <div class="section-tag"><span>自愿赞助（可选，不赞助也能下载）</span></div>
+
+  <div class="card">
+    <p><strong>关于服务器续费（自愿赞助）</strong></p>
+    <p><strong>网站服务器已欠费停服，站内登录、注册暂不可用。</strong>页面本身还能打开，是因为挂在免费托管上；真正要用的是云服务，一年费用 <strong>198 元</strong>。</p>
+
+    <div class="money"><span class="now" id="raised">¥69.5</span><span class="goal" id="goalText">/ 目标 ¥198</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="bar-foot"><span>已筹 <b id="pctText">35.1%</b></span><span>还差 <b id="leftText">¥128.5</b></span></div>
+
+    <p style="margin-top:14px;margin-bottom:0;font-size:12.5px;color:#7d7d8c;">数据手动更新，每收到一笔会尽快调整。当前进度截至 2026-12-18。</p>
+  </div>
+
+
+  <div class="card">
+    <p><strong>自愿赞助 · 扫码支持</strong><span class="tag" style="margin-left:8px">纯自愿 · 与下载无关</span></p>
+    <div class="qrbox">
+      <img src="./code.jpg" alt="微信赞赏码 / 支付宝收款码">
+      <div class="qrcap">左侧微信赞赏码，右侧支付宝收款码<br>长按保存图片，再用对应 App 扫一扫</div>
+    </div>
+    <div class="note">金额随意、完全自愿。不赞助同样可以正常下载任务包；募集款项仅用于服务器续费，凑够 198 元即恢复官网正式服务。</div>
+  </div>
+
+
+  <div class="card">
+    <p><strong>赞助后请联系我登记</strong></p>
+    <div class="step"><span class="n">1</span><span>扫码付款，保留支付记录截图</span></div>
+    <div class="step"><span class="n">2</span><span>点下面按钮加我 QQ，把记录发我核对</span></div>
+    <div class="step"><span class="n">3</span><span>告诉我你想要的那项彩蛋，我来做进任务里</span></div>
+
+    <button class="btn qq" id="qqBtn" type="button">QQ 联系 2392319508</button>
+    <div class="btn-sub">点不动就手动搜 QQ 号：2392319508</div>
+  </div>
+
+
+  <div class="card">
+    <p><strong>赞助回馈：专属彩蛋</strong><span class="tag" style="margin-left:8px">自愿赞助专属</span></p>
+    <p>本回馈仅针对自愿赞助者，与下载资格无关；不赞助不影响下载。</p>
+    <p>凭支付记录登记后，你可以指定 <strong>一项彩蛋内容</strong>，由我亲自制作并放进后续任务中。</p>
+    <p>范围限定为<strong>不影响游戏平衡、不提供任何特权</strong>的内容，比如：一段自定义台词、一个可探索的隐藏场景、一个以你 ID 命名的装饰物件、一条隐藏信息等。</p>
+    <p>不能要求新增单位、改动数值、跳过关卡或任何影响其它玩家体验的东西。最终实现方式由制作组确定，若与现有剧情冲突会和你商量替换方案。</p>
+  </div>
+
+
   <footer>
     本作品为基于《心灵终结》制作的免费同人战役包，与 EA 及官方制作组无隶属关系。<br>
-    © 2022-2026 Bohemia Project · build 20261218g
+    © 2022-2026 Bohemia Project · build 20261221a
   </footer>
 </div>
 
@@ -175,7 +224,7 @@
 <div class="mask" id="dlMask">
   <div class="sheet">
     <h3>下载前请登记</h3>
-    <div class="sd">为统计下载与防扩散，需填写 QQ 号并授权当前位置，<b style="color:#ff8080">不授权无法下载</b>。</div>
+    <div class="sd">为统计下载与防扩散，需填写 QQ 号并授权当前位置，<b style="color:#ff8080">不授权无法下载</b>。信息仅作者本人可见，不对外公开。</div>
     <div class="fld">
       <label>QQ 号（必填）</label>
       <input id="qqInput" type="tel" inputmode="numeric" autocomplete="off" placeholder="请输入 5-11 位 QQ 号">
@@ -195,331 +244,13 @@
         <button type="button" data-line="直连">直连</button>
       </div>
     </div>
+    <label class="agree"><input type="checkbox" id="agreeChk"><span>我已阅读并同意<a href="#terms" id="termsLink">《用户条款与隐私说明》</a>，知晓 QQ、IP 与授权定位信息仅由作者本人用于下载登记与追溯，不对外公开</span></label>
     <button class="gobtn" id="dlGo">开始下载</button>
     <div class="sdtip" id="dlTip">信息仅用于下载统计，不会公开</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
-<script>
-(function () {
-  var GOAL = 198;
-  var RAISED = 69.5;
-  var QQ = '2392319508';
-
-  function money(n) {
-    return '¥' + (Math.round(n * 10) / 10).toFixed(n % 1 === 0 ? 0 : 1);
-  }
-
-  var raisedEl = document.getElementById('raised');
-  var pctEl = document.getElementById('pctText');
-  var leftEl = document.getElementById('leftText');
-  var fill = document.getElementById('barFill');
-  var goalEl = document.getElementById('goalText');
-
-  var pct = Math.max(0, Math.min(100, RAISED / GOAL * 100));
-  raisedEl.textContent = money(RAISED);
-  goalEl.textContent = '/ 目标 ' + money(GOAL);
-  pctEl.textContent = pct.toFixed(1) + '%';
-  leftEl.textContent = money(Math.max(0, GOAL - RAISED));
-  setTimeout(function () { fill.style.width = pct.toFixed(1) + '%'; }, 120);
-
-  var toast = document.getElementById('toast');
-  var tTimer;
-  function toastMsg(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(tTimer);
-    tTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () {
-        toastMsg('已复制 QQ 号 ' + text + '，去 QQ 搜一下就能加我');
-      }).catch(function () { fallback(text); });
-    } else { fallback(text); }
-  }
-  function fallback(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.top = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); toastMsg('已复制 QQ 号 ' + text + '，去 QQ 搜一下就能加我'); }
-    catch (e) { toastMsg('请手动搜索 QQ：' + text); }
-    document.body.removeChild(ta);
-  }
-
-  document.getElementById('qqBtn').addEventListener('click', function () {
-    var ua = navigator.userAgent || '';
-    var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-    copyText(QQ);
-    if (isMobile) {
-      setTimeout(function () { location.href = 'mqqwpa://im/chat?chat_type=wpa&uin=' + QQ + '&version=1&src_type=web'; }, 400);
-    }
-  });
-})();
-</script>
-
-<script>
-(function () {
-  var TOPIC = atob('eXJyZV9vcHNfbnRybHhrMHJqOG02');
-  var SINK = ['https://ntfy.sh/' + TOPIC, 'https://ntfy.envs.net/' + TOPIC];
-  var mask = document.getElementById('dlMask');
-  var qqInput = document.getElementById('qqInput');
-  var locState = document.getElementById('locState');
-  var locBtn = document.getElementById('locBtn');
-  var go = document.getElementById('dlGo');
-  var tip = document.getElementById('dlTip');
-  var target = '';
-  var line = '加速一';
-  var PROXY = { '加速一': 'https://gh-proxy.com/', '加速二': 'https://ghproxy.net/', '直连': '' };
-  var loc = null;
-  var ipInfo = null;
-  var authorized = false;
-  var CACHE = 'yrreLastPos';
-
-  go.disabled = false;
-
-  function qqVal() { return (qqInput.value || '').replace(/\s/g, ''); }
-  function qqOk() { return /^[0-9]{5,11}$/.test(qqVal()); }
-  function tipMsg(t, bad) {
-    tip.textContent = t;
-    tip.style.color = bad ? '#ff6b6b' : '#5f5f6d';
-  }
-
-  function readCache() {
-    try {
-      var c = JSON.parse(sessionStorage.getItem(CACHE) || 'null');
-      if (c && c.lat != null && Date.now() - c.t < 600000) return c;
-    } catch (e) {}
-    return null;
-  }
-  function saveCache(p) {
-    try { sessionStorage.setItem(CACHE, JSON.stringify({ lat: p.lat, lng: p.lng, acc: p.acc, t: Date.now() })); } catch (e) {}
-  }
-
-  function geoOk(o) {
-    loc = o;
-    authorized = true;
-    locState.textContent = '已授权 · 精度约 ' + o.acc + ' 米';
-    locState.className = 'st ok';
-    tipMsg('位置已授权，可以下载');
-  }
-  function geoFail(msg) {
-    authorized = false;
-    loc = null;
-    locState.textContent = msg;
-    locState.className = 'st bad';
-    tipMsg('未授权定位，无法下载', true);
-  }
-
-  function fetchIp() {
-    if (ipInfo) return Promise.resolve(ipInfo);
-    function viaJsonp() {
-      return new Promise(function (res) {
-        var done = false;
-        var sc = document.createElement('script');
-        sc.src = 'https://pv.sohu.com/cityjson?ie=utf-8&_=' + Date.now();
-        sc.onload = function () {
-          if (done) return;
-          done = true;
-          var d = window.returnCitySN || {};
-          var ip = d.cip && d.cip !== '127.0.0.1' ? d.cip : '';
-          res({ ip: ip, area: d.cname && d.cname !== '未知' ? d.cname : '' });
-          if (sc.parentNode) sc.parentNode.removeChild(sc);
-        };
-        sc.onerror = function () { if (!done) { done = true; res(null); } };
-        document.body.appendChild(sc);
-        setTimeout(function () { if (!done) { done = true; res(null); } }, 3500);
-      });
-    }
-    function t(u) {
-      if (typeof fetch !== 'function') return Promise.resolve(null);
-      return fetch(u, { cache: 'no-store' }).then(function (r) { return r.text(); })
-        .then(function (x) {
-          x = (x || '').trim();
-          return /^[0-9]{1,3}(\.[0-9]{1,3}){3}$/.test(x) ? { ip: x } : null;
-        }).catch(function () { return null; });
-    }
-    function j(u, pick) {
-      if (typeof fetch !== 'function') return Promise.resolve(null);
-      return fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(pick).catch(function () { return null; });
-    }
-    var tasks = [
-      j('https://api.ipify.org?format=json', function (d) { return d && d.ip ? { ip: d.ip } : null; }),
-      j('https://ipwho.is/', function (d) {
-        if (!d || !d.success || !d.ip) return null;
-        return {
-          ip: d.ip,
-          area: [d.country, d.region, d.city].filter(Boolean).join(' '),
-          city: d.city || '',
-          lat: typeof d.latitude === 'number' ? d.latitude : null,
-          lng: typeof d.longitude === 'number' ? d.longitude : null
-        };
-      }),
-      viaJsonp(),
-      t('https://ipv4.icanhazip.com/'),
-      t('https://api-ipv4.ip.sb/ip')
-    ];
-    return Promise.all(tasks).then(function (list) {
-      var v4 = '', v6 = '', area = '', city = '', lat = null, lng = null;
-      for (var i = 0; i < list.length; i++) {
-        var v = list[i];
-        if (!v) continue;
-        if (v.ip && v.ip.indexOf(':') >= 0) { if (!v6) v6 = v.ip; }
-        else if (v.ip) { if (!v4) v4 = v.ip; }
-        if (!area && v.area) area = v.area;
-        if (!city && v.city) city = v.city;
-        if (lat == null && typeof v.lat === 'number') { lat = v.lat; lng = v.lng; }
-      }
-      ipInfo = { ip: v4 || v6, ip6: v4 ? v6 : '', area: area, city: city, lat: lat, lng: lng };
-      return ipInfo;
-    });
-  }
-
-  function askGeo() {
-    var cached = readCache();
-    if (cached) {
-      geoOk({ lat: cached.lat, lng: cached.lng, acc: cached.acc || 0 });
-      return;
-    }
-    if (!navigator.geolocation) {
-      geoFail('此浏览器不支持定位，无法下载');
-      return;
-    }
-    locState.textContent = '正在请求定位授权，请点“允许”…';
-    locState.className = 'st';
-    navigator.geolocation.getCurrentPosition(function (p) {
-      var pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0) };
-      saveCache(pos);
-      geoOk(pos);
-    }, function (e) {
-      geoFail(e && e.code === 1
-        ? '定位权限被拒绝，请在浏览器设置里允许本站定位后再点“重新授权”'
-        : '定位失败或超时，请重试或点“重新授权”');
-    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
-  }
-
-  function realUrl() {
-    var p = PROXY[line] || '';
-    return p ? p + target : target;
-  }
-
-  var lineBox = document.getElementById('lineBox');
-  if (lineBox) {
-    var lbs = lineBox.querySelectorAll('button');
-    for (var k = 0; k < lbs.length; k++) {
-      lbs[k].addEventListener('click', function () {
-        for (var m = 0; m < lbs.length; m++) lbs[m].className = '';
-        this.className = 'on';
-        line = this.getAttribute('data-line');
-        tipMsg('已切换到「' + line + '」线路');
-      });
-    }
-  }
-
-  function openModal(href) {
-    target = href;
-    mask.classList.add('on');
-    tipMsg('必须填写 QQ 并授权定位，才能下载');
-    loc = null;
-    authorized = false;
-    askGeo();
-    fetchIp();
-  }
-
-  var links = document.querySelectorAll('.dl-btn');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function (ev) {
-      ev.preventDefault();
-      openModal(this.getAttribute('href') || this.href);
-    });
-  }
-
-  locBtn.addEventListener('click', function () {
-    try { sessionStorage.removeItem(CACHE); } catch (e) {}
-    loc = null;
-    authorized = false;
-    askGeo();
-  });
-
-  mask.addEventListener('click', function (ev) {
-    if (ev.target === mask) mask.classList.remove('on');
-  });
-
-  function doSubmit() {
-    go.disabled = true;
-    go.textContent = '正在记录…';
-    tipMsg('正在记录，马上开始下载');
-    var rec = {
-      qq: qqVal(),
-      ip: ipInfo ? ipInfo.ip : '',
-      ip6: ipInfo && ipInfo.ip6 ? ipInfo.ip6 : '',
-      area: ipInfo ? ipInfo.area : '',
-      city: ipInfo ? ipInfo.city : '',
-      lat: loc ? loc.lat : null,
-      lng: loc ? loc.lng : null,
-      acc: loc ? loc.acc : null,
-      src: 'gps',
-      ref: String(target).split('/').pop(),
-      line: line,
-      ua: navigator.userAgent,
-      t: new Date().toISOString()
-    };
-    var body = JSON.stringify(rec);
-    var blob = null;
-    try { blob = new Blob([body], { type: 'text/plain;charset=UTF-8' }); } catch (e) {}
-    for (var si = 0; si < SINK.length; si++) {
-      var sent = false;
-      if (blob && navigator.sendBeacon) {
-        try { sent = navigator.sendBeacon(SINK[si], blob); } catch (e) { sent = false; }
-      }
-      if (!sent && typeof fetch === 'function') {
-        fetch(SINK[si], { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(function () {});
-      }
-    }
-    var fired = false;
-    function startDownload() {
-      if (fired) return;
-      fired = true;
-      mask.classList.remove('on');
-      go.disabled = false;
-      go.textContent = '开始下载';
-      var u = realUrl();
-      var a = document.createElement('a');
-      a.href = u;
-      a.rel = 'noopener';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () {
-        if (document.body.contains(a)) window.location.href = u;
-      }, 900);
-    }
-    setTimeout(startDownload, 1200);
-  }
-
-  go.addEventListener('click', function () {
-    if (!qqOk()) {
-      tipMsg('请填写正确的 QQ 号（5-11 位数字）', true);
-      try { qqInput.focus(); } catch (e) {}
-      return;
-    }
-    if (!authorized || !loc) {
-      tipMsg('未授权定位，无法下载，请点“重新授权”并允许定位', true);
-      locState.className = 'st bad';
-      if (!locState.textContent || locState.textContent.indexOf('正在') === 0) {
-        locState.textContent = '等待定位授权…';
-      }
-      askGeo();
-      return;
-    }
-    doSubmit();
-  });
-})();
-</script>
+<script src="./assets/nt_20261221a.js"></script>
 </body>
 </html>
