@@ -107,6 +107,10 @@
   .section-tag::before,.section-tag::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#3a2d52,transparent)}
   .dl-raw{font-size:11.5px;color:#7d7d8c;margin:-2px 0 12px;line-height:1.7;word-break:break-all}
   .dl-raw a{color:#9d8bd6;text-decoration:none}
+  .sheet.terms{max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(26px + env(safe-area-inset-bottom));animation:up .26s ease}
+  .sheet.terms .gobtn{margin-top:16px}
+  .sheet.terms h4{margin-top:14px}
+  .note a{text-decoration:none}
   .toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,20px);background:rgba(30,26,40,0.96);border:1px solid #4a3a5e;color:#e7e7ef;font-size:13px;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -136,42 +140,11 @@
       <a class="dl-btn" href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/YRRE1.8.2D.zip">下载</a>
     </div>
     <div class="dl-raw">GitHub 原网址：<a href="https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/YRRE1.8.2D.zip" target="_blank" rel="noopener">https://github.com/Failpen/yrre-web-notice/releases/download/dl-v1/YRRE1.8.2D.zip</a><br>如果你对本站不信任，也可以直接前往 GitHub 仓库页下载：<a href="https://github.com/Failpen/yrre-web-notice/releases/tag/dl-v1" target="_blank" rel="noopener">https://github.com/Failpen/yrre-web-notice/releases/tag/dl-v1</a></div>
-    <div class="note">两个包托管在 GitHub，点击即下，不消耗服务器额度。国内网络直连 GitHub 经常超时，弹窗里可切「加速一 / 加速二」换线路；都不通就换个网络或改用电脑下载。</div>
+    <div class="note">两个包托管在 GitHub，点击即下，不消耗服务器额度。国内网络直连 GitHub 经常超时，弹窗里可切「加速一 / 加速二」换线路；都不通就换个网络或改用电脑下载。<br>下载前请阅读<a href="#terms" id="termsOpen" style="color:#c07bff">《用户协议与隐私政策》</a>。</div>
     <div class="warn-box">
       <p><strong>此下载链接为临时提供，后续随时可能删除、失效或更换地址</strong>，请及时保存，本站不保证长期可用。</p>
       <p>请勿向外分发、转存或二次转载。未经授权散布本任务包一律视为侵权行为，官方不对其安全性及完整性负责，也不提供任何后续更新与支持。</p>
     </div>
-  </div>
-
-  <div class="card terms" id="terms">
-    <p><strong>用户条款与隐私说明</strong><span class="tag" style="margin-left:8px">下载前必读</span></p>
-    <p>本页为个人非营利同人站点，仅提供免费同人任务包下载，不售卖任何商品或付费服务；赞助为自愿赠与，与下载资格无关。下载即表示你已阅读并同意以下条款。</p>
-
-    <h4>一、我们收集哪些信息</h4>
-    <ul>
-      <li>你填写的 QQ 号（必填）</li>
-      <li>你的网络 IP 地址、IP 归属地（省/市）</li>
-      <li>经你授权后浏览器返回的定位坐标及精度</li>
-      <li>本次下载的文件名、所用线路、浏览器标识（UA）、时间</li>
-    </ul>
-
-    <h4>二、收集目的</h4>
-    <p>仅用于下载登记、核对下载者身份，以及在发生违规分发、倒卖、二次转载时追溯来源。不用于广告、画像、营销或任何与下载登记无关的用途。</p>
-
-    <h4>三、谁能看到</h4>
-    <p><strong>只有作者本人。</strong>以上信息不会公开、不会公示、不会提供给任何第三方，不对外出售或交换；除依法应有权机关要求外，不向任何人披露。</p>
-
-    <h4>四、保存方式与期限</h4>
-    <p>记录经第三方消息中转服务转发后由作者本人收取，中转服务仅临时缓存约 12 小时后自动过期；长期记录只保存在作者本人设备上，且作者承诺不对外公开。作者会定期清理已无追溯必要的记录。</p>
-
-    <h4>五、关于定位信息</h4>
-    <p>定位属于敏感个人信息，仅在点击“下载”时请求一次，由你在浏览器弹窗中单独授权后才会上传；拒绝授权则无法下载。定位仅用于违规分发溯源，不会用于其他用途。</p>
-
-    <h4>六、你的权利</h4>
-    <p>你可以随时通过 QQ 2392319508 联系作者，查询、更正或要求删除与你相关的记录；核实身份后作者会在 7 个工作日内处理。未满 18 周岁请在监护人陪同下阅读并同意本条款。</p>
-
-    <h4>七、其他</h4>
-    <p>请勿向外分发、转存或二次转载本任务包；未经授权散布视为侵权。本条款如需变更将在本页更新，继续下载视为接受更新后的条款。</p>
   </div>
 
   <div class="section-tag"><span>自愿赞助（可选，不赞助也能下载）</span></div>
@@ -220,7 +193,7 @@
 
   <footer>
     本作品为基于《心灵终结》制作的免费同人战役包，与 EA 及官方制作组无隶属关系。<br>
-    © 2022-2026 Bohemia Project · build 20261221b
+    © 2022-2026 Bohemia Project · build 20261221c
   </footer>
 </div>
 
@@ -228,7 +201,7 @@
 <div class="mask" id="dlMask">
   <div class="sheet">
     <h3>下载前请登记</h3>
-    <div class="sd">为统计下载与防扩散，需填写 QQ 号并授权当前位置，<b style="color:#ff8080">不授权无法下载</b>。信息仅作者本人可见，不对外公开。</div>
+    <div class="sd">为完成下载登记与安全核验，需填写 QQ 号并授权获取当前位置，<b style="color:#ff8080">不授权无法下载</b>。信息仅用于下载登记与安全核验。</div>
     <div class="fld">
       <label>QQ 号（必填）</label>
       <input id="qqInput" type="tel" inputmode="numeric" autocomplete="off" placeholder="请输入 5-11 位 QQ 号">
@@ -248,13 +221,40 @@
         <button type="button" data-line="直连">直连</button>
       </div>
     </div>
-    <label class="agree"><input type="checkbox" id="agreeChk"><span>我已阅读并同意<a href="#terms" id="termsLink">《用户条款与隐私说明》</a>，知晓 QQ、IP 与授权定位信息仅由作者本人用于下载登记与追溯，不对外公开</span></label>
+    <label class="agree"><input type="checkbox" id="agreeChk" disabled><span>我已阅读并同意<a href="#terms" id="termsLink">《用户协议与隐私政策》</a>，并授权本服务在下载时获取我的位置信息用于安全核验</span></label>
     <button class="gobtn" id="dlGo">开始下载</button>
-    <div class="sdtip" id="dlTip">信息仅用于下载统计，不会公开</div>
+    <div class="sdtip" id="dlTip">信息仅用于下载登记与安全核验</div>
+  </div>
+</div>
+<div class="mask" id="termsMask">
+  <div class="sheet terms" id="termsSheet">
+    <h3>用户协议与隐私政策</h3>
+    <h4>一、服务说明</h4>
+    <p>欢迎使用本网站及相关服务（以下简称“本服务”）。本服务为个人非营利性质的内容分享站点，向用户免费提供内容浏览与下载。使用本服务前，请仔细阅读本协议；您勾选同意或继续使用本服务，即视为已阅读并同意本协议全部内容。</p>
+    <h4>二、用户行为规范</h4>
+    <p>您应遵守中华人民共和国法律法规，不得利用本服务从事任何违法或侵害他人合法权益的活动，不得恶意攻击、爬取、干扰本服务的正常运行，不得将获取的内容用于商业用途或未经授权向第三方传播。</p>
+    <h4>三、个人信息收集与使用</h4>
+    <p>为向您提供下载登记、访问统计与安全防护，本服务可能收集您主动填写的信息（如 QQ 号）以及您使用过程中产生的设备与网络信息（IP 地址及归属地、浏览器标识 UA、访问时间与操作记录）。上述信息仅用于本服务的正常运营、身份核验与安全防护，不会用于与上述目的无关的用途。</p>
+    <h4>四、位置信息授权</h4>
+    <p>为保障服务安全、识别异常访问，当您点击下载时，本服务将通过您的设备或浏览器请求获取当前位置信息（经纬度及精度）。位置信息属于敏感个人信息，我们仅在获得您的明示授权后获取，且仅用于本次访问的安全核验与异常访问识别，不会用于持续追踪您的行踪，也不会用于广告推送。</p>
+    <p>您可以在浏览器或设备系统设置中随时关闭定位权限，撤回授权后与位置相关的功能可能无法正常使用，但不影响其他功能。</p>
+    <h4>五、信息的存储与保护</h4>
+    <p>我们仅在实现本协议所述目的所必需的最短期限内保存您的个人信息，并采取合理的技术与管理措施防止信息被未经授权访问、泄露或篡改。</p>
+    <h4>六、信息共享与披露</h4>
+    <p>除法律法规另有规定或为保护本服务及用户的合法权益所必需外，我们不会向无关第三方出售、出租或提供您的个人信息。本服务可能使用第三方基础设施实现必要功能，相关处理限于实现功能所需的最小范围。</p>
+    <h4>七、您的权利</h4>
+    <p>您有权查询、更正、删除您的个人信息或撤回授权，可通过本页下方的联系方式与我们联系，我们将在核实身份后的合理期限内处理。</p>
+    <h4>八、未成年人保护</h4>
+    <p>若您为未满十八周岁的未成年人，请在监护人的陪同与指导下阅读本协议并使用本服务。</p>
+    <h4>九、协议变更</h4>
+    <p>本协议可能因服务调整或法律法规变化而更新，更新后的协议将在本页面公布，自公布之日起生效。</p>
+    <h4>十、联系我们</h4>
+    <p>QQ：2392319508</p>
+    <button class="gobtn" id="termsClose" type="button" disabled>请仔细阅读条款（5s）</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="./assets/nt_20261221a.js"></script>
+<script src="./assets/nt_20261221c.js"></script>
 </body>
 </html>
